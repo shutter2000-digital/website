@@ -1,0 +1,31 @@
+# AGENTS.md — Company Website
+
+## Project context
+Independent Next.js + TypeScript website modernization prototype for Shutter 2000 Plus. The current production website remains untouched; adoption depends on company review and approval.
+
+## Working agreement
+- Read README.md, the relevant requirements/decisions and existing code before editing. Treat proposed features and unverified assumptions as such.
+- Keep changes focused on the assigned issue. Do not silently change scope, architecture, interfaces, or dependencies; record consequential decisions as ADRs and seek team review.
+- Use descriptive branches (feat/, fix/, docs/, test/, chore/), small commits and reviewed pull requests. Do not push directly to protected branches, deploy, publish, or change repository settings without authorization.
+- Match established conventions. Prefer simple, maintainable implementations over speculative abstractions; do not introduce microservices or infrastructure without a demonstrated need.
+- Add or update relevant tests and documentation. Run the checks available in the repository; report commands, actual outcomes and anything not run. Never claim unverified success.
+- Never commit credentials, production environment files, real customer/supplier data, unapproved company assets, raw interview transcripts or confidential business records. Use synthetic fixtures and .env.example with placeholders.
+- Keep the public portfolio and company handover distinct; publication, licensing and production access require approval. Do not infer that a project is open source.
+- Do not implement cross-repository integrations without a documented agreement; each deliverable must remain independently adoptable.
+
+## Architecture and boundaries
+- Use Next.js App Router, TypeScript strict mode and Tailwind CSS as the proposed stack. Keep pages and route handlers under src/app; reusable components under src/components; structured copy and product data under src/content. Prefer Server Components; use Client Components only for interactive behavior.
+- Start with structured content rather than a CMS unless company editing requirements justify it. Keep the website independent of the IMS and CRM. Do not expose internal stock, staff or customer records.
+- Build a responsive product/service catalogue, projects, company information, repair/contact paths and a clear quotation journey. Confirm which products and claims are current with company stakeholders. Do not invent prices, warranties, certifications, customer testimonials or project statistics.
+
+## UX, security and content
+- Prioritize clear hierarchy, keyboard navigation, semantic HTML, accessible forms, readable contrast, responsive layouts and optimized images. Respect reduced-motion preferences. Add useful metadata, canonical URLs, sitemap and robots controls for the intended environment.
+- Document baseline audit findings and test improvements using task-based usability checks. Distinguish measured accessibility/performance findings from opinions and expected conversion benefits.
+- Validate quote inputs on the server; apply spam/rate-limit safeguards and minimize collected information. In previews, use a simulated submission or a designated test destination; do not collect or send live enquiries without approval. Never publish preview environments as the official company site or replace existing DNS/hosting.
+- Use approved logos/photos/copy or clearly marked neutral placeholders. Do not scrape third-party copyrighted assets or fabricate reviews. Respect the company's ownership and deployment decision.
+
+## Tests and development commands
+After framework initialization, use the committed package-manager lockfile and actual scripts. Intended commands: `pnpm install --frozen-lockfile`, `pnpm dev`, `pnpm lint`, `pnpm test`, `pnpm build`, and `pnpm exec playwright test` (only when configured). Test mobile/desktop navigation, product discovery, quote validation, keyboard access and error states. Record actual Lighthouse and browser results when collected; no fabricated scores.
+
+## Definition of done
+Acceptance criteria addressed, appropriate checks performed or explicitly marked not run, relevant documentation updated, and limitations disclosed. A human reviewer decides whether the change is ready to merge.
