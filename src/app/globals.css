@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-surface: #fcfbf7;
+  --color-panel: #edf3ea;
+  --color-ink: #182821;
+  --color-muted: #43564b;
+  --color-line: #ccd8ce;
+  --color-accent: #214d3a;
+  --color-accent-hover: #17392b;
+  --color-on-accent: #ffffff;
+  --color-focus: #8b4b0b;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
+  main:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: -3px;
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    z-index: 10;
+    inset-block-start: 1rem;
+    inset-inline-start: 1rem;
+    transform: translateY(calc(-100% - 2rem));
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+}
