@@ -25,7 +25,14 @@ Independent Next.js + TypeScript website modernization prototype for Shutter 200
 - Use approved logos/photos/copy or clearly marked neutral placeholders. Do not scrape third-party copyrighted assets or fabricate reviews. Respect the company's ownership and deployment decision.
 
 ## Tests and development commands
-After framework initialization, use the committed package-manager lockfile and actual scripts. Intended commands: `pnpm install --frozen-lockfile`, `pnpm dev`, `pnpm lint`, `pnpm test`, `pnpm build`, and `pnpm exec playwright test` (only when configured). Test mobile/desktop navigation, product discovery, quote validation, keyboard access and error states. Record actual Lighthouse and browser results when collected; no fabricated scores.
+Use Node.js 24.23.0 and pnpm 11.9.0 with the committed lockfile. Run `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build`. Install Playwright Chromium with `pnpm exec playwright install --only-shell chromium` and run `pnpm test:e2e` against the built app. See README.md for startup and browser setup. Extend the tests as product discovery and quote validation are implemented. Record actual Lighthouse and browser results when collected.
 
 ## Definition of done
 Acceptance criteria addressed, appropriate checks performed or explicitly marked not run, relevant documentation updated, and limitations disclosed. A human reviewer decides whether the change is ready to merge.
+
+## Current design baseline and foundation gate
+
+- Read `docs/architecture/website-design.md` and `docs/planning/development-backlog.md` before each task. Use stable WEB-NNN IDs, real GitHub issue links, acceptance criteria and actual dependencies.
+- Next.js App Router/strict TypeScript/Tailwind/pnpm; Server Components by default, explicit synthetic preview state. Never store or send quote data; no production hosting/DNS/indexing.
+- Verify frozen install, lint, typecheck, tests, build and desktop/mobile browser smoke; document exact versions and any unexecuted check.
+- Scope and technical foundations are separate: do not falsely close scope/approval issues or claim the full solution is delivered.
