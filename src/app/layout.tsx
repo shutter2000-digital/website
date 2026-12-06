@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className="flex min-h-dvh flex-col bg-surface font-sans text-ink antialiased">
+      <body id="top" className="flex min-h-dvh flex-col bg-surface font-sans text-ink antialiased">
         <a
           className="skip-link rounded-md bg-accent px-4 py-3 font-semibold text-on-accent"
           href="#main-content"
