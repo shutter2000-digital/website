@@ -27,16 +27,23 @@ Next.js App Router, TypeScript strict, Tailwind CSS, pnpm. Use Server Components
 | WEB-A04 | CI with unit and browser smoke tests | Frozen install, lint/typecheck/test/build, Playwright; record actual outcomes |
 
 ## Sitemap and UI
+
+In the Shutter 2000 workspace, see `website-guides/architecture/final-wireframe-implementation.md` for the Final Wireframe screen order, interaction rules, and acceptance checks.
+
 | Route | Main responsibility | Primary action |
 |---|---|---|
-| `/` | Home: company purpose, product/service discovery, preview disclosure | Browse products or request quote |
-| `/products` | Product list/category and selection | View product |
-| `/products/[slug]` | Product details, supported options and verified imagery | Quote for product |
-| `/services` | Repair, installation and maintenance guidance where confirmed | Request service |
-| `/projects` | Approved portfolio or clearly labeled placeholder gallery | Explore product/service |
-| `/about` | Verified company information | Contact |
-| `/contact` | Verified contact paths or preview placeholders | Open quote form |
-| `/quote` | Simulated quotation request | Preview validated request |
+| `/` | Homepage, company introduction, service and product discovery, and featured projects | Browse the preview or open Contact Us |
+| `/#products` | Product directory on the homepage | Open one of six category details |
+| `/products/[slug]` | Product details with ordered options and captioned media | View photos or open Contact Us |
+| `/#services` | Service directory on the homepage | Open one of three service details |
+| `/services/[slug]` | Smart access, repair and routine servicing, and door branding details | View service details or open Contact Us |
+| `/projects` | Filterable project portfolio with a paginated grid and an image dialog | Browse projects and open an installation gallery |
+| `/about` | Company profile and shared statistics | Open Contact Us |
+| `/contact` | Contact and showroom preview with disabled enquiry controls | Review the enquiry layout |
+| `/preview` | Preview status and approval context | Return to the homepage |
+| `/quote` (planned under WEB-011) | Simulated quotation request | Preview a validated synthetic request |
+
+The Products and Services menus link to their detail routes. Their breadcrumbs return to the corresponding homepage directories. The Projects page supports project and category deep links. The preview uses placeholders while company copy, figures, media, and contact details await approval. Quote prompts lead to Contact Us during this preview stage. WEB-011 tracks the accessible simulated form and server validation.
 
 Use an accessible responsive header/footer, clear CTA and breadcrumbs where useful. Product record: internal stable slug, display name, category, description, verified features/options, image reference/alt, evidence status. Do not invent exact offerings. Maintain an evidence/asset register (source, date, owner, permission, status) privately for anything sensitive. Design tokens are provisional; avoid unnecessary motion. Quote fields proposed: requested product/service, approximate requirements, optional test contact field only if genuinely needed for simulation; label demo, avoid asking visitors to enter real data, no live storage, no automatic routing. Validate on server, cap input, never log raw payload, render errors inline; no actual customer destination until approved.
 

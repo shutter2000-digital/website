@@ -4,7 +4,7 @@ Independent Next.js + TypeScript website modernization prototype for Shutter 200
 
 ## Status
 
-The development preview includes a home page, a preview guide, and an accessible shared shell. Product, service, project, and enquiry features are later backlog items. Approved wording, imagery, and publication remain company decisions under WEB-001 and the adoption gates.
+The development preview includes the Final Wireframe homepage, About Us, Projects, Contact Us, three service detail pages, and six product detail pages. The homepage's **What we do** and **What we offer** sections serve as directories. The Contact Us form, showroom directions, and repair dialing stay disabled in the preview. Approved wording, imagery, company details, and publication remain pending under WEB-001 and the adoption gates.
 
 ## Structure
 
@@ -12,7 +12,10 @@ The development preview includes a home page, a preview guide, and an accessible
 | --- | --- |
 | `src/app/` | Next.js App Router pages, global tokens and preview metadata |
 | `src/components/layout/` | Shared header, navigation, main and footer |
-| `src/content/` | Reserved for reviewed structured content |
+| `src/components/home/` | Homepage layout styles |
+| `src/components/wireframe/` | Shared masthead, media, galleries, company statistics, and quote prompt |
+| `src/components/projects/` | Project filters, pagination, and cover previews |
+| `src/content/` | Typed company copy, contact placeholders, navigation, and gallery records |
 | `tests/unit/` and `tests/e2e/` | Component tests and desktop/narrow Chromium smoke tests |
 | `.github/workflows/ci.yaml` | Pull request and main-branch verification |
 | `docs/` | Design baseline, backlog and implementation decisions |
@@ -28,6 +31,10 @@ pnpm dev
 
 Open <http://127.0.0.1:3000>. The foundation needs no local credentials or environment file. On Windows PowerShell, use `npm.cmd` and `pnpm.cmd` if the script shims are blocked by the execution policy.
 
+## Replace preview assets and styling
+
+Place approved images under `public/` and add an `image` with a root-relative `src` and suitable `alt` to the corresponding record in `src/content/`. The homepage, projects, services, and product files hold media references and display copy. The first photo in a project record supplies the cover on Projects and Featured Projects. For a decorative image, use an empty alternative when nearby text conveys the same information. The grayscale tokens live in `src/app/globals.css`, with scoped layouts alongside their pages and components.
+
 ## Verify a checkout
 
 ```sh
@@ -42,7 +49,7 @@ pnpm test:e2e
 
 The browser suite uses Playwright **1.65.1** and starts the production build on a dedicated loopback port. Keep port 55183 free when running it. Linux runners that need browser system packages use `pnpm exec playwright install --with-deps --only-shell chromium`. If a Playwright executable is missing, install the browser again with the pinned dependencies active.
 
-To inspect the build manually, run `pnpm start` after `pnpm build`. Routes are `/` and `/preview`. All pages request `noindex, nofollow`, and `/robots.txt` disallows crawling. Index controls provide no access restriction.
+To inspect the build manually, run `pnpm start` after `pnpm build`. Start at `/` to navigate the preview, or open `/preview` for its review status. You can open a project directly at `/projects#one-galle-face` or open the Commercial filter at `/projects#commercial`. All pages request `noindex, nofollow`, and `/robots.txt` disallows crawling. Index controls provide no access restriction.
 
 See the [implementation decisions](docs/adr/001-preview-foundation.md), [design baseline](docs/architecture/website-design.md), and [development backlog](docs/planning/development-backlog.md).
 

@@ -1,0 +1,35 @@
+.details { margin-top: .85rem; }
+.details dt { padding-top: .8rem; border-top: 1px solid var(--wireframe-light-line); }
+.details dd { margin-bottom: .85rem; color: var(--wireframe-muted); }
+.details dd:last-child { margin-bottom: 0; }
+
+.enquiry, .location { display: grid; justify-items: start; gap: .8rem; }
+.enquiry { margin-top: .65rem; }
+.enquiry p, .location p { color: var(--wireframe-muted); }
+.enquiry p { font-size: .9rem; }
+.fields { display: grid; width: 100%; gap: .75rem; }
+.fields label { display: grid; gap: .3rem; min-width: 0; font-size: .88rem; }
+
+.fields :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: .5rem;
+  border: 1px solid #888;
+  background: var(--wireframe-shade);
+}
+
+.fields textarea { min-height: 6rem; }
+.showroom { align-items: center; }
+
+@media (width >= 36rem) {
+  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wide { grid-column: 1 / -1; }
+}
+
+@media (width >= 48rem) {
+  .contactRow, .showroom { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .contactRow > :first-child { grid-column: span 4; }
+  .contactRow > :last-child { grid-column: span 8; }
+  .showroom > :first-child { grid-column: span 5; }
+  .showroom > :last-child { grid-column: span 7; }
+}

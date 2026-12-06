@@ -1,0 +1,67 @@
+.page {
+  background: var(--wireframe-paper);
+  color: var(--wireframe-ink);
+  font: 1rem/1.5 var(--wireframe-font);
+}
+
+.page :is(h1, h2, h3) {
+  font-weight: 700;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.page h1 { font-size: clamp(1.85rem, 4.4vw, 3rem); }
+.page h2 { font-size: clamp(1.25rem, 2.9vw, 1.8rem); }
+.page h3 { font-size: clamp(1.05rem, 2.5vw, 1.25rem); }
+
+.container {
+  width: min(var(--interior-width, 72rem), 100% - 2 * var(--wireframe-gutter));
+  margin-inline: auto;
+}
+
+.masthead {
+  border-bottom: 1px solid var(--wireframe-line);
+  background: var(--wireframe-shade);
+}
+
+.masthead .container {
+  display: grid;
+  justify-content: space-between;
+  gap: .6rem;
+  padding-block: clamp(1rem, 4vw, 2.75rem);
+}
+
+.masthead p,
+.breadcrumbs { color: var(--wireframe-muted); }
+.breadcrumbs { display: flex; flex-wrap: wrap; gap: .15rem .4rem; font-size: .85rem; }
+.breadcrumbs a { text-decoration: underline; text-underline-offset: .2em; }
+.panel { padding-block: clamp(1.5rem, 5vw, 4rem); border-bottom: 1px solid var(--wireframe-light-line); }
+.shaded { background: var(--wireframe-shade); }
+.row { display: grid; gap: clamp(1rem, 3vw, 2rem); }
+.row > * { min-width: 0; }
+
+.rule {
+  width: 3rem;
+  border-top: 2px solid var(--wireframe-muted);
+  margin-block: .65rem 1rem;
+}
+
+.button,
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .4rem .7rem;
+  border: 1px solid var(--wireframe-muted);
+  background: var(--wireframe-paper);
+  color: var(--wireframe-ink);
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+.primaryButton { background: var(--wireframe-muted); color: var(--wireframe-paper); }
+.button:disabled, .primaryButton:disabled { background: var(--wireframe-shade); color: var(--wireframe-muted); }
+.button:not(:disabled):hover, .primaryButton:not(:disabled):hover { text-decoration: underline; cursor: pointer; }
+.page :is(button, [tabindex]):focus-visible { outline: 2px solid var(--wireframe-ink); outline-offset: 4px; }
+.quote { display: grid; justify-items: center; gap: .75rem; text-align: center; }

@@ -1,0 +1,69 @@
+import { render, screen, within } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import HomePage from "@/app/page";
+
+describe("homepage wireframe", () => {
+  it("renders the discovery sections in wireframe order", () => {
+    render(<HomePage />);
+
+    expect(screen.getAllByRole("region").map((section) =>
+      section.getAttribute("aria-label") ?? within(section).getAllByRole("heading")[0].textContent,
+    )).toEqual([
+      "The ultimate roller door experts.",
+      "Company-name notice",
+      "Company statistics",
+      "What we do",
+      "What we offer",
+      "Featured Projects",
+      "What customers say",
+      "Partner logos",
+      "Get a quote",
+    ]);
+  });
+
+  it("shows each service and product and connects the implemented destinations", () => {
+    render(<HomePage />);
+
+    const servicesSection = screen.getByRole("region", { name: "What we do" });
+    const productsSection = screen.getByRole("region", { name: "What we offer" });
+    const services = within(servicesSection);
+    const products = within(productsSection);
+    expect(servicesSection.id).toBe("services");
+    expect(productsSection.id).toBe("products");
+    expect(services.getAllByRole("listitem")).toHaveLength(3);
+    expect(products.getAllByRole("listitem")).toHaveLength(6);
+    expect(services.queryByText("View all services")).toBeNull();
+    expect(services.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      "/services/smart-mobile-access", "/services/door-repair-and-services", "/services/door-branding",
+    ]);
+    expect(products.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      "/products/roller-doors", "/products/roller-shutters", "/products/gates", "/products/fire-resistant-shutters",
+      "/products/retractable-gates", "/products/door-accessories",
+    ]);
+    expect(services.getByRole<HTMLButtonElement>("button", { name: "Call for repairs" }).disabled).toBe(true);
+    const hero = within(screen.getByRole("region", { name: "The ultimate roller door experts." }));
+    expect(hero.getByRole("link", { name: "Get a quote" }).getAttribute("href")).toBe("/contact");
+    expect(within(screen.getByRole("region", { name: "Get a quote" })).getByRole("link", { name: "Contact us" }).getAttribute("href")).toBe("/contact");
+    expect(hero.getByRole("link", { name: "Our projects" }).getAttribute("href")).toBe("/projects");
+  });
+
+  it("links all six featured project positions to their project or filter", () => {
+    render(<HomePage />);
+
+    const projects = within(screen.getByRole("group", { name: "Featured projects gallery" }));
+    expect(projects.getAllByRole("listitem")).toHaveLength(6);
+    expect(projects.getByText("1 / 6")).toBeDefined();
+    expect(projects.getAllByRole("link")).toHaveLength(6);
+    expect(projects.getByRole("link", { name: /^Commercial projects/ }).getAttribute("href")).toBe("/projects#commercial");
+    expect(projects.getByRole("link", { name: /^Commercial installation example 1/ }).getAttribute("href")).toBe("/projects#one-galle-face");
+  });
+
+  it("renders six pending testimonials and 22 partner logo slots", () => {
+    render(<HomePage />);
+
+    const testimonials = within(screen.getByRole("group", { name: "Testimonial gallery" }));
+    const partners = within(screen.getByRole("group", { name: "Partner logo gallery" }));
+    expect(testimonials.getAllByText("Testimonial pending")).toHaveLength(6);
+    expect(partners.getAllByRole("listitem")).toHaveLength(22);
+  });
+});

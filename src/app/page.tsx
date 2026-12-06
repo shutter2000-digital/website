@@ -1,21 +1,155 @@
 import Link from "next/link";
+import { ScrollGallery } from "@/components/wireframe/scroll-gallery";
+import { MediaSlot } from "@/components/wireframe/media-slot";
+import styles from "@/components/home/home.module.css";
+import { CompanyStatistics } from "@/components/wireframe/company-statistics";
+import {
+  companyNotice,
+  hero,
+  homeProducts,
+  homeServices,
+  partnerLogos,
+  testimonials,
+} from "@/content/home-content";
+import { featuredProjects } from "@/content/projects";
+import { companyQuote } from "@/content/company-content";
 
 export default function HomePage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-8 sm:py-16">
-      <section className="rounded-2xl border border-line bg-panel px-5 py-9 sm:px-12 sm:py-14 lg:px-16 lg:py-20">
-        <h1 className="max-w-[18ch] text-4xl leading-tight font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-          Website development preview
-        </h1>
-        <p className="mt-4 max-w-lg leading-relaxed text-muted sm:text-lg">
-          Use this prototype to review the layout, navigation, and keyboard access.
-        </p>
-        <Link
-          href="/preview"
-          className="mt-7 inline-flex min-h-11 items-center rounded-lg bg-accent px-4 py-2.5 font-semibold text-on-accent hover:bg-accent-hover"
-        >
-          Read the preview guide
-        </Link>
+    <div className={styles.home}>
+      <section className={styles.hero} aria-labelledby="hero-title">
+        <div className={styles.container}>
+          <div className={styles.heroBanner}>
+            <MediaSlot
+              image={hero.image}
+              label="Hero image"
+              className={styles.heroMedia}
+              sizes="(min-width: 80rem) 72rem, 92vw"
+              preload
+            />
+            <div className={styles.heroCopy}>
+              <h1 id="hero-title">{hero.title}</h1>
+              {hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              <div className={styles.heroActions}>
+                <Link className={styles.primaryButton} href="/contact">{companyQuote.title}</Link>
+                <Link className={styles.button} href="/projects">Our projects</Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.compact} ${styles.shaded} ${styles.notice}`} aria-label="Company-name notice">
+        <p className={styles.container} lang={companyNotice.language}>{companyNotice.text}</p>
+      </section>
+
+      <CompanyStatistics />
+
+      <section id="services" className={styles.section} aria-labelledby="home-services-title">
+        <div className={styles.container}>
+          <h2 id="home-services-title">What we do</h2>
+          <ul className={styles.servicesGrid} role="list">
+            {homeServices.map(({ id, title, description, image, href }) => (
+              <li key={id}>
+                <Link className={styles.serviceCard} href={href}>
+                  <MediaSlot image={image} className={styles.serviceMedia} sizes="2rem" />
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </div>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className={styles.repairCallout}>
+            <p><strong>Need a repair or service?</strong></p>
+            <button className={styles.primaryButton} type="button" disabled>Call for repairs</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="products" className={styles.section} aria-labelledby="home-products-title">
+        <div className={styles.container}>
+          <h2 id="home-products-title" className={styles.centeredTitle}>What we offer</h2>
+          <ul className={styles.productsGrid} role="list">
+            {homeProducts.map(({ id, title, description, image, href }) => (
+              <li key={id} className={styles.productCard}>
+                <MediaSlot image={image} label="Product photo" className={styles.productMedia} sizes="(min-width: 48rem) 31vw, 92vw" />
+                <h3>{title}</h3>
+                {description && <p>{description}</p>}
+                <Link className={styles.button} href={href} aria-label={`Read more about ${title}`}>Read more</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.shaded}`} aria-labelledby="home-projects-title">
+        <div className={styles.container}>
+          <h2 id="home-projects-title" className={styles.centeredTitle}>Featured Projects</h2>
+        </div>
+        <ScrollGallery className={styles.projectsGallery} label="Featured projects gallery">
+          {featuredProjects.map(({ id, title, work, image }) => (
+            <li key={id}>
+              <Link className={styles.projectLink} href={`/projects#${id}`} prefetch={false} scroll={false}>
+                <MediaSlot
+                  image={image}
+                  label="Project photo"
+                  className={styles.projectMedia}
+                  sizes="(min-width: 62rem) 25vw, (min-width: 48rem) 33vw, (min-width: 36rem) 50vw, 100vw"
+                />
+                <div className={styles.projectCaption}>
+                  <strong>{title}</strong>
+                  <p>{work}</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ScrollGallery>
+      </section>
+
+      <section className={styles.section} aria-labelledby="home-testimonials-title">
+        <div className={styles.container}>
+          <h2 id="home-testimonials-title" className={styles.ruledTitle}>What customers say</h2>
+          <ScrollGallery className={styles.testimonialsGallery} label="Testimonial gallery">
+            {testimonials.map(({ id, name, quote, image }) => (
+              <li key={id}>
+                <figure className={styles.testimonialCard}>
+                  <MediaSlot image={image} label="Portrait" className={styles.portraitMedia} sizes="4rem" />
+                  {quote && <blockquote>{quote}</blockquote>}
+                  <figcaption><strong>{name ?? "Testimonial pending"}</strong></figcaption>
+                </figure>
+              </li>
+            ))}
+          </ScrollGallery>
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.compact}`} aria-label="Partner logos">
+        <div className={styles.container}>
+          <ScrollGallery className={styles.partnersGallery} label="Partner logo gallery">
+            {partnerLogos.map(({ id, placeholder, image }) => (
+              <li key={id}>
+                <MediaSlot
+                  image={image}
+                  label={placeholder}
+                  className={styles.partnerMedia}
+                  sizes="(min-width: 62rem) 19vw, (min-width: 48rem) 24vw, (min-width: 36rem) 32vw, 46vw"
+                  fit="contain"
+                />
+              </li>
+            ))}
+          </ScrollGallery>
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.shaded}`} aria-labelledby="home-quote-title">
+        <div className={`${styles.container} ${styles.quote}`}>
+          <h2 id="home-quote-title">{companyQuote.title}</h2>
+          <p>{companyQuote.description}</p>
+          <Link className={styles.primaryButton} href="/contact">{companyQuote.label}</Link>
+        </div>
       </section>
     </div>
   );

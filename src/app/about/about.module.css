@@ -1,0 +1,14 @@
+.introduction { display: grid; align-items: start; gap: clamp(1rem, 5vw, 4rem); }
+.introduction .introRule { margin-bottom: 0; }
+.copy { display: grid; gap: .7rem; }
+.copy, .details p { color: var(--wireframe-muted); }
+
+.details {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding-block: clamp(1.5rem, 5vw, 3rem);
+}
+
+@media (width >= 48rem) {
+  .introduction { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+}

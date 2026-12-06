@@ -1,0 +1,29 @@
+:where(.media) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--wireframe-line);
+  background-color: var(--wireframe-media);
+}
+
+.media[data-placeholder="true"] {
+  background-image:
+    linear-gradient(to bottom right, transparent calc(50% - .6px), #b9b9b9 50%, transparent calc(50% + .6px)),
+    linear-gradient(to top right, transparent calc(50% - .6px), #b9b9b9 50%, transparent calc(50% + .6px));
+}
+
+:where(.media) > span {
+  padding: .2rem .55rem;
+  border: 1px solid var(--wireframe-line);
+  background: var(--wireframe-shade);
+  color: var(--wireframe-muted);
+  font-size: .8rem;
+  text-align: center;
+}
+
+.cover { object-fit: cover; }
+.contain { object-fit: contain; }

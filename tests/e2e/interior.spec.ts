@@ -1,0 +1,64 @@
+import { expect, test } from "@playwright/test";
+
+test("renders About Us in order with shared statistics and a working breadcrumb", async ({ page }) => {
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("About Us");
+  await expect(page.locator("main h2")).toHaveText([
+    "Who We Are", "Vision", "Mission", "Australian Technology", "What sets us apart?", "Get a quote",
+  ]);
+  await expect(page.getByRole("region", { name: "Company statistics" }).locator("dd")).toHaveText(["—", "—", "—", "—"]);
+  await expect(page.getByRole("main").getByRole("link", { name: "Contact us", exact: true })).toHaveAttribute("href", "/contact");
+
+  for (const width of [320, 390, 767, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBe(width);
+    expect(await page.locator("dl").evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(" ").length))
+      .toBe(width < 768 ? 2 : 4);
+    await expect(page.getByRole("link", { name: "Home", exact: true }).last()).toHaveAttribute("href", "/");
+  }
+  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "About Us" }))
+    .toHaveAttribute("aria-current", "page");
+  await page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Home" }).click();
+  await expect(page).toHaveURL("/");
+});
+
+test("renders the Contact layout and its disabled preview controls", async ({ page }) => {
+  await page.goto("/contact");
+  const main = page.getByRole("main");
+  const fields = main.getByRole("group", { name: "Enquiry fields" });
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText("Contact Us");
+  await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Call us", "Get in touch with us", "Visit our showroom"]);
+  await expect(main.locator("dt")).toHaveText(["Address", "Phone", "E-mail"]);
+  await expect(fields.getByRole("textbox")).toHaveCount(5);
+  for (const [index, label] of ["Name", "E-mail", "Phone Number", "Subject", "Message"].entries()) {
+    const field = fields.getByRole("textbox").nth(index);
+    await expect(field).toHaveAccessibleName(label);
+    await expect(field).toBeDisabled();
+  }
+  await expect(main.getByRole("button", { name: "Send message" })).toBeDisabled();
+  await expect(main.getByRole("button", { name: "Open in Google Maps" })).toBeDisabled();
+  await expect(main.locator("form")).toHaveCount(0);
+  await expect(main.locator("section").last().getByRole("heading")).toHaveText("Visit our showroom");
+
+  for (const width of [320, 390, 575, 576, 767, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBe(width);
+    expect(await fields.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length))
+      .toBe(width < 576 ? 1 : 2);
+    const details = await main.getByRole("heading", { name: "Call us" }).boundingBox();
+    const enquiry = await main.getByRole("heading", { name: "Get in touch with us" }).boundingBox();
+    const showroom = await main.getByRole("heading", { name: "Visit our showroom" }).boundingBox();
+    const map = await main.getByRole("img", { name: "Showroom map placeholder" }).boundingBox();
+    expect(enquiry!.x > details!.x).toBe(width >= 768);
+    expect(map!.x > showroom!.x).toBe(width >= 768);
+  }
+});
+
+test("opens Contact Us from the supported quote prompts", async ({ page }) => {
+  for (const [path, label] of [["/", "Get a quote"], ["/about", "Contact us"], ["/projects", "Get a quote"]]) {
+    await page.goto(path);
+    await page.getByRole("main").getByRole("link", { name: label, exact: true }).click();
+    await expect(page).toHaveURL("/contact");
+    await expect(page.getByRole("heading", { level: 1, name: "Contact Us" })).toBeVisible();
+  }
+});

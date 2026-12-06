@@ -12,7 +12,7 @@ export default function PreviewPage() {
           About this preview
         </h1>
         <p className="mt-4 leading-relaxed text-muted sm:text-lg">
-          Try both navigation links and use Tab to move through the page. The first Tab reveals the shortcut to the main content.
+          Use the Home link to return to the homepage. The first Tab reveals the shortcut to the main content.
         </p>
         <section className="mt-8 rounded-xl border border-line bg-panel p-5 sm:p-7">
           <h2 className="text-xl font-semibold tracking-tight">Company review</h2>
