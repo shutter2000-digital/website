@@ -45,3 +45,29 @@ test("filters the responsive portfolio and uses accessible photo galleries", asy
   await dialog.getByRole("button", { name: "Close" }).click();
   await expect(project).toBeFocused();
 });
+
+test("opens project and category hashes from the homepage and direct visits", async ({ page }) => {
+  await page.goto("/");
+  const featured = page.getByRole("group", { name: "Featured projects gallery" });
+  await featured.getByRole("link", { name: /Commercial installation example 1/ }).click();
+  await expect(page).toHaveURL("/projects#one-galle-face");
+  const dialog = page.getByRole("dialog", { name: "Commercial installation example 1" });
+  await expect(dialog.getByRole("status")).toHaveText("1 / 2");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#one-galle-face")).toBeFocused();
+
+  await page.goBack();
+  await featured.getByRole("link", { name: /Commercial projects/ }).click();
+  await expect(page).toHaveURL("/projects#commercial");
+  const filters = page.getByRole("group", { name: "Filter projects" });
+  await expect(filters.getByRole("button", { name: "Commercial" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#project-grid li")).toHaveCount(4);
+
+  for (const [hash, name] of [["installation-examples", "Commercial"], ["residential", "Residential"], ["repairs", "Repairs"], ["all", "All"]]) {
+    await page.goto(`/projects#${hash}`);
+    await expect(filters.getByRole("button", { name, exact: true })).toHaveAttribute("aria-pressed", "true");
+  }
+
+  await page.goto("/projects#softlogic");
+  await expect(page.getByRole("dialog", { name: "Retractable gate example" }).getByRole("status")).toHaveText("1 / 2");
+});

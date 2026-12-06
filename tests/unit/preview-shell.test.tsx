@@ -10,7 +10,7 @@ describe("website preview shell", () => {
 
     const navigation = within(screen.getByRole("navigation", { name: "Main navigation" }));
 
-    expect(navigation.getAllByRole("link")).toHaveLength(2);
+    expect(navigation.getAllByRole("link")).toHaveLength(3);
     expect(navigation.getByRole("link", { name: /^Home$/ }).getAttribute("href")).toBe("/");
     expect(navigation.getByRole("link", { name: "About Us" }).getAttribute("href")).toBe("/about");
     expect(navigation.getByText("Contact Us").tagName).toBe("SPAN");

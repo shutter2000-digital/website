@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { HomeGallery } from "@/components/home/home-gallery";
 import { MediaSlot } from "@/components/wireframe/media-slot";
 import styles from "@/components/home/home.module.css";
@@ -30,7 +31,7 @@ export default function HomePage() {
               {hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               <div className={styles.heroActions}>
                 <button className={styles.primaryButton} type="button" disabled>Get a quote</button>
-                <button className={styles.button} type="button" disabled>Our projects</button>
+                <Link className={styles.button} href="/projects">Our projects</Link>
               </div>
             </div>
           </div>
@@ -88,18 +89,18 @@ export default function HomePage() {
         <HomeGallery className={styles.projectsGallery} label="Featured projects gallery">
           {featuredProjects.map(({ id, title, work, image }) => (
             <li key={id}>
-              <figure>
+              <Link className={styles.projectLink} href={`/projects#${id}`} prefetch={false} scroll={false}>
                 <MediaSlot
                   image={image}
                   label="Project photo"
                   className={styles.projectMedia}
                   sizes="(min-width: 62rem) 25vw, (min-width: 48rem) 33vw, (min-width: 36rem) 50vw, 100vw"
                 />
-                <figcaption className={styles.projectCaption}>
+                <div className={styles.projectCaption}>
                   <strong>{title}</strong>
                   <p>{work}</p>
-                </figcaption>
-              </figure>
+                </div>
+              </Link>
             </li>
           ))}
         </HomeGallery>

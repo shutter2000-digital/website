@@ -90,7 +90,7 @@ export function SiteHeader() {
                 </ul>
               </details>
             </li>
-            <li><span aria-disabled="true">Projects</span></li>
+            <li><Link href="/projects" aria-current={pathname === "/projects" ? "page" : undefined} onClick={() => setExpanded(false)}>Projects</Link></li>
             <li><span aria-disabled="true">Contact Us</span></li>
           </ul>
         </nav>

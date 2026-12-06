@@ -33,21 +33,23 @@ describe("homepage wireframe", () => {
     expect(services.getAllByRole("listitem")).toHaveLength(3);
     expect(products.getAllByRole("listitem")).toHaveLength(6);
     expect(services.queryByText("View all services")).toBeNull();
-    expect(screen.queryAllByRole("link")).toHaveLength(0);
     for (const section of [services, products, within(screen.getByRole("region", { name: "Get a quote" }))]) {
       expect(section.getAllByRole<HTMLButtonElement>("button").every((button) => button.disabled)).toBe(true);
     }
     const hero = within(screen.getByRole("region", { name: "The ultimate roller door experts." }));
     expect(hero.getAllByRole<HTMLButtonElement>("button").every((button) => button.disabled)).toBe(true);
+    expect(hero.getByRole("link", { name: "Our projects" }).getAttribute("href")).toBe("/projects");
   });
 
-  it("shows all six featured project positions without linking to the pending project page", () => {
+  it("links all six featured project positions to their project or filter", () => {
     render(<HomePage />);
 
     const projects = within(screen.getByRole("group", { name: "Featured projects gallery" }));
     expect(projects.getAllByRole("listitem")).toHaveLength(6);
     expect(projects.getByText("1 / 6")).toBeDefined();
-    expect(projects.queryAllByRole("link")).toHaveLength(0);
+    expect(projects.getAllByRole("link")).toHaveLength(6);
+    expect(projects.getByRole("link", { name: /^Commercial projects/ }).getAttribute("href")).toBe("/projects#commercial");
+    expect(projects.getByRole("link", { name: /^Commercial installation example 1/ }).getAttribute("href")).toBe("/projects#one-galle-face");
   });
 
   it("renders six pending testimonials and 22 partner logo slots", () => {

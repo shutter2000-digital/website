@@ -74,9 +74,10 @@
   color: var(--wireframe-muted);
   font-size: .88rem;
   font-weight: 600;
-  cursor: not-allowed;
 }
 
+.home :is(.button, .primaryButton):disabled { cursor: not-allowed; }
+.home a:is(.button, .primaryButton):hover { text-decoration: underline; }
 .primaryButton { background: var(--wireframe-muted); color: var(--wireframe-paper); }
 
 .servicesGrid,
@@ -118,6 +119,9 @@
 .projectMedia { aspect-ratio: 16 / 10; }
 .projectCaption { margin-top: .55rem; }
 .projectCaption p { color: var(--wireframe-muted); font-size: .84rem; }
+.projectLink { display: block; }
+.projectLink:hover strong { text-decoration: underline; }
+.projectLink:focus-visible { outline-offset: -3px; }
 .testimonialsGallery { --gallery-columns: 1; }
 .testimonialCard { height: 100%; min-height: 10rem; padding: 1rem; border: 1px solid var(--wireframe-line); }
 .testimonialCard .portraitMedia { width: 4rem; aspect-ratio: 1; margin-bottom: .7rem; }
