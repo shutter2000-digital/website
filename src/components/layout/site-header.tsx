@@ -96,9 +96,8 @@ export function SiteHeader() {
                 <summary>Products</summary>
                 <ul className={styles.submenu}>
                   {products.map(({ id, title, href }) => (
-                    <li key={id}>{href
-                      ? <Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={closeNavigation}>{title}</Link>
-                      : <span aria-disabled="true">{title}</span>}
+                    <li key={id}>
+                      <Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={closeNavigation}>{title}</Link>
                     </li>
                   ))}
                 </ul>

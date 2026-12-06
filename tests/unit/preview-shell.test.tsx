@@ -25,5 +25,9 @@ describe("website preview shell", () => {
     expect(navigation.getByRole("link", { name: "Preview guide" }).getAttribute("href")).toBe("/preview");
     expect(navigation.getByRole("link", { name: "About Us" }).getAttribute("href")).toBe("/about");
     expect(navigation.getByRole("link", { name: "Back to top" }).getAttribute("href")).toBe("#top");
+    const company = within(screen.getByRole("navigation", { name: "Company links" }));
+    expect(company.getAllByRole("link")).toHaveLength(9);
+    expect(company.getByRole("link", { name: "Door Branding" }).getAttribute("href")).toBe("/services/door-branding");
+    expect(company.getByRole("link", { name: "Door Accessories" }).getAttribute("href")).toBe("/products/door-accessories");
   });
 });

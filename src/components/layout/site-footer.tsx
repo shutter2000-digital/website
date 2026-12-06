@@ -13,13 +13,12 @@ export function SiteFooter() {
             <p>Shutter 2000 Plus</p>
             <p>Prototype for internal review</p>
           </section>
-          <section aria-labelledby="footer-links">
+          <nav aria-labelledby="footer-links">
             <h2 id="footer-links">Company links</h2>
             <ul className={styles.footerLinks}>
-              {services.map(({ id, title, href }) => <li key={id}><Link href={href}>{title}</Link></li>)}
-              {products.map(({ id, title, href }) => <li key={id}>{href ? <Link href={href}>{title}</Link> : title}</li>)}
+              {[...services, ...products].map(({ id, title, href }) => <li key={id}><Link href={href}>{title}</Link></li>)}
             </ul>
-          </section>
+          </nav>
           <section aria-labelledby="footer-contact">
             <h2 id="footer-contact">Contact info</h2>
             <p>Contact details are pending.</p>

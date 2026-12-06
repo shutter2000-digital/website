@@ -75,7 +75,7 @@ test("focuses the skip link first and moves keyboard focus to the main content",
 });
 
 test("serves preview indexing directives without a canonical URL or sitemap", async ({ page, request }) => {
-  for (const path of ["/", "/preview"]) {
+  for (const path of ["/", "/preview", "/about", "/projects", "/contact", "/services/door-branding", "/products/gates"]) {
     await page.goto(path);
     const robots = page.locator('meta[name="robots"]');
     await expect(robots).toHaveAttribute("content", /\bnoindex\b/);

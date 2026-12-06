@@ -14,7 +14,7 @@ type ProductPageProps = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return products.filter(({ href }) => href).map(({ id }) => ({ slug: id }));
+  return products.map(({ id }) => ({ slug: id }));
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {

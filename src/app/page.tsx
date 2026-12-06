@@ -78,8 +78,7 @@ export default function HomePage() {
                 <MediaSlot image={image} label="Product photo" className={styles.productMedia} sizes="(min-width: 48rem) 31vw, 92vw" />
                 <h3>{title}</h3>
                 {description && <p>{description}</p>}
-                {href ? <Link className={styles.button} href={href} aria-label={`Read more about ${title}`}>Read more</Link>
-                  : <button className={styles.button} type="button" aria-label={`Read more about ${title}`} disabled>Read more</button>}
+                <Link className={styles.button} href={href} aria-label={`Read more about ${title}`}>Read more</Link>
               </li>
             ))}
           </ul>

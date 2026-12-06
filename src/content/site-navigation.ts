@@ -24,10 +24,10 @@ export type ServiceSlug = (typeof services)[number]["id"];
 export const products = [
   { id: "roller-doors", title: "Roller Doors", href: "/products/roller-doors" },
   { id: "roller-shutters", title: "Roller Shutters", href: "/products/roller-shutters" },
-  { id: "gates", title: "Gates", href: undefined },
-  { id: "fire-resistant-shutters", title: "Fire Resistance Roller Shutters", href: undefined },
-  { id: "retractable-gates", title: "Retractable Gates", href: undefined },
-  { id: "door-accessories", title: "Door Accessories", href: undefined },
+  { id: "gates", title: "Gates", href: "/products/gates" },
+  { id: "fire-resistant-shutters", title: "Fire Resistance Roller Shutters", href: "/products/fire-resistant-shutters" },
+  { id: "retractable-gates", title: "Retractable Gates", href: "/products/retractable-gates" },
+  { id: "door-accessories", title: "Door Accessories", href: "/products/door-accessories" },
 ] as const;
 
 export type ProductSlug = (typeof products)[number]["id"];

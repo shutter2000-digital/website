@@ -1,12 +1,10 @@
-import { products, services } from "./site-navigation";
+import { products, services, type ProductSlug } from "./site-navigation";
 import type { SiteImage } from "./media";
 
-type HomeCard = {
-  id: string;
-  title: string;
+type ProductCard = {
+  title?: string;
   description?: string;
   image?: SiteImage;
-  href?: string;
 };
 
 export const hero: {
@@ -34,13 +32,13 @@ export const homeServices = services.map((service) => ({
   image: serviceImages[service.id],
 }));
 
-const productDetails: Partial<Record<(typeof products)[number]["id"], Partial<Pick<HomeCard, "title" | "description" | "image">>>> = {
+const productDetails: Partial<Record<ProductSlug, ProductCard>> = {
   "roller-shutters": { title: "Roller Shutter Door" },
   "fire-resistant-shutters": { title: "Fire Resistance Roller Shutter" },
   "retractable-gates": { title: "Retractable Door" },
 };
 
-export const homeProducts: readonly HomeCard[] = products.map((product) => ({
+export const homeProducts = products.map((product) => ({
   ...product,
   ...productDetails[product.id],
 }));

@@ -60,7 +60,7 @@
 .navigation summary::after { content: ""; display: inline-block; border: solid currentColor; border-width: 0 1px 1px 0; padding: .18rem; margin: 0 0 .18rem .5rem; transform: rotate(45deg); }
 .navigation details[open] summary::after { transform: rotate(225deg); margin-bottom: 0; }
 
-.navigation :is(a, span, summary) {
+.navigation :is(a, summary) {
   display: block;
   padding-block: .65rem;
   font-size: .92rem;
@@ -73,17 +73,12 @@
   text-underline-offset: .2em;
 }
 
-.navigation [aria-disabled="true"],
-.footerSecondary [aria-disabled="true"] {
-  color: var(--wireframe-muted);
-}
-
 .submenu {
   border: 1px solid var(--wireframe-line);
   background: var(--wireframe-paper);
 }
 
-.navigation .submenu :is(a, span) { padding: .55rem .75rem; }
+.navigation .submenu a { padding: .55rem .75rem; }
 .submenu li + li { border-top: 1px solid var(--wireframe-light-line); }
 .header :is(button, summary):focus-visible { outline: 2px solid var(--wireframe-ink); outline-offset: 3px; }
 

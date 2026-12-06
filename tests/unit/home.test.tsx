@@ -37,11 +37,10 @@ describe("homepage wireframe", () => {
       "/services/smart-mobile-access", "/services/door-repair-and-services", "/services/door-branding",
     ]);
     expect(products.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
-      "/products/roller-doors", "/products/roller-shutters",
+      "/products/roller-doors", "/products/roller-shutters", "/products/gates", "/products/fire-resistant-shutters",
+      "/products/retractable-gates", "/products/door-accessories",
     ]);
-    for (const section of [services, products]) {
-      expect(section.getAllByRole<HTMLButtonElement>("button").every((button) => button.disabled)).toBe(true);
-    }
+    expect(services.getByRole<HTMLButtonElement>("button", { name: "Call for repairs" }).disabled).toBe(true);
     const hero = within(screen.getByRole("region", { name: "The ultimate roller door experts." }));
     expect(hero.getByRole("link", { name: "Get a quote" }).getAttribute("href")).toBe("/contact");
     expect(within(screen.getByRole("region", { name: "Get a quote" })).getByRole("link", { name: "Contact us" }).getAttribute("href")).toBe("/contact");

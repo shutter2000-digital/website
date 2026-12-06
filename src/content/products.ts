@@ -17,7 +17,7 @@ function photoPlaceholders(caption: string, count: number): GalleryPhotos {
   return [{ caption }, ...Array.from({ length: count - 1 }, () => ({ caption }))];
 }
 
-const productDetails: Partial<Record<ProductSlug, ProductDetail>> = {
+const productDetails: Record<ProductSlug, ProductDetail> = {
   "roller-doors": {
     summary: "Custom roller doors for homes, businesses, and industrial spaces.",
     options: [
@@ -60,12 +60,76 @@ const productDetails: Partial<Record<ProductSlug, ProductDetail>> = {
       },
     ],
   },
+  gates: {
+    summary: "Gate options for pedestrian entrances, driveways, and vehicle access points.",
+    options: [
+      {
+        title: "Wicket gates",
+        description: "Consider a separate entrance for people arriving on foot.",
+        photos: photoPlaceholders("Wicket gate installation", 24),
+      },
+      {
+        title: "Barrier gates",
+        description: "Ask about a lifting-arm barrier for vehicle access at an entry or exit.",
+        photos: [{ caption: "Vehicle barrier gate" }],
+      },
+      {
+        title: "Swing gates",
+        description: "Allow room for hinged gate leaves to travel across the entrance.",
+        photos: [{ caption: "Swing gate installation" }],
+      },
+      {
+        title: "Sliding gates",
+        description: "Check the side clearance available for a gate to move along the entrance.",
+        photos: [{ caption: "Sliding gate installation" }],
+      },
+    ],
+  },
+  "fire-resistant-shutters": {
+    summary: "Shutter options for openings with fire safety requirements.",
+    options: [
+      {
+        title: "Fire-resistant shutters",
+        description: "Discuss the opening and the site's fire safety requirements when enquiring about a shutter for a shopping mall, warehouse, factory, or hospital.",
+        photos: [{ caption: "Shutter installation in progress" }, { caption: "Installed fire-resistant shutter" }],
+      },
+    ],
+  },
+  "retractable-gates": {
+    summary: "Folding grille options for offices, shopping malls, and other commercial properties.",
+    options: [
+      {
+        title: "Retractable security gates",
+        description: "Check the space needed for a folding grille to retract to one side and extend across the entrance.",
+        photos: [{ caption: "Retractable grille at a commercial entrance" }, { caption: "Retractable grille detail" }],
+      },
+    ],
+  },
+  "door-accessories": {
+    summary: "Hardware for securing, operating, and fitting doors and shutters.",
+    options: [
+      {
+        title: "Locks and latches",
+        description: "Match the lock or latch to the way the door or shutter closes.",
+        photos: [{ caption: "Keyed lock examples" }, { caption: "Latch and catch examples" }, { caption: "Shutter lock hardware" }],
+      },
+      {
+        title: "Operating hardware",
+        description: "Share your existing door or shutter type when asking about manual operating hardware.",
+        photos: [{ caption: "Manual operating handle" }, { caption: "Roller door assembly" }],
+      },
+      {
+        title: "Springs and fittings",
+        description: "Use the door model or details of the existing part to check which replacement hardware fits.",
+        photos: [{ caption: "Spring examples" }, { caption: "Round mounting fitting" }],
+      },
+    ],
+  },
 };
 
 export const productPreviewNote = "Product availability and specifications are pending verification.";
 
 export function findProduct(slug: string) {
   const product = products.find(({ id }) => id === slug);
-  const detail = product && productDetails[product.id];
-  return product && detail ? { ...product, ...detail } : undefined;
+  return product && { ...product, ...productDetails[product.id] };
 }

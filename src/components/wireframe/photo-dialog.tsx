@@ -31,8 +31,9 @@ export function PhotoDialog({ title, photos, startIndex, opener, onClose }: {
   useLayoutEffect(() => {
     const strip = thumbnails.current;
     const current = strip?.children[index];
-    if (!strip || !current) return;
+    if (!strip || !(current instanceof HTMLButtonElement)) return;
 
+    if (strip.contains(document.activeElement)) current.focus({ preventScroll: true });
     const stripBounds = strip.getBoundingClientRect();
     const currentBounds = current.getBoundingClientRect();
     if (currentBounds.left < stripBounds.left) strip.scrollLeft += currentBounds.left - stripBounds.left - 4;

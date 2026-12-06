@@ -118,7 +118,7 @@ a.serviceCard:hover h3 { text-decoration: underline; }
 .centeredTitle::after { margin-inline: auto; }
 .productCard { min-width: 0; padding: 1rem; border: 1px solid var(--wireframe-line); }
 .productCard .productMedia { aspect-ratio: 370 / 220; margin-bottom: .75rem; }
-.productCard :is(a, button) { margin-top: .65rem; text-transform: uppercase; }
+.productCard a { margin-top: .65rem; text-transform: uppercase; }
 .projectsGallery { --gallery-columns: 1; }
 .projectMedia { aspect-ratio: 16 / 10; }
 .projectCaption { margin-top: .55rem; }
