@@ -73,7 +73,7 @@ export function SiteHeader() {
                 Home
               </Link>
             </li>
-            <li><span aria-disabled="true">About Us</span></li>
+            <li><Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={() => setExpanded(false)}>About Us</Link></li>
             <li>
               <details>
                 <summary>Services</summary>

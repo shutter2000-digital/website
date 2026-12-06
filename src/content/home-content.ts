@@ -29,13 +29,6 @@ export const companyNotice = {
   language: "en",
 };
 
-export const companyStatistics: readonly { label: string; value?: string }[] = [
-  { label: "Projects completed" },
-  { label: "Years of experience" },
-  { label: "Satisfied clients" },
-  { label: "Workers employed" },
-];
-
 const serviceDetails: Record<(typeof services)[number]["id"], Pick<HomeCard, "description" | "image">> = {
   "smart-mobile-access": { description: "Open, close, and check a compatible roller door or gate from your phone." },
   "door-repair-and-services": { description: "Get help with a faulty roller door or arrange routine servicing." },

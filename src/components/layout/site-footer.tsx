@@ -28,7 +28,7 @@ export function SiteFooter() {
           <span>Shutter 2000 Plus</span>
           <nav aria-label="Footer navigation">
             <ul>
-              <li><span aria-disabled="true">About Us</span></li>
+              <li><Link href="/about">About Us</Link></li>
               <li><span aria-disabled="true">Contact Us</span></li>
               <li><Link href="/preview">Preview guide</Link></li>
               <li><a href="#top">Back to top</a></li>

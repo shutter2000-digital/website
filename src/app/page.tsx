@@ -1,9 +1,9 @@
 import { HomeGallery } from "@/components/home/home-gallery";
 import { HomeMedia } from "@/components/home/home-media";
 import styles from "@/components/home/home.module.css";
+import { CompanyStatistics } from "@/components/wireframe/company-statistics";
 import {
   companyNotice,
-  companyStatistics,
   featuredProjects,
   hero,
   homeProducts,
@@ -41,16 +41,7 @@ export default function HomePage() {
         <p className={styles.container} lang={companyNotice.language}>{companyNotice.text}</p>
       </section>
 
-      <section className={`${styles.section} ${styles.shaded}`} aria-label="Company statistics">
-        <dl className={`${styles.container} ${styles.statsGrid}`}>
-          {companyStatistics.map(({ label, value }) => (
-            <div key={label} className={styles.statistic}>
-              <dt>{label}</dt>
-              <dd aria-label={value ? undefined : "Figure pending verification"}>{value ?? "—"}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <CompanyStatistics />
 
       <section id="services" className={styles.section} aria-labelledby="home-services-title">
         <div className={styles.container}>

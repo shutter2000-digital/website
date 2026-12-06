@@ -109,23 +109,6 @@
 
 .primaryButton { background: var(--wireframe-muted); color: var(--wireframe-paper); }
 
-.statsGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 3vw, 2rem);
-}
-
-.statistic {
-  display: flex;
-  flex-direction: column-reverse;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.statistic dt { font-size: .85rem; }
-.statistic dd { font-size: 1.8rem; font-weight: 700; }
-.statistic dd::after { display: block; width: 3rem; height: 2px; margin: .3rem auto .65rem; background: var(--wireframe-line); content: ""; }
-
 .servicesGrid,
 .productsGrid { display: grid; gap: 1rem; margin-block: 1rem; }
 
@@ -181,7 +164,6 @@
 }
 
 @media (width >= 48rem) {
-  .statsGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .servicesGrid,
   .productsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .productsGrid { grid-template-rows: repeat(2, auto); grid-auto-flow: column; column-gap: clamp(1rem, 3vw, 2rem); }

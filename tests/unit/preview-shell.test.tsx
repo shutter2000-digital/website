@@ -5,14 +5,14 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 
 describe("website preview shell", () => {
-  it("connects Home and keeps pending destinations disconnected", () => {
+  it("connects Home and About Us and keeps pending destinations disconnected", () => {
     render(<SiteHeader />);
 
     const navigation = within(screen.getByRole("navigation", { name: "Main navigation" }));
 
-    expect(navigation.getAllByRole("link")).toHaveLength(1);
+    expect(navigation.getAllByRole("link")).toHaveLength(2);
     expect(navigation.getByRole("link", { name: /^Home$/ }).getAttribute("href")).toBe("/");
-    expect(navigation.getByText("About Us").tagName).toBe("SPAN");
+    expect(navigation.getByRole("link", { name: "About Us" }).getAttribute("href")).toBe("/about");
     expect(navigation.getByText("Contact Us").tagName).toBe("SPAN");
   });
 
@@ -22,6 +22,7 @@ describe("website preview shell", () => {
     const navigation = within(screen.getByRole("navigation", { name: "Footer navigation" }));
 
     expect(navigation.getByRole("link", { name: "Preview guide" }).getAttribute("href")).toBe("/preview");
+    expect(navigation.getByRole("link", { name: "About Us" }).getAttribute("href")).toBe("/about");
     expect(navigation.getByRole("link", { name: "Back to top" }).getAttribute("href")).toBe("#top");
   });
 });
