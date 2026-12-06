@@ -71,3 +71,49 @@ test("opens project and category hashes from the homepage and direct visits", as
   await page.goto("/projects#softlogic");
   await expect(page.getByRole("dialog", { name: "Retractable gate example" }).getByRole("status")).toHaveText("1 / 2");
 });
+
+test("previews project photos on mouse hover and opens the displayed photo on click", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/projects");
+  const card = page.locator("#one-galle-face");
+  const cover = card.locator("[data-placeholder]");
+  const initialSize = await cover.boundingBox();
+  const dialog = page.getByRole("dialog");
+
+  await card.hover();
+  await page.clock.runFor(1400);
+  await expect(cover).toContainText("Shutter detail");
+  expect(await cover.boundingBox()).toMatchObject({ width: initialSize?.width, height: initialSize?.height });
+  await card.click();
+  await expect(dialog.getByRole("status")).toHaveText("2 / 2");
+  await dialog.getByRole("button", { name: "Close" }).click();
+  await expect(cover).toContainText("Installation overview");
+
+  await page.locator("#page-title").hover();
+  await card.hover();
+  await page.clock.runFor(1400);
+  await expect(cover).toContainText("Shutter detail");
+  await card.press("Enter");
+  await expect(dialog.getByRole("status")).toHaveText("1 / 2");
+  await page.keyboard.press("Escape");
+
+  await page.locator("#page-title").hover();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await card.hover();
+  await page.clock.runFor(2800);
+  await expect(cover).toContainText("Installation overview");
+});
+
+test("opens the cover when a touch visitor taps a project", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, hasTouch: true, viewport: { width: 390, height: 844 } });
+  try {
+    await page.goto("/projects");
+    await page.locator("#one-galle-face").tap();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByRole("status")).toHaveText("1 / 2");
+    await dialog.getByRole("button", { name: "Close" }).tap();
+    await expect(page.locator("#one-galle-face")).toBeFocused();
+  } finally {
+    await page.close();
+  }
+});

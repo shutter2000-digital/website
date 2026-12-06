@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { projectCategories, type Project, type ProjectFilter } from "@/content/projects";
 import { MediaSlot } from "@/components/wireframe/media-slot";
 import { PhotoDialog } from "@/components/wireframe/photo-dialog";
@@ -9,6 +9,7 @@ import styles from "./projects.module.css";
 
 const filters = Object.keys(projectCategories) as ProjectFilter[];
 const pageSize = 8;
+const hoverCapability = "(any-hover: hover) and (prefers-reduced-motion: no-preference)";
 
 function filterProjects(projects: readonly Project[], filter: ProjectFilter) {
   return filter === "all" ? projects : projects.filter(({ category }) => category === filter);
@@ -16,16 +17,34 @@ function filterProjects(projects: readonly Project[], filter: ProjectFilter) {
 
 export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
   const [{ filter, limit }, setView] = useState<{ filter: ProjectFilter; limit: number }>({ filter: "all", limit: pageSize });
-  const [active, setActive] = useState<{ project: Project; opener: HTMLButtonElement }>();
+  const [active, setActive] = useState<{ project: Project; opener: HTMLButtonElement; index: number }>();
   const [cardRequest, setCardRequest] = useState<{ id: string; open: boolean }>();
+  const [preview, setPreview] = useState<{ id: string; index: number }>();
   const filterGroup = useRef<HTMLDivElement>(null);
+  const previewTimer = useRef<number>(undefined);
+  const pressedPointer = useRef<string>(undefined);
   const matching = filterProjects(projects, filter);
+
+  const resetPreview = useCallback(() => {
+    window.clearInterval(previewTimer.current);
+    setPreview(undefined);
+  }, []);
+
+  useEffect(() => {
+    const capability = window.matchMedia?.(hoverCapability);
+    capability?.addEventListener("change", resetPreview);
+    return () => {
+      window.clearInterval(previewTimer.current);
+      capability?.removeEventListener("change", resetPreview);
+    };
+  }, [resetPreview]);
 
   useEffect(() => {
     function readHash() {
       const hash = window.location.hash.slice(1);
       const category = filters.find((item) => item === (hash === "installation-examples" ? "commercial" : hash));
       if (category) {
+        resetPreview();
         setActive(undefined);
         setCardRequest(undefined);
         setView({ filter: category, limit: pageSize });
@@ -36,6 +55,7 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
       const project = projects.find(({ id }) => id === hash);
       if (!project) return;
 
+      resetPreview();
       setActive(undefined);
       setView((current) => {
         const filter = current.filter === project.category ? current.filter : "all";
@@ -49,7 +69,7 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
     readHash();
     window.addEventListener("hashchange", readHash);
     return () => window.removeEventListener("hashchange", readHash);
-  }, [projects]);
+  }, [projects, resetPreview]);
 
   useLayoutEffect(() => {
     if (!cardRequest) return;
@@ -60,13 +80,24 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
       const project = projects.find(({ id }) => id === cardRequest.id);
       if (project) {
         button.scrollIntoView?.({ block: "nearest" });
-        setActive({ project, opener: button });
+        setActive({ project, opener: button, index: 0 });
       }
     } else {
       button.focus();
     }
     setCardRequest(undefined);
   }, [cardRequest, projects]);
+
+  function startPreview(project: Project, pointerType: string) {
+    if (pointerType !== "mouse" || active || project.photos.length < 2 || !window.matchMedia?.(hoverCapability).matches) return;
+    resetPreview();
+    previewTimer.current = window.setInterval(() => {
+      setPreview((current) => ({
+        id: project.id,
+        index: ((current?.id === project.id ? current.index : 0) + 1) % project.photos.length,
+      }));
+    }, 1400);
+  }
 
   return (
     <section className={`${layout.panel} ${styles.index}`} aria-label="Project portfolio">
@@ -79,7 +110,10 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
               className={layout.button}
               aria-pressed={filter === category}
               onClick={() => {
-                if (category !== filter) setView({ filter: category, limit: pageSize });
+                if (category !== filter) {
+                  resetPreview();
+                  setView({ filter: category, limit: pageSize });
+                }
               }}
             >
               {projectCategories[category]}
@@ -87,31 +121,43 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
           ))}
         </div>
         <ul id="project-grid" className={styles.grid} role="list">
-          {matching.slice(0, limit).map((project) => (
-            <li key={project.id}>
-              <button
-                className={`${styles.card} ${project.squareCover ? styles.square : ""}`}
-                id={project.id}
-                type="button"
-                aria-haspopup="dialog"
-                aria-labelledby={`${project.id}-title`}
-                aria-describedby={`${project.id}-work`}
-                onClick={(event) => setActive({ project, opener: event.currentTarget })}
-              >
-                <MediaSlot
-                  image={project.photos[0].image}
-                  label="Project photo placeholder"
-                  className={styles.cover}
-                  sizes="(min-width: 70rem) 31rem, (min-width: 48rem) 45vw, 92vw"
-                />
-                <span className={styles.caption}>
-                  <strong id={`${project.id}-title`}>{project.title}</strong>
-                  <span id={`${project.id}-work`}>{project.work}</span>
-                </span>
-                <span className={styles.view} aria-hidden="true">⤢</span>
-              </button>
-            </li>
-          ))}
+          {matching.slice(0, limit).map((project) => {
+            const index = preview?.id === project.id ? preview.index : 0;
+            const photo = project.photos[index];
+            return (
+              <li key={project.id}>
+                <button
+                  className={`${styles.card} ${project.squareCover ? styles.square : ""}`}
+                  id={project.id}
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-labelledby={`${project.id}-title`}
+                  aria-describedby={`${project.id}-work`}
+                  onPointerEnter={(event) => startPreview(project, event.pointerType)}
+                  onPointerLeave={resetPreview}
+                  onPointerDown={(event) => { pressedPointer.current = event.pointerType; }}
+                  onClick={(event) => {
+                    const startIndex = event.detail > 0 && pressedPointer.current === "mouse" ? index : 0;
+                    pressedPointer.current = undefined;
+                    resetPreview();
+                    setActive({ project, opener: event.currentTarget, index: startIndex });
+                  }}
+                >
+                  <MediaSlot
+                    image={photo.image}
+                    label={`Photo placeholder · ${photo.caption}`}
+                    className={styles.cover}
+                    sizes="(min-width: 70rem) 31rem, (min-width: 48rem) 45vw, 92vw"
+                  />
+                  <span className={styles.caption}>
+                    <strong id={`${project.id}-title`}>{project.title}</strong>
+                    <span id={`${project.id}-work`}>{project.work}</span>
+                  </span>
+                  <span className={styles.view} aria-hidden="true">⤢</span>
+                </button>
+              </li>
+            );
+          })}
         </ul>
         {matching.length > limit && (
           <button
@@ -127,7 +173,7 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
           </button>
         )}
       </div>
-      {active && <PhotoDialog title={active.project.title} photos={active.project.photos} startIndex={0} opener={active.opener} onClose={() => setActive(undefined)} />}
+      {active && <PhotoDialog title={active.project.title} photos={active.project.photos} startIndex={active.index} opener={active.opener} onClose={() => setActive(undefined)} />}
     </section>
   );
 }
