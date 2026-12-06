@@ -14,7 +14,7 @@ export const services = [
   {
     id: "door-branding",
     title: "Door Branding",
-    href: undefined,
+    href: "/services/door-branding",
     summary: "Show your business name, logo, or promotional graphics on your roller shutter.",
   },
 ] as const;

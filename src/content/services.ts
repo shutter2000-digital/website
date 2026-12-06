@@ -4,13 +4,13 @@ import { services, type ServiceSlug } from "./site-navigation";
 type ServiceDetail = {
   heading: string;
   description: string;
-  action: { type: "contact" | "repair"; label: string };
+  action: { type: "contact" | "repair"; label: string } | { type: "samples"; label: string; heading: string };
   photos: GalleryPhotos;
   topics?: { title: string; items: readonly { title: string; description: string }[] };
   enquiry: { title: string; label: string };
 };
 
-const serviceDetails: Partial<Record<ServiceSlug, ServiceDetail>> = {
+const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   "smart-mobile-access": {
     heading: "Control your door from your phone",
     description: "Have your door type and opener model ready when you enquire. We can check compatibility and explain what your setup needs.",
@@ -41,10 +41,16 @@ const serviceDetails: Partial<Record<ServiceSlug, ServiceDetail>> = {
     },
     enquiry: { title: "Need a repair or service?", label: "Contact the service team" },
   },
+  "door-branding": {
+    heading: "Put your brand on your shutter",
+    description: "Share a photo of your shop or office shutter, its approximate size, and the artwork or wording you want to display.",
+    action: { type: "samples", label: "View branding samples", heading: "Door branding samples" },
+    photos: [{ caption: "Promotional storefront graphics" }, { caption: "Multi-brand shutter graphics" }],
+    enquiry: { title: "Planning your door branding?", label: "Get a branding quote" },
+  },
 };
 
 export function findService(slug: string) {
   const service = services.find(({ id }) => id === slug);
-  const detail = service && serviceDetails[service.id];
-  return service && detail ? { ...service, ...detail } : undefined;
+  return service && { ...service, ...serviceDetails[service.id] };
 }

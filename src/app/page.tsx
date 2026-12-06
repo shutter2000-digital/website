@@ -49,18 +49,18 @@ export default function HomePage() {
         <div className={styles.container}>
           <h2 id="home-services-title">What we do</h2>
           <ul className={styles.servicesGrid} role="list">
-            {homeServices.map(({ id, title, description, image, href }) => {
-              const contents = <>
-                <MediaSlot image={image} className={styles.serviceMedia} sizes="2rem" />
-                <div>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </div>
-                <span aria-hidden="true">→</span>
-              </>;
-              return <li key={id}>{href ? <Link className={styles.serviceCard} href={href}>{contents}</Link>
-                : <div className={styles.serviceCard}>{contents}</div>}</li>;
-            })}
+            {homeServices.map(({ id, title, description, image, href }) => (
+              <li key={id}>
+                <Link className={styles.serviceCard} href={href}>
+                  <MediaSlot image={image} className={styles.serviceMedia} sizes="2rem" />
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </div>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
           </ul>
           <div className={styles.repairCallout}>
             <p><strong>Need a repair or service?</strong></p>

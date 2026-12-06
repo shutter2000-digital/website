@@ -28,7 +28,7 @@ export const companyNotice = {
 
 const serviceImages: Partial<Record<(typeof services)[number]["id"], SiteImage>> = {};
 
-export const homeServices: readonly HomeCard[] = services.map((service) => ({
+export const homeServices = services.map((service) => ({
   ...service,
   description: service.summary,
   image: serviceImages[service.id],

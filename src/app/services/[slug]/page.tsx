@@ -12,7 +12,7 @@ import styles from "./service.module.css";
 type ServicePageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return services.filter(({ href }) => href).map(({ id }) => ({ slug: id }));
+  return services.map(({ id }) => ({ slug: id }));
 }
 
 export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
@@ -25,6 +25,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   if (!service) notFound();
 
   const { title, summary, heading, description, action, photos, topics, enquiry } = service;
+  const samples = action.type === "samples" ? action.heading : undefined;
 
   return (
     <div className={layout.page}>
@@ -35,14 +36,17 @@ export default async function ServicePage({ params }: ServicePageProps) {
             <h2 id="service-intro-title">{heading}</h2>
             <div className={layout.rule} />
             <p>{description}</p>
-            {action.type === "repair" ? (
+            {action.type === "samples" && <a className={layout.primaryButton} href="#branding-samples">{action.label}</a>}
+            {action.type === "repair" && (
               <button className={layout.primaryButton} type="button" disabled>{action.label}</button>
-            ) : (
+            )}
+            {action.type === "contact" && (
               <Link className={layout.primaryButton} href="/contact">{action.label}</Link>
             )}
           </div>
           <div id="service-media">
-            <CaptionedGallery title={title} photos={photos} />
+            {samples && <h3 className={styles.samples} id="branding-samples" tabIndex={-1}>{samples}</h3>}
+            <CaptionedGallery title={samples ?? title} photos={photos} />
           </div>
         </div>
       </section>
