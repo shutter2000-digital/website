@@ -36,6 +36,9 @@ describe("homepage wireframe", () => {
     expect(services.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
       "/services/smart-mobile-access", "/services/door-repair-and-services", "/services/door-branding",
     ]);
+    expect(products.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      "/products/roller-doors", "/products/roller-shutters",
+    ]);
     for (const section of [services, products]) {
       expect(section.getAllByRole<HTMLButtonElement>("button").every((button) => button.disabled)).toBe(true);
     }

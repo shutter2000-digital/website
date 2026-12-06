@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { CaptionedGallery } from "@/components/wireframe/captioned-gallery";
+import { PageMasthead } from "@/components/wireframe/page-masthead";
+import { QuotePrompt } from "@/components/wireframe/quote-prompt";
+import layout from "@/components/wireframe/interior.module.css";
+import { companyQuote } from "@/content/company-content";
+import { findProduct, productPreviewNote } from "@/content/products";
+import { products } from "@/content/site-navigation";
+import styles from "./product.module.css";
+
+type ProductPageProps = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return products.filter(({ href }) => href).map(({ id }) => ({ slug: id }));
+}
+
+export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+  const product = findProduct((await params).slug);
+  return product ? { title: product.title, description: product.summary } : {};
+}
+
+export default async function ProductPage({ params }: ProductPageProps) {
+  const product = findProduct((await params).slug);
+  if (!product) notFound();
+
+  return (
+    <div className={layout.page}>
+      <PageMasthead title={product.title} description={product.summary} parent={{ label: "Products", href: "/#products" }} />
+      <section className={layout.panel} aria-labelledby="product-options-title">
+        <div className={layout.container}>
+          <h2 id="product-options-title">{product.options.length > 1 ? "Available options" : "Product details"}</h2>
+          <p className={styles.note}>{productPreviewNote}</p>
+          {product.options.map(({ title, description, points, photos }) => (
+            <article key={title} className={styles.option}>
+              <div className={styles.copy}>
+                <h3 className={styles.heading}>{title}</h3>
+                <div className={layout.rule} />
+                <p>{description}</p>
+                {points && <ul className={styles.points} role="list">
+                  {points.map((point) => <li key={point}>{point}</li>)}
+                </ul>}
+              </div>
+              <div className={styles.media}>
+                <CaptionedGallery title={`${title} photos`} photos={photos} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <QuotePrompt {...companyQuote} href="/contact" />
+    </div>
+  );
+}

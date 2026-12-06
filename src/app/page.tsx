@@ -73,12 +73,13 @@ export default function HomePage() {
         <div className={styles.container}>
           <h2 id="home-products-title" className={styles.centeredTitle}>What we offer</h2>
           <ul className={styles.productsGrid} role="list">
-            {homeProducts.map(({ id, title, description, image }) => (
+            {homeProducts.map(({ id, title, description, image, href }) => (
               <li key={id} className={styles.productCard}>
                 <MediaSlot image={image} label="Product photo" className={styles.productMedia} sizes="(min-width: 48rem) 31vw, 92vw" />
                 <h3>{title}</h3>
                 {description && <p>{description}</p>}
-                <button className={styles.button} type="button" aria-label={`Read more about ${title}`} disabled>Read more</button>
+                {href ? <Link className={styles.button} href={href} aria-label={`Read more about ${title}`}>Read more</Link>
+                  : <button className={styles.button} type="button" aria-label={`Read more about ${title}`} disabled>Read more</button>}
               </li>
             ))}
           </ul>
