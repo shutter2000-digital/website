@@ -35,6 +35,7 @@ Filled primary actions use `#dc1a22` with white labels. Hover uses `#b9141b`.
 ## Change and verify the theme
 
 1. Review the semantic role and its callers before editing the palette or the role mapping. Update paired foregrounds and interaction states together. Add a separate role when two surfaces need independent changes.
-2. Run `pnpm lint` and the [repository checks](../../README.md#verify-a-checkout). Compare desktop and mobile rendering, keyboard focus, reduced motion, and contrast. Update this guide and the wireframe implementation guide wherever a documented rule changes.
+2. Open `/design-system` under `pnpm dev` for palette, typography, field, control, and focus examples. The route uses synthetic data and returns 404 from the production build.
+3. Run `pnpm lint` and the [repository checks](../../README.md#verify-a-checkout). Compare desktop and mobile rendering, keyboard focus, reduced motion, and contrast. Update this guide and the wireframe implementation guide wherever a documented rule changes.
 
 The [color check](../../scripts/check-ui-colors.mjs) covers authored CSS declarations and literal component styles and utilities. Use semantic classes in a typed map for data-driven states. Keep computed styling tied to semantic CSS properties. Review computed values and asset colors by inspection. Brand marks and photos keep their authored colors. Document any further exception with its file and reason.

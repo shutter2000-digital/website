@@ -35,7 +35,7 @@ Open <http://127.0.0.1:3000>. The foundation needs no local credentials or envir
 
 ## Replace preview assets and styling
 
-Place approved images under `public/` and add an `image` with a root-relative `src` and suitable `alt` to the corresponding record in `src/content/`. The homepage, projects, services, and product files hold media references and display copy. The first photo in a project record supplies the cover on Projects and Featured Projects. For a decorative image, use an empty alternative when nearby text conveys the same information. Edit semantic styling through [the design system](docs/design/design-system.md).
+Place approved images under `public/` and add an `image` with a root-relative `src` and suitable `alt` to the corresponding record in `src/content/`. The homepage, projects, services, and product files hold media references and display copy. The first photo in a project record supplies the cover on Projects and Featured Projects. For a decorative image, use an empty alternative when nearby text conveys the same information. Edit semantic styling through [the design system](docs/design/design-system.md). Open `/design-system` under `pnpm dev` to review tokens and controls.
 
 Import UI icons by name from `lucide-react`. Give each icon-only control an accessible name and hide decorative SVGs from assistive technology.
 
