@@ -24,10 +24,15 @@ describe("homepage wireframe", () => {
   it("shows each service and product and keeps pending actions disconnected", () => {
     render(<HomePage />);
 
-    const services = within(screen.getByRole("region", { name: "What we do" }));
-    const products = within(screen.getByRole("region", { name: "What we offer" }));
+    const servicesSection = screen.getByRole("region", { name: "What we do" });
+    const productsSection = screen.getByRole("region", { name: "What we offer" });
+    const services = within(servicesSection);
+    const products = within(productsSection);
+    expect(servicesSection.id).toBe("services");
+    expect(productsSection.id).toBe("products");
     expect(services.getAllByRole("listitem")).toHaveLength(3);
     expect(products.getAllByRole("listitem")).toHaveLength(6);
+    expect(services.queryByText("View all services")).toBeNull();
     expect(screen.queryAllByRole("link")).toHaveLength(0);
     for (const section of [services, products, within(screen.getByRole("region", { name: "Get a quote" }))]) {
       expect(section.getAllByRole<HTMLButtonElement>("button").every((button) => button.disabled)).toBe(true);

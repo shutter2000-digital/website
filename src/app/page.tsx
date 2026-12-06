@@ -37,7 +37,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={`${styles.section} ${styles.compact} ${styles.shaded}`} aria-label="Company-name notice">
+      <section className={`${styles.section} ${styles.compact} ${styles.shaded} ${styles.notice}`} aria-label="Company-name notice">
         <p className={styles.container} lang={companyNotice.language}>{companyNotice.text}</p>
       </section>
 
@@ -52,7 +52,7 @@ export default function HomePage() {
         </dl>
       </section>
 
-      <section className={styles.section} aria-labelledby="home-services-title">
+      <section id="services" className={styles.section} aria-labelledby="home-services-title">
         <div className={styles.container}>
           <h2 id="home-services-title">What we do</h2>
           <ul className={styles.servicesGrid} role="list">
@@ -67,7 +67,6 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <button className={styles.button} type="button" disabled>View all services</button>
           <div className={styles.repairCallout}>
             <p><strong>Need a repair or service?</strong></p>
             <button className={styles.primaryButton} type="button" disabled>Call for repairs</button>
@@ -75,7 +74,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="home-products-title">
+      <section id="products" className={styles.section} aria-labelledby="home-products-title">
         <div className={styles.container}>
           <h2 id="home-products-title" className={styles.centeredTitle}>What we offer</h2>
           <ul className={styles.productsGrid} role="list">

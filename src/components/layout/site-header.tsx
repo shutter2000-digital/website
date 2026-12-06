@@ -78,7 +78,6 @@ export function SiteHeader() {
               <details>
                 <summary>Services</summary>
                 <ul className={styles.submenu}>
-                  <li><span aria-disabled="true">All services</span></li>
                   {services.map(({ id, title }) => <li key={id}><span aria-disabled="true">{title}</span></li>)}
                 </ul>
               </details>

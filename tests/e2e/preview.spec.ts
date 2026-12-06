@@ -42,11 +42,12 @@ test("opens the site disclosures and restores focus with Escape", async ({ page 
   await expect(navigation.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
   const services = navigation.locator("summary").filter({ hasText: /^Services$/ });
   const products = navigation.locator("summary").filter({ hasText: /^Products$/ });
-  const allServices = navigation.getByText("All services", { exact: true });
+  const smartAccess = navigation.getByText("Easy Access with Smart Mobile App", { exact: true });
   await services.press("Enter");
-  await expect(allServices).toBeVisible();
+  await expect(smartAccess).toBeVisible();
+  await expect(navigation.getByText("All services", { exact: true })).toHaveCount(0);
   await products.click();
-  await expect(allServices).toBeHidden();
+  await expect(smartAccess).toBeHidden();
   await expect(navigation.getByText("Roller Doors", { exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(products).toBeFocused();
