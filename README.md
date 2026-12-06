@@ -4,7 +4,7 @@ Independent Next.js + TypeScript website modernization prototype for Shutter 200
 
 ## Status
 
-The development preview includes a home page, a preview guide, and an accessible shared shell. Product, service, project, and enquiry features are later backlog items. Approved wording, imagery, and publication remain company decisions under WEB-001 and the adoption gates.
+The development preview includes the Final Wireframe homepage, a preview guide, and a shared header and footer. Homepage navigation and actions for future product, service, project, and enquiry pages are shown without destinations. Approved wording, imagery, and publication remain company decisions under WEB-001 and the adoption gates.
 
 ## Structure
 
@@ -12,7 +12,8 @@ The development preview includes a home page, a preview guide, and an accessible
 | --- | --- |
 | `src/app/` | Next.js App Router pages, global tokens and preview metadata |
 | `src/components/layout/` | Shared header, navigation, main and footer |
-| `src/content/` | Reserved for reviewed structured content |
+| `src/components/home/` | Homepage media, gallery interactions, and layout styles |
+| `src/content/` | Homepage content and shared service and product labels |
 | `tests/unit/` and `tests/e2e/` | Component tests and desktop/narrow Chromium smoke tests |
 | `.github/workflows/ci.yaml` | Pull request and main-branch verification |
 | `docs/` | Design baseline, backlog and implementation decisions |
@@ -27,6 +28,10 @@ pnpm dev
 ```
 
 Open <http://127.0.0.1:3000>. The foundation needs no local credentials or environment file. On Windows PowerShell, use `npm.cmd` and `pnpm.cmd` if the script shims are blocked by the execution policy.
+
+## Replace homepage assets and styling
+
+Place approved images under `public/` and add an `image` with a root-relative `src` and suitable `alt` to its record in `src/content/home-content.ts`. The media component will render the photo in the existing responsive slot. Use an empty alternative for a decorative image when nearby text already conveys the same information. Replace the grayscale tokens in `src/app/globals.css` and adjust the scoped styles in `src/components/home/` and `src/components/layout/` when the final styling is ready.
 
 ## Verify a checkout
 

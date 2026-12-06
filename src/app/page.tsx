@@ -1,7 +1,16 @@
 import { HomeGallery } from "@/components/home/home-gallery";
 import { HomeMedia } from "@/components/home/home-media";
 import styles from "@/components/home/home.module.css";
-import { companyNotice, companyStatistics, featuredProjects, hero, homeProducts, homeServices } from "@/content/home-content";
+import {
+  companyNotice,
+  companyStatistics,
+  featuredProjects,
+  hero,
+  homeProducts,
+  homeServices,
+  partnerLogos,
+  testimonials,
+} from "@/content/home-content";
 
 export default function HomePage() {
   return (
@@ -104,6 +113,41 @@ export default function HomePage() {
             </li>
           ))}
         </HomeGallery>
+      </section>
+
+      <section className={styles.section} aria-labelledby="home-testimonials-title">
+        <div className={styles.container}>
+          <h2 id="home-testimonials-title" className={styles.ruledTitle}>What customers say</h2>
+          <HomeGallery className={styles.testimonialsGallery} label="Testimonial gallery">
+            {testimonials.map(({ id, name, quote, image }) => (
+              <li key={id}>
+                <figure className={styles.testimonialCard}>
+                  <HomeMedia image={image} label="Portrait" className={styles.portraitMedia} sizes="4rem" />
+                  {quote && <blockquote>{quote}</blockquote>}
+                  <figcaption><strong>{name ?? "Testimonial pending"}</strong></figcaption>
+                </figure>
+              </li>
+            ))}
+          </HomeGallery>
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.compact}`} aria-label="Partner logos">
+        <div className={styles.container}>
+          <HomeGallery className={styles.partnersGallery} label="Partner logo gallery">
+            {partnerLogos.map(({ id, placeholder, image }) => (
+              <li key={id}>
+                <HomeMedia
+                  image={image}
+                  label={placeholder}
+                  className={styles.partnerMedia}
+                  sizes="(min-width: 62rem) 19vw, (min-width: 48rem) 24vw, (min-width: 36rem) 32vw, 46vw"
+                  fit="contain"
+                />
+              </li>
+            ))}
+          </HomeGallery>
+        </div>
       </section>
 
       <section className={`${styles.section} ${styles.shaded}`} aria-labelledby="home-quote-title">

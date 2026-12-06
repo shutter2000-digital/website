@@ -15,6 +15,8 @@ describe("homepage wireframe", () => {
       "What we do",
       "What we offer",
       "Featured Projects",
+      "What customers say",
+      "Partner logos",
       "Get a quote",
     ]);
   });
@@ -30,7 +32,8 @@ describe("homepage wireframe", () => {
     for (const section of [services, products, within(screen.getByRole("region", { name: "Get a quote" }))]) {
       expect(section.getAllByRole<HTMLButtonElement>("button").every((button) => button.disabled)).toBe(true);
     }
-    expect(screen.getByRole<HTMLButtonElement>("button", { name: "Our projects" }).disabled).toBe(true);
+    const hero = within(screen.getByRole("region", { name: "The ultimate roller door experts." }));
+    expect(hero.getAllByRole<HTMLButtonElement>("button").every((button) => button.disabled)).toBe(true);
   });
 
   it("shows all six featured project positions without linking to the pending project page", () => {
@@ -40,5 +43,14 @@ describe("homepage wireframe", () => {
     expect(projects.getAllByRole("listitem")).toHaveLength(6);
     expect(projects.getByText("1 / 6")).toBeDefined();
     expect(projects.queryAllByRole("link")).toHaveLength(0);
+  });
+
+  it("renders six pending testimonials and 22 partner logo slots", () => {
+    render(<HomePage />);
+
+    const testimonials = within(screen.getByRole("group", { name: "Testimonial gallery" }));
+    const partners = within(screen.getByRole("group", { name: "Partner logo gallery" }));
+    expect(testimonials.getAllByText("Testimonial pending")).toHaveLength(6);
+    expect(partners.getAllByRole("listitem")).toHaveLength(22);
   });
 });

@@ -24,3 +24,49 @@ test("scrolls the featured projects by one card and disables controls at the end
   }
   await expect(next).toBeDisabled();
 });
+
+test("updates the testimonial and partner gallery controls when the tracks scroll", async ({ page }) => {
+  await page.goto("/");
+
+  for (const [label, size] of [["Testimonial gallery", 6], ["Partner logo gallery", 22]] as const) {
+    const gallery = page.getByRole("group", { name: label, exact: true });
+    const items = gallery.getByRole("list", { name: `${label} items` });
+    const previous = gallery.getByRole("button", { name: /^Previous item/ });
+    const next = gallery.getByRole("button", { name: /^Next item/ });
+    const position = gallery.getByRole("status");
+
+    await expect(position).toHaveText(`1 / ${size}`);
+    await next.click();
+    await expect(position).toHaveText(`2 / ${size}`);
+    await items.evaluate((track) => { track.scrollLeft = track.scrollWidth; });
+    await expect(next).toBeDisabled();
+    await expect(previous).toBeEnabled();
+    await items.evaluate((track) => { track.scrollLeft = 0; });
+    await expect(position).toHaveText(`1 / ${size}`);
+    await expect(previous).toBeDisabled();
+  }
+});
+
+test("matches the responsive wireframe gallery widths without page overflow", async ({ page }) => {
+  await page.goto("/");
+
+  const tracks = page.getByRole("list", { name: /gallery items$/ });
+  for (const [width, columns] of [
+    [320, [1, 1, 2]],
+    [390, [1, 1, 2]],
+    [576, [2, 1, 3]],
+    [767, [2, 1, 3]],
+    [768, [3, 1, 4]],
+    [992, [4, 3, 5]],
+    [1440, [4, 3, 5]],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    const visibleItems = await tracks.evaluateAll((lists) => lists.map((list) => {
+      const right = list.getBoundingClientRect().right;
+      return Array.from(list.children).filter((item) => item.getBoundingClientRect().right <= right + 1).length;
+    }));
+    expect(visibleItems, `Gallery columns at ${width}px`).toEqual([...columns]);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `Page overflow at ${width}px`).toBe(0);
+  }
+});
