@@ -1,24 +1,13 @@
 .details { margin-top: .85rem; }
-.details dt { padding-top: .8rem; border-top: 1px solid var(--wireframe-light-line); }
-.details dd { margin-bottom: .85rem; color: var(--wireframe-muted); }
+.details dt { padding-top: .8rem; border-top: 1px solid var(--border-subtle); }
+.details dd { margin-bottom: .85rem; color: var(--muted-foreground); }
 .details dd:last-child { margin-bottom: 0; }
 
 .enquiry, .location { display: grid; justify-items: start; gap: .8rem; }
 .enquiry { margin-top: .65rem; }
-.enquiry p, .location p { color: var(--wireframe-muted); }
+.enquiry p, .location p { color: var(--muted-foreground); }
 .enquiry p { font-size: .9rem; }
 .fields { display: grid; width: 100%; gap: .75rem; }
-.fields label { display: grid; gap: .3rem; min-width: 0; font-size: .88rem; }
-
-.fields :is(input, textarea) {
-  width: 100%;
-  min-width: 0;
-  padding: .5rem;
-  border: 1px solid #888;
-  background: var(--wireframe-shade);
-}
-
-.fields textarea { min-height: 6rem; }
 .showroom { align-items: center; }
 
 @media (width >= 36rem) {

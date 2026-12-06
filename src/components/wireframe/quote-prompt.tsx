@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ButtonLink } from "@/components/ui/button";
 import styles from "./interior.module.css";
 
 export function QuotePrompt({ title, description, label, href }: {
@@ -12,7 +12,7 @@ export function QuotePrompt({ title, description, label, href }: {
       <div className={`${styles.container} ${styles.quote}`}>
         <h2 id="quote-title">{title}</h2>
         {description && <p>{description}</p>}
-        <Link className={styles.primaryButton} href={href}>{label}</Link>
+        <ButtonLink variant="primary" href={href}>{label}</ButtonLink>
       </div>
     </section>
   );

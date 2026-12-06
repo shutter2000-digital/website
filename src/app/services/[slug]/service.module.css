@@ -3,8 +3,8 @@
 .copy :is(a, button) { margin-top: 1rem; }
 .samples { width: fit-content; margin-bottom: .75rem; scroll-margin-top: 1rem; }
 .topics { display: grid; gap: 1rem; margin-top: 1rem; }
-.topics li { border-top: 1px solid var(--wireframe-line); padding-top: .75rem; }
-.topics p { margin-top: .4rem; color: var(--wireframe-muted); font-size: .9rem; }
+.topics li { border-top: 1px solid var(--border); padding-top: .75rem; }
+.topics p { margin-top: .4rem; color: var(--muted-foreground); font-size: .9rem; }
 
 @media (width >= 48rem) {
   .intro { grid-template-columns: repeat(2, minmax(0, 1fr)); }

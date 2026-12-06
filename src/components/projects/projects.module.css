@@ -1,7 +1,6 @@
 .portfolio { --interior-width: 64rem; }
 .index { padding-block-start: clamp(1.25rem, 3vw, 2.5rem); }
 .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
-.filters button[aria-pressed="true"] { background: var(--wireframe-ink); color: var(--wireframe-paper); }
 .grid { display: grid; align-items: start; gap: clamp(1.75rem, 4vw, 3rem); }
 .loadMore { display: flex; width: fit-content; max-width: 100%; margin-block-start: 1.5rem; margin-inline-start: auto; }
 
@@ -19,8 +18,8 @@
 .cover { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
 .caption { display: grid; gap: .2rem; }
 .caption strong { font-size: clamp(1rem, 2.2vw, 1.35rem); }
-.caption > span { color: var(--wireframe-muted); font-size: .88rem; }
-.view { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--wireframe-line); }
+.caption > span { color: var(--muted-foreground); font-size: .88rem; }
+.view { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--border); }
 
 @media (width >= 48rem) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

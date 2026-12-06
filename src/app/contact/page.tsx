@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { FieldLabel, Input, Textarea } from "@/components/ui/field";
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import { MediaSlot } from "@/components/wireframe/media-slot";
@@ -33,14 +35,14 @@ export default function ContactPage() {
               <p>{formStatus}</p>
               <div className={styles.fields} role="group" aria-label="Enquiry fields">
                 {enquiryFields.map(({ id, label, type, required }) => (
-                  <label key={id} className={type === "textarea" ? styles.wide : undefined}>
+                  <FieldLabel key={id} className={type === "textarea" ? styles.wide : undefined}>
                     <span>{label}{required && <span aria-hidden="true"> *</span>}</span>
-                    {type === "textarea" ? <textarea disabled />
-                      : <input type={type} disabled />}
-                  </label>
+                    {type === "textarea" ? <Textarea disabled />
+                      : <Input type={type} disabled />}
+                  </FieldLabel>
                 ))}
               </div>
-              <button className={layout.button} type="button" disabled>Send message</button>
+              <Button disabled>Send message</Button>
             </div>
           </section>
         </div>
@@ -50,7 +52,7 @@ export default function ContactPage() {
           <div className={styles.location}>
             <h2 id="showroom-title">{showroom.title}</h2>
             <p>{showroom.address}</p>
-            <button className={layout.button} type="button" disabled>Open in Google Maps</button>
+            <Button disabled>Open in Google Maps</Button>
           </div>
           <MediaSlot label={showroom.map} sizes="(min-width: 80rem) 41rem, (min-width: 48rem) 54vw, 92vw" exposePlaceholder />
         </div>

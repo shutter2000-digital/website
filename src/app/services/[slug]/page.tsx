@@ -1,5 +1,5 @@
+import { Button, ButtonLink } from "@/components/ui/button";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaptionedGallery } from "@/components/wireframe/captioned-gallery";
 import { PageMasthead } from "@/components/wireframe/page-masthead";
@@ -36,12 +36,12 @@ export default async function ServicePage({ params }: ServicePageProps) {
             <h2 id="service-intro-title">{heading}</h2>
             <div className={layout.rule} />
             <p>{description}</p>
-            {action.type === "samples" && <a className={layout.primaryButton} href="#branding-samples">{action.label}</a>}
+            {action.type === "samples" && <ButtonLink variant="primary" href="#branding-samples">{action.label}</ButtonLink>}
             {action.type === "repair" && (
-              <button className={layout.primaryButton} type="button" disabled>{action.label}</button>
+              <Button variant="primary" disabled>{action.label}</Button>
             )}
             {action.type === "contact" && (
-              <Link className={layout.primaryButton} href="/contact">{action.label}</Link>
+              <ButtonLink variant="primary" href="/contact">{action.label}</ButtonLink>
             )}
           </div>
           <div id="service-media">

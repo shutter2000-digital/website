@@ -11,12 +11,12 @@ export default function PreviewPage() {
         <h1 className="text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">
           About this preview
         </h1>
-        <p className="mt-4 leading-relaxed text-muted sm:text-lg">
+        <p className="mt-4 leading-relaxed text-preview-muted-foreground sm:text-lg">
           Use the Home link to return to the homepage. The first Tab reveals the shortcut to the main content.
         </p>
-        <section className="mt-8 rounded-xl border border-line bg-panel p-5 sm:p-7">
+        <section className="mt-8 rounded-xl border border-preview-border bg-preview-panel text-preview-panel-foreground p-5 sm:p-7">
           <h2 className="text-xl font-semibold tracking-tight">Company review</h2>
-          <p className="mt-2 leading-relaxed text-muted">
+          <p className="mt-2 leading-relaxed text-preview-muted-foreground">
             Product information, imagery, and enquiry handling are pending company approval.
           </p>
         </section>
