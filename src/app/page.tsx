@@ -1,16 +1,16 @@
 import { HomeGallery } from "@/components/home/home-gallery";
-import { HomeMedia } from "@/components/home/home-media";
+import { MediaSlot } from "@/components/wireframe/media-slot";
 import styles from "@/components/home/home.module.css";
 import { CompanyStatistics } from "@/components/wireframe/company-statistics";
 import {
   companyNotice,
-  featuredProjects,
   hero,
   homeProducts,
   homeServices,
   partnerLogos,
   testimonials,
 } from "@/content/home-content";
+import { featuredProjects } from "@/content/projects";
 
 export default function HomePage() {
   return (
@@ -18,7 +18,7 @@ export default function HomePage() {
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.container}>
           <div className={styles.heroBanner}>
-            <HomeMedia
+            <MediaSlot
               image={hero.image}
               label="Hero image"
               className={styles.heroMedia}
@@ -49,7 +49,7 @@ export default function HomePage() {
           <ul className={styles.servicesGrid} role="list">
             {homeServices.map(({ id, title, description, image }) => (
               <li key={id} className={styles.serviceCard}>
-                <HomeMedia image={image} className={styles.serviceMedia} sizes="2rem" />
+                <MediaSlot image={image} className={styles.serviceMedia} sizes="2rem" />
                 <div>
                   <h3>{title}</h3>
                   <p>{description}</p>
@@ -71,7 +71,7 @@ export default function HomePage() {
           <ul className={styles.productsGrid} role="list">
             {homeProducts.map(({ id, title, description, image }) => (
               <li key={id} className={styles.productCard}>
-                <HomeMedia image={image} label="Product photo" className={styles.productMedia} sizes="(min-width: 48rem) 31vw, 92vw" />
+                <MediaSlot image={image} label="Product photo" className={styles.productMedia} sizes="(min-width: 48rem) 31vw, 92vw" />
                 <h3>{title}</h3>
                 {description && <p>{description}</p>}
                 <button className={styles.button} type="button" aria-label={`Read more about ${title}`} disabled>Read more</button>
@@ -86,10 +86,10 @@ export default function HomePage() {
           <h2 id="home-projects-title" className={styles.centeredTitle}>Featured Projects</h2>
         </div>
         <HomeGallery className={styles.projectsGallery} label="Featured projects gallery">
-          {featuredProjects.map(({ id, title, description, image }) => (
+          {featuredProjects.map(({ id, title, work, image }) => (
             <li key={id}>
               <figure>
-                <HomeMedia
+                <MediaSlot
                   image={image}
                   label="Project photo"
                   className={styles.projectMedia}
@@ -97,7 +97,7 @@ export default function HomePage() {
                 />
                 <figcaption className={styles.projectCaption}>
                   <strong>{title}</strong>
-                  <p>{description}</p>
+                  <p>{work}</p>
                 </figcaption>
               </figure>
             </li>
@@ -112,7 +112,7 @@ export default function HomePage() {
             {testimonials.map(({ id, name, quote, image }) => (
               <li key={id}>
                 <figure className={styles.testimonialCard}>
-                  <HomeMedia image={image} label="Portrait" className={styles.portraitMedia} sizes="4rem" />
+                  <MediaSlot image={image} label="Portrait" className={styles.portraitMedia} sizes="4rem" />
                   {quote && <blockquote>{quote}</blockquote>}
                   <figcaption><strong>{name ?? "Testimonial pending"}</strong></figcaption>
                 </figure>
@@ -127,7 +127,7 @@ export default function HomePage() {
           <HomeGallery className={styles.partnersGallery} label="Partner logo gallery">
             {partnerLogos.map(({ id, placeholder, image }) => (
               <li key={id}>
-                <HomeMedia
+                <MediaSlot
                   image={image}
                   label={placeholder}
                   className={styles.partnerMedia}

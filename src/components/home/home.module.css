@@ -25,36 +25,6 @@
 .compact { padding-block: 1rem; }
 .notice { text-align: center; font-size: .88rem; }
 
-.media {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-width: 0;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 1px solid var(--wireframe-line);
-  background-color: var(--wireframe-media);
-}
-
-.media[data-placeholder="true"] {
-  background-image:
-    linear-gradient(to bottom right, transparent calc(50% - .6px), #b9b9b9 50%, transparent calc(50% + .6px)),
-    linear-gradient(to top right, transparent calc(50% - .6px), #b9b9b9 50%, transparent calc(50% + .6px));
-}
-
-.media > span {
-  padding: .2rem .55rem;
-  border: 1px solid var(--wireframe-line);
-  background: var(--wireframe-shade);
-  color: var(--wireframe-muted);
-  font-size: .8rem;
-  text-align: center;
-}
-
-.coverImage { object-fit: cover; }
-.containImage { object-fit: contain; }
-
 .hero {
   padding-block: 1.25rem 1rem;
   border-bottom: 1px solid var(--wireframe-line);

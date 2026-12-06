@@ -1,21 +1,17 @@
 import { products, services } from "./site-navigation";
-
-export type HomeImage = {
-  src: string;
-  alt: string;
-};
+import type { SiteImage } from "./media";
 
 type HomeCard = {
   id: string;
   title: string;
   description?: string;
-  image?: HomeImage;
+  image?: SiteImage;
 };
 
 export const hero: {
   title: string;
   paragraphs: readonly string[];
-  image?: HomeImage;
+  image?: SiteImage;
 } = {
   title: "The ultimate roller door experts.",
   paragraphs: [
@@ -51,21 +47,12 @@ export const homeProducts: readonly HomeCard[] = products.map((product) => ({
   ...productDetails[product.id],
 }));
 
-export const featuredProjects: readonly HomeCard[] = [
-  { id: "one-galle-face", title: "Commercial installation example 1", description: "Roller shutters" },
-  { id: "new-manning-market", title: "Commercial installation example 2", description: "Roller shutters" },
-  { id: "cinnamon-life", title: "Commercial installation example 3", description: "Roller shutters" },
-  { id: "commercial", title: "Commercial projects", description: "Roller shutters" },
-  { id: "residential-roller-door", title: "Residential roller door", description: "Home garage installation" },
-  { id: "softlogic", title: "Retractable gate example", description: "Commercial installation" },
-];
-
-export const testimonials: readonly { id: string; name?: string; quote?: string; image?: HomeImage }[] = Array.from(
+export const testimonials: readonly { id: string; name?: string; quote?: string; image?: SiteImage }[] = Array.from(
   { length: 6 },
   (_, index) => ({ id: `testimonial-${index + 1}` }),
 );
 
-export const partnerLogos: readonly { id: string; placeholder: string; image?: HomeImage }[] = Array.from(
+export const partnerLogos: readonly { id: string; placeholder: string; image?: SiteImage }[] = Array.from(
   { length: 22 },
   (_, index) => ({ id: `partner-${index + 1}`, placeholder: index === 21 ? "Empty slot" : "Partner logo" }),
 );
