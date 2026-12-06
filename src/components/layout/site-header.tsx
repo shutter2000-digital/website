@@ -43,10 +43,15 @@ export function SiteHeader() {
     };
   }, [expanded]);
 
+  function closeNavigation() {
+    setExpanded(false);
+    navigation.current?.querySelectorAll("details[open]").forEach((details) => details.removeAttribute("open"));
+  }
+
   return (
     <header className={styles.header}>
       <div className={styles.headerInner}>
-        <Link className={styles.logo} href="/" onClick={() => setExpanded(false)}>
+        <Link className={styles.logo} href="/" onClick={closeNavigation}>
           <strong>Shutter 2000</strong>
           <small>Website development preview</small>
         </Link>
@@ -69,16 +74,21 @@ export function SiteHeader() {
         >
           <ul>
             <li>
-              <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={() => setExpanded(false)}>
+              <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={closeNavigation}>
                 Home
               </Link>
             </li>
-            <li><Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={() => setExpanded(false)}>About Us</Link></li>
+            <li><Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={closeNavigation}>About Us</Link></li>
             <li>
               <details>
                 <summary>Services</summary>
                 <ul className={styles.submenu}>
-                  {services.map(({ id, title }) => <li key={id}><span aria-disabled="true">{title}</span></li>)}
+                  {services.map(({ id, title, href }) => (
+                    <li key={id}>{href
+                      ? <Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={closeNavigation}>{title}</Link>
+                      : <span aria-disabled="true">{title}</span>}
+                    </li>
+                  ))}
                 </ul>
               </details>
             </li>
@@ -90,8 +100,8 @@ export function SiteHeader() {
                 </ul>
               </details>
             </li>
-            <li><Link href="/projects" aria-current={pathname === "/projects" ? "page" : undefined} onClick={() => setExpanded(false)}>Projects</Link></li>
-            <li><Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} onClick={() => setExpanded(false)}>Contact Us</Link></li>
+            <li><Link href="/projects" aria-current={pathname === "/projects" ? "page" : undefined} onClick={closeNavigation}>Projects</Link></li>
+            <li><Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} onClick={closeNavigation}>Contact Us</Link></li>
           </ul>
         </nav>
       </div>

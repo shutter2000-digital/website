@@ -1,0 +1,14 @@
+.gallery { --gallery-columns: 1; }
+.zoom { position: relative; display: block; width: 100%; cursor: zoom-in; }
+.zoom:focus-visible { outline-offset: -4px; }
+.icon {
+  position: absolute;
+  inset: auto .5rem .5rem auto;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--wireframe-line);
+  background: var(--wireframe-paper);
+}
+.caption { margin-top: .65rem; color: var(--wireframe-muted); font-size: .78rem; letter-spacing: .05em; }

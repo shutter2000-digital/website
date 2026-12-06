@@ -91,8 +91,12 @@
   min-width: 0;
   padding: .85rem;
   border: 1px solid var(--wireframe-line);
+  height: 100%;
 }
 
+a.serviceCard:hover { background: var(--wireframe-shade); }
+a.serviceCard:hover h3 { text-decoration: underline; }
+.servicesGrid > li { min-width: 0; }
 .serviceCard .serviceMedia { width: 2rem; aspect-ratio: 1; }
 .serviceCard p,
 .productCard p { margin-top: .4rem; color: var(--wireframe-muted); font-size: .9rem; }

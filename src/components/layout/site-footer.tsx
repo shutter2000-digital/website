@@ -16,7 +16,8 @@ export function SiteFooter() {
           <section aria-labelledby="footer-links">
             <h2 id="footer-links">Company links</h2>
             <ul className={styles.footerLinks}>
-              {[...services, ...products].map(({ id, title }) => <li key={id}>{title}</li>)}
+              {services.map(({ id, title, href }) => <li key={id}>{href ? <Link href={href}>{title}</Link> : title}</li>)}
+              {products.map(({ id, title }) => <li key={id}>{title}</li>)}
             </ul>
           </section>
           <section aria-labelledby="footer-contact">

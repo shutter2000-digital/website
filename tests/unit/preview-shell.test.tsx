@@ -10,11 +10,11 @@ describe("website preview shell", () => {
 
     const navigation = within(screen.getByRole("navigation", { name: "Main navigation" }));
 
-    expect(navigation.getAllByRole("link")).toHaveLength(4);
     expect(navigation.getByRole("link", { name: /^Home$/ }).getAttribute("href")).toBe("/");
     expect(navigation.getByRole("link", { name: "About Us" }).getAttribute("href")).toBe("/about");
     expect(navigation.getByRole("link", { name: "Projects" }).getAttribute("href")).toBe("/projects");
     expect(navigation.getByRole("link", { name: "Contact Us" }).getAttribute("href")).toBe("/contact");
+    expect(navigation.getByRole("link", { name: "Easy Access with Smart Mobile App" }).getAttribute("href")).toBe("/services/smart-mobile-access");
   });
 
   it("keeps the preview guide and back-to-top links in the footer", () => {

@@ -6,6 +6,7 @@ type HomeCard = {
   title: string;
   description?: string;
   image?: SiteImage;
+  href?: string;
 };
 
 export const hero: {
@@ -25,15 +26,12 @@ export const companyNotice = {
   language: "en",
 };
 
-const serviceDetails: Record<(typeof services)[number]["id"], Pick<HomeCard, "description" | "image">> = {
-  "smart-mobile-access": { description: "Open, close, and check a compatible roller door or gate from your phone." },
-  "door-repair-and-services": { description: "Get help with a faulty roller door or arrange routine servicing." },
-  "door-branding": { description: "Show your business name, logo, or promotional graphics on your roller shutter." },
-};
+const serviceImages: Partial<Record<(typeof services)[number]["id"], SiteImage>> = {};
 
 export const homeServices: readonly HomeCard[] = services.map((service) => ({
   ...service,
-  ...serviceDetails[service.id],
+  description: service.summary,
+  image: serviceImages[service.id],
 }));
 
 const productDetails: Partial<Record<(typeof products)[number]["id"], Partial<Pick<HomeCard, "title" | "description" | "image">>>> = {

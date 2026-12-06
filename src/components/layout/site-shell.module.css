@@ -83,7 +83,7 @@
   background: var(--wireframe-paper);
 }
 
-.submenu span { padding: .55rem .75rem; }
+.navigation .submenu :is(a, span) { padding: .55rem .75rem; }
 .submenu li + li { border-top: 1px solid var(--wireframe-light-line); }
 .header :is(button, summary):focus-visible { outline: 2px solid var(--wireframe-ink); outline-offset: 3px; }
 
@@ -124,6 +124,7 @@
 }
 
 .footerLinks { display: grid; gap: .35rem .75rem; }
+.footerLinks a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .footerSecondary,
 .footerSecondary ul { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 .footerSecondary { justify-content: space-between; margin-top: 1.5rem; padding-block: .8rem; border-top: 1px solid var(--wireframe-line); font-size: .85rem; }

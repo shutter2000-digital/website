@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HomeGallery } from "@/components/home/home-gallery";
+import { ScrollGallery } from "@/components/wireframe/scroll-gallery";
 import { MediaSlot } from "@/components/wireframe/media-slot";
 import styles from "@/components/home/home.module.css";
 import { CompanyStatistics } from "@/components/wireframe/company-statistics";
@@ -49,16 +49,18 @@ export default function HomePage() {
         <div className={styles.container}>
           <h2 id="home-services-title">What we do</h2>
           <ul className={styles.servicesGrid} role="list">
-            {homeServices.map(({ id, title, description, image }) => (
-              <li key={id} className={styles.serviceCard}>
+            {homeServices.map(({ id, title, description, image, href }) => {
+              const contents = <>
                 <MediaSlot image={image} className={styles.serviceMedia} sizes="2rem" />
                 <div>
                   <h3>{title}</h3>
                   <p>{description}</p>
                 </div>
                 <span aria-hidden="true">→</span>
-              </li>
-            ))}
+              </>;
+              return <li key={id}>{href ? <Link className={styles.serviceCard} href={href}>{contents}</Link>
+                : <div className={styles.serviceCard}>{contents}</div>}</li>;
+            })}
           </ul>
           <div className={styles.repairCallout}>
             <p><strong>Need a repair or service?</strong></p>
@@ -87,7 +89,7 @@ export default function HomePage() {
         <div className={styles.container}>
           <h2 id="home-projects-title" className={styles.centeredTitle}>Featured Projects</h2>
         </div>
-        <HomeGallery className={styles.projectsGallery} label="Featured projects gallery">
+        <ScrollGallery className={styles.projectsGallery} label="Featured projects gallery">
           {featuredProjects.map(({ id, title, work, image }) => (
             <li key={id}>
               <Link className={styles.projectLink} href={`/projects#${id}`} prefetch={false} scroll={false}>
@@ -104,13 +106,13 @@ export default function HomePage() {
               </Link>
             </li>
           ))}
-        </HomeGallery>
+        </ScrollGallery>
       </section>
 
       <section className={styles.section} aria-labelledby="home-testimonials-title">
         <div className={styles.container}>
           <h2 id="home-testimonials-title" className={styles.ruledTitle}>What customers say</h2>
-          <HomeGallery className={styles.testimonialsGallery} label="Testimonial gallery">
+          <ScrollGallery className={styles.testimonialsGallery} label="Testimonial gallery">
             {testimonials.map(({ id, name, quote, image }) => (
               <li key={id}>
                 <figure className={styles.testimonialCard}>
@@ -120,13 +122,13 @@ export default function HomePage() {
                 </figure>
               </li>
             ))}
-          </HomeGallery>
+          </ScrollGallery>
         </div>
       </section>
 
       <section className={`${styles.section} ${styles.compact}`} aria-label="Partner logos">
         <div className={styles.container}>
-          <HomeGallery className={styles.partnersGallery} label="Partner logo gallery">
+          <ScrollGallery className={styles.partnersGallery} label="Partner logo gallery">
             {partnerLogos.map(({ id, placeholder, image }) => (
               <li key={id}>
                 <MediaSlot
@@ -138,7 +140,7 @@ export default function HomePage() {
                 />
               </li>
             ))}
-          </HomeGallery>
+          </ScrollGallery>
         </div>
       </section>
 

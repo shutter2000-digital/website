@@ -1,7 +1,7 @@
 "use client";
 
 import { Children, type ReactNode, useEffect, useRef, useState } from "react";
-import styles from "./home-gallery.module.css";
+import styles from "./scroll-gallery.module.css";
 
 function firstVisibleIndex(track: HTMLUListElement) {
   const left = track.getBoundingClientRect().left;
@@ -9,10 +9,11 @@ function firstVisibleIndex(track: HTMLUListElement) {
   return Math.max(0, visible);
 }
 
-export function HomeGallery({ children, className, label }: {
+export function ScrollGallery({ children, className, label, onIndexChange }: {
   children: ReactNode;
   className: string;
   label: string;
+  onIndexChange?: (index: number) => void;
 }) {
   const track = useRef<HTMLUListElement>(null);
   const total = Children.count(children);
@@ -26,6 +27,7 @@ export function HomeGallery({ children, className, label }: {
       const index = firstVisibleIndex(list);
       const atStart = list.scrollLeft <= 1;
       const atEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1;
+      onIndexChange?.(index);
       setPosition((current) =>
         current.index === index && current.atStart === atStart && current.atEnd === atEnd
           ? current
@@ -41,7 +43,7 @@ export function HomeGallery({ children, className, label }: {
       list.removeEventListener("scroll", update);
       observer?.disconnect();
     };
-  }, [total]);
+  }, [total, onIndexChange]);
 
   function step(direction: -1 | 1) {
     const list = track.current;

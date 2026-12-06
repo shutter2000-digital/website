@@ -21,7 +21,7 @@ describe("homepage wireframe", () => {
     ]);
   });
 
-  it("shows each service and product and keeps pending actions disconnected", () => {
+  it("shows each service and product and connects the implemented destinations", () => {
     render(<HomePage />);
 
     const servicesSection = screen.getByRole("region", { name: "What we do" });
@@ -33,6 +33,9 @@ describe("homepage wireframe", () => {
     expect(services.getAllByRole("listitem")).toHaveLength(3);
     expect(products.getAllByRole("listitem")).toHaveLength(6);
     expect(services.queryByText("View all services")).toBeNull();
+    expect(services.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      "/services/smart-mobile-access", "/services/door-repair-and-services",
+    ]);
     for (const section of [services, products]) {
       expect(section.getAllByRole<HTMLButtonElement>("button").every((button) => button.disabled)).toBe(true);
     }
