@@ -1,0 +1,36 @@
+﻿@layer theme, base, components, utilities;
+
+@layer components {
+  .label {
+    display: grid;
+    gap: .3rem;
+    min-width: 0;
+    font-size: .88rem;
+  }
+
+  .control {
+    width: 100%;
+    min-width: 0;
+    padding: .5rem;
+    border: 1px solid var(--input);
+    background: var(--background);
+  }
+
+  .control:disabled {
+    background: var(--control-disabled);
+  }
+
+  .control[aria-invalid="true"] {
+    border-color: var(--destructive);
+  }
+
+  .control:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .textarea { min-height: 6rem; }
+  .hint, .error { font-size: .88rem; }
+  .hint { color: var(--muted-foreground); }
+  .error { color: var(--destructive); }
+}

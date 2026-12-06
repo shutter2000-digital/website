@@ -1,9 +1,10 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import type { GalleryPhotos } from "@/content/media";
 import { MediaSlot } from "./media-slot";
-import layout from "./interior.module.css";
 import styles from "./photo-dialog.module.css";
 
 export function PhotoDialog({ title, photos, startIndex, opener, onClose }: {
@@ -63,13 +64,17 @@ export function PhotoDialog({ title, photos, startIndex, opener, onClose }: {
     >
       <header className={styles.header}>
         <h2 id={titleId}>{title}</h2>
-        <button ref={closeButton} className={layout.button} type="button" onClick={() => dialog.current?.close()}>Close</button>
+        <Button ref={closeButton} onClick={() => dialog.current?.close()}>Close</Button>
       </header>
       <div className={styles.stage}>
         <MediaSlot image={photo.image} label="Photo placeholder" exposePlaceholder sizes="(min-width: 55rem) 49rem, 94vw" fit="contain" className={styles.image} />
         {multiple && <>
-          <button className={`${layout.button} ${styles.previous}`} type="button" aria-label="Previous image" onClick={() => step(-1)}>‹</button>
-          <button className={`${layout.button} ${styles.next}`} type="button" aria-label="Next image" onClick={() => step(1)}>›</button>
+          <Button size="icon" className={styles.previous} aria-label="Previous image" onClick={() => step(-1)}>
+            <ChevronLeft size={18} aria-hidden="true" focusable="false" />
+          </Button>
+          <Button size="icon" className={styles.next} aria-label="Next image" onClick={() => step(1)}>
+            <ChevronRight size={18} aria-hidden="true" focusable="false" />
+          </Button>
         </>}
       </div>
       <p className={styles.caption}>{photo.caption}</p>

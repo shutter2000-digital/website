@@ -1,11 +1,26 @@
 import { expect, test } from "@playwright/test";
 
+test("keeps white text on the red primary action", async ({ page }) => {
+  await page.goto("/");
+
+  const hero = page.getByRole("region", { name: "The ultimate roller door experts." });
+  const quote = hero.getByRole("link", { name: "Get a quote" });
+  await expect(quote).toHaveCSS("background-color", "rgb(220, 26, 34)");
+  await expect(quote).toHaveCSS("color", "rgb(255, 255, 255)");
+  await quote.hover();
+  await expect(quote).toHaveCSS("background-color", "rgb(185, 20, 27)");
+  await expect(quote).toHaveCSS("color", "rgb(255, 255, 255)");
+});
+
 test("scrolls the featured projects by one card and disables controls at the ends", async ({ page }) => {
   await page.goto("/");
 
   const gallery = page.getByRole("group", { name: "Featured projects gallery", exact: true });
   const previous = gallery.getByRole("button", { name: /^Previous item/ });
   const next = gallery.getByRole("button", { name: /^Next item/ });
+  const previousIcon = previous.locator("svg.lucide-chevron-left");
+  await expect(previousIcon).toBeVisible();
+  await expect(next.locator("svg.lucide-chevron-right")).toBeVisible();
   const position = gallery.getByRole("status");
   await expect(previous).toBeDisabled();
   await expect(position).toHaveText("1 / 6");
@@ -13,7 +28,7 @@ test("scrolls the featured projects by one card and disables controls at the end
   await next.press("Enter");
   await expect(position).toHaveText("2 / 6");
   await expect(previous).toBeEnabled();
-  await previous.click();
+  await previousIcon.click();
   await expect(position).toHaveText("1 / 6");
   await expect(previous).toBeDisabled();
 

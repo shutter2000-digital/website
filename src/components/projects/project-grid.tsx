@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { Expand } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { projectCategories, type Project, type ProjectFilter } from "@/content/projects";
 import { MediaSlot } from "@/components/wireframe/media-slot";
@@ -104,10 +106,8 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
       <div className={layout.container}>
         <div ref={filterGroup} className={styles.filters} role="group" aria-label="Filter projects">
           {filters.map((category) => (
-            <button
+            <Button
               key={category}
-              type="button"
-              className={layout.button}
               aria-pressed={filter === category}
               onClick={() => {
                 if (category !== filter) {
@@ -117,7 +117,7 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
               }}
             >
               {projectCategories[category]}
-            </button>
+            </Button>
           ))}
         </div>
         <ul id="project-grid" className={styles.grid} role="list">
@@ -153,16 +153,15 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
                     <strong id={`${project.id}-title`}>{project.title}</strong>
                     <span id={`${project.id}-work`}>{project.work}</span>
                   </span>
-                  <span className={styles.view} aria-hidden="true">⤢</span>
+                  <span className={styles.view}><Expand size={16} aria-hidden="true" focusable="false" /></span>
                 </button>
               </li>
             );
           })}
         </ul>
         {matching.length > limit && (
-          <button
-            className={`${layout.button} ${styles.loadMore}`}
-            type="button"
+          <Button
+            className={styles.loadMore}
             aria-controls="project-grid"
             onClick={() => {
               setCardRequest({ id: matching[limit].id, open: false });
@@ -170,7 +169,7 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
             }}
           >
             More installation examples
-          </button>
+          </Button>
         )}
       </div>
       {active && <PhotoDialog title={active.project.title} photos={active.project.photos} startIndex={active.index} opener={active.opener} onClose={() => setActive(undefined)} />}

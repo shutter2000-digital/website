@@ -1,7 +1,7 @@
 .introduction { display: grid; align-items: start; gap: clamp(1rem, 5vw, 4rem); }
 .introduction .introRule { margin-bottom: 0; }
 .copy { display: grid; gap: .7rem; }
-.copy, .details p { color: var(--wireframe-muted); }
+.copy, .details p { color: var(--muted-foreground); }
 
 .details {
   display: grid;

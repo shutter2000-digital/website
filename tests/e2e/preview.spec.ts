@@ -101,3 +101,15 @@ test("returns a 404 page with a working link back to the preview", async ({ page
   await page.getByRole("link", { name: "Back to home" }).click();
   await expect(page.getByRole("heading", { name: /the ultimate roller door experts/i, level: 1 })).toBeVisible();
 });
+
+test("keeps the design-system showcase out of the production preview", async ({ page }) => {
+  const response = await page.goto("/design-system");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Website design system" })).toHaveCount(0);
+
+  for (const path of ["/", "/preview"]) {
+    await page.goto(path);
+    await expect(page.locator('a[href="/design-system"]')).toHaveCount(0);
+  }
+});

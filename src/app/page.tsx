@@ -1,3 +1,5 @@
+import { Button, ButtonLink } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ScrollGallery } from "@/components/wireframe/scroll-gallery";
 import { MediaSlot } from "@/components/wireframe/media-slot";
@@ -31,8 +33,8 @@ export default function HomePage() {
               <h1 id="hero-title">{hero.title}</h1>
               {hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               <div className={styles.heroActions}>
-                <Link className={styles.primaryButton} href="/contact">{companyQuote.title}</Link>
-                <Link className={styles.button} href="/projects">Our projects</Link>
+                <ButtonLink variant="primary" href="/contact">{companyQuote.title}</ButtonLink>
+                <ButtonLink className={styles.outlineAction} href="/projects">Our projects</ButtonLink>
               </div>
             </div>
           </div>
@@ -57,14 +59,14 @@ export default function HomePage() {
                     <h3>{title}</h3>
                     <p>{description}</p>
                   </div>
-                  <span aria-hidden="true">→</span>
+                  <ArrowRight size={16} aria-hidden="true" focusable="false" />
                 </Link>
               </li>
             ))}
           </ul>
           <div className={styles.repairCallout}>
             <p><strong>Need a repair or service?</strong></p>
-            <button className={styles.primaryButton} type="button" disabled>Call for repairs</button>
+            <Button variant="primary" className={styles.repairButton} disabled>Call for repairs</Button>
           </div>
         </div>
       </section>
@@ -78,7 +80,7 @@ export default function HomePage() {
                 <MediaSlot image={image} label="Product photo" className={styles.productMedia} sizes="(min-width: 48rem) 31vw, 92vw" />
                 <h3>{title}</h3>
                 {description && <p>{description}</p>}
-                <Link className={styles.button} href={href} aria-label={`Read more about ${title}`}>Read more</Link>
+                <ButtonLink className={styles.outlineAction} href={href} aria-label={`Read more about ${title}`}>Read more</ButtonLink>
               </li>
             ))}
           </ul>
@@ -148,7 +150,7 @@ export default function HomePage() {
         <div className={`${styles.container} ${styles.quote}`}>
           <h2 id="home-quote-title">{companyQuote.title}</h2>
           <p>{companyQuote.description}</p>
-          <Link className={styles.primaryButton} href="/contact">{companyQuote.label}</Link>
+          <ButtonLink variant="primary" href="/contact">{companyQuote.label}</ButtonLink>
         </div>
       </section>
     </div>

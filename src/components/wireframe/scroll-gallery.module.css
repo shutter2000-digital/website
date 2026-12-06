@@ -13,7 +13,7 @@
 }
 
 .track > li { min-width: 0; scroll-snap-align: start; }
-.track:focus-visible { outline: 2px solid var(--wireframe-ink); outline-offset: -2px; }
+.track:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
 
 .controls {
   display: flex;
@@ -25,18 +25,4 @@
   font-size: .86rem;
 }
 
-.controls button {
-  display: inline-grid;
-  place-items: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  border: 1px solid var(--wireframe-muted);
-  background: var(--wireframe-paper);
-  font-size: 1.1rem;
-  cursor: pointer;
-}
-
-.controls button:enabled:hover { background: var(--wireframe-media); }
-.controls button:disabled { opacity: .55; cursor: default; }
-.controls button:focus-visible { outline: 2px solid var(--wireframe-ink); outline-offset: 2px; }
 .controls output { min-width: 4rem; text-align: center; font-variant-numeric: tabular-nums; }

@@ -22,13 +22,15 @@ Next.js App Router, TypeScript strict, Tailwind CSS, pnpm. Use Server Components
 | ID | Design | Implementation boundary |
 |---|---|---|
 | WEB-A01 | `src/app/` routes, `src/components/{layout,sections,forms,ui}`, `src/content/` typed catalogue, `src/lib/{seo,validation}` | Static structured content first, explicit empty and not-found states |
-| WEB-A02 | Shared tokens, accessible focus, semantic heading hierarchy, responsive image layout | Neutral branding until assets approved; mobile-first public pages |
+| WEB-A02 | [Website design system](../design/design-system.md), accessible focus, semantic heading hierarchy, responsive image layout | Neutral branding until assets approved; mobile-first public pages |
 | WEB-A03 | Local preview and production build | Preview noindex by default; no automatic deploy; robots alone not access control |
 | WEB-A04 | CI with unit and browser smoke tests | Frozen install, lint/typecheck/test/build, Playwright; record actual outcomes |
 
 ## Sitemap and UI
 
 In the Shutter 2000 workspace, see `website-guides/architecture/final-wireframe-implementation.md` for the Final Wireframe screen order, interaction rules, and acceptance checks.
+
+Use Lucide (`lucide-react`) for UI icons in menus, galleries, and links. Accessible names belong to the interactive controls.
 
 | Route | Main responsibility | Primary action |
 |---|---|---|
@@ -45,7 +47,7 @@ In the Shutter 2000 workspace, see `website-guides/architecture/final-wireframe-
 
 The Products and Services menus link to their detail routes. Their breadcrumbs return to the corresponding homepage directories. The Projects page supports project and category deep links. The preview uses placeholders while company copy, figures, media, and contact details await approval. Quote prompts lead to Contact Us during this preview stage. WEB-011 tracks the accessible simulated form and server validation.
 
-Use an accessible responsive header/footer, clear CTA and breadcrumbs where useful. Product record: internal stable slug, display name, category, description, verified features/options, image reference/alt, evidence status. Do not invent exact offerings. Maintain an evidence/asset register (source, date, owner, permission, status) privately for anything sensitive. Design tokens are provisional; avoid unnecessary motion. Quote fields proposed: requested product/service, approximate requirements, optional test contact field only if genuinely needed for simulation; label demo, avoid asking visitors to enter real data, no live storage, no automatic routing. Validate on server, cap input, never log raw payload, render errors inline; no actual customer destination until approved.
+Use an accessible responsive header/footer, clear CTA and breadcrumbs where useful. Product record: internal stable slug, display name, category, description, verified features/options, image reference/alt, evidence status. Do not invent exact offerings. Maintain an evidence/asset register (source, date, owner, permission, status) privately for anything sensitive. The design system documents the preview theme and shared controls. Avoid unnecessary motion. Quote fields proposed: requested product/service, approximate requirements, optional test contact field only if genuinely needed for simulation; label demo, avoid asking visitors to enter real data, no live storage, no automatic routing. Validate on server, cap input, never log raw payload, render errors inline; no actual customer destination until approved.
 
 ## Evaluation and decisions
 | ID | Scenario |

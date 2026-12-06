@@ -1,5 +1,6 @@
 "use client";
 
+import { Expand } from "lucide-react";
 import { useState } from "react";
 import type { GalleryPhoto, GalleryPhotos } from "@/content/media";
 import { MediaSlot } from "./media-slot";
@@ -27,7 +28,7 @@ export function CaptionedGallery({ title, photos }: { title: string; photos: Gal
             label={photos.length === 1 ? "Photo placeholder" : `Photo placeholder ${index + 1}`}
             sizes="(min-width: 80rem) 35rem, (min-width: 48rem) 46vw, 92vw"
           />
-          <span className={styles.icon} aria-hidden="true">⤢</span>
+          <span className={styles.icon}><Expand size={16} aria-hidden="true" focusable="false" /></span>
         </button>
         <figcaption className={styles.caption}>{caption}</figcaption>
       </figure>

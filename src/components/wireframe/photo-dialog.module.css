@@ -6,30 +6,27 @@
   max-height: calc(100dvh - 1.5rem);
   overflow: auto;
   padding: clamp(.75rem, 3vw, 1.5rem);
-  border: 1px solid var(--wireframe-line);
-  background: var(--wireframe-paper);
-  color: var(--wireframe-ink);
+  border: 1px solid var(--border);
+  background: var(--viewer);
+  color: var(--viewer-foreground);
 }
 
-.dialog::backdrop { background: rgb(0 0 0 / .6); }
+.dialog::backdrop { background: var(--viewer-scrim); }
 :global(html):has(.dialog[open]) { overflow: hidden; }
 .header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
 .stage { position: relative; }
 .image { max-height: 64dvh; }
-.caption, .position { display: block; margin-block: .35rem; text-align: center; color: var(--wireframe-muted); font-size: .85rem; }
+.caption, .position { display: block; margin-block: .35rem; text-align: center; color: var(--muted-foreground); font-size: .85rem; }
 .position { font-variant-numeric: tabular-nums; }
 
 .previous, .next {
   position: absolute;
   top: 50%;
   translate: 0 -50%;
-  width: 2.75rem;
-  padding: 0;
-  font-size: 1.35rem;
 }
 
 .previous { inset-inline-start: .5rem; }
 .next { inset-inline-end: .5rem; }
 .thumbnails { display: flex; justify-content: safe center; gap: .6rem; overflow-x: auto; padding: .3rem; }
-.thumbnails button { flex: 0 0 min(4.5rem, 25%); min-height: 2.75rem; cursor: pointer; }
-.thumbnails button[aria-current="true"] { outline: 2px solid var(--wireframe-ink); }
+.thumbnails button { flex: 0 0 min(4.5rem, 25%); min-height: var(--control-height); cursor: pointer; }
+.thumbnails button[aria-current="true"] { outline: 2px solid var(--ring); }

@@ -1,0 +1,81 @@
+﻿@layer theme, base, components, utilities;
+
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--control-height);
+    padding: .4rem .7rem;
+    border: 1px solid var(--control-border);
+    font-size: .88rem;
+    font-weight: 600;
+  }
+
+  .outline {
+    background: var(--secondary);
+    color: var(--button-foreground, var(--secondary-foreground));
+  }
+
+  .primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .primary:not(:disabled) { border-color: var(--primary); }
+
+  .primary:not(:disabled):hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+
+  .button:not(:disabled):hover {
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .button:disabled {
+    background: var(--button-disabled-background, var(--control-disabled));
+    color: var(--button-disabled-foreground, var(--control-disabled-foreground));
+  }
+
+  .button[aria-pressed="true"] {
+    background: var(--control-selected);
+    color: var(--control-selected-foreground);
+  }
+
+  button.button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+
+  .icon {
+    width: var(--control-height);
+    padding: 0;
+  }
+
+  .gallery {
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--control-height);
+    min-height: var(--control-height);
+    border: 1px solid var(--control-border);
+    background: var(--secondary);
+    cursor: pointer;
+  }
+
+  .gallery:enabled:hover {
+    background: var(--gallery-control-hover);
+    color: var(--gallery-control-hover-foreground);
+  }
+
+  .gallery:disabled {
+    opacity: .55;
+    cursor: default;
+  }
+
+  .gallery:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}

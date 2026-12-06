@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -81,7 +82,7 @@ export function SiteHeader() {
             <li><Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={closeNavigation}>About Us</Link></li>
             <li>
               <details>
-                <summary>Services</summary>
+                <summary>Services<ChevronDown size={16} aria-hidden="true" focusable="false" /></summary>
                 <ul className={styles.submenu}>
                   {services.map(({ id, title, href }) => (
                     <li key={id}>
@@ -93,7 +94,7 @@ export function SiteHeader() {
             </li>
             <li>
               <details>
-                <summary>Products</summary>
+                <summary>Products<ChevronDown size={16} aria-hidden="true" focusable="false" /></summary>
                 <ul className={styles.submenu}>
                   {products.map(({ id, title, href }) => (
                     <li key={id}>

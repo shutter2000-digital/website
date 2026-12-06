@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Children, type ReactNode, useEffect, useRef, useState } from "react";
 import styles from "./scroll-gallery.module.css";
 
@@ -69,9 +71,13 @@ export function ScrollGallery({ children, className, label, onIndexChange }: {
       </ul>
       {total > 1 && (
         <div className={styles.controls}>
-          <button type="button" aria-label={`Previous item in ${label}`} disabled={position.atStart} onClick={() => step(-1)}>‹</button>
+          <Button variant="gallery" aria-label={`Previous item in ${label}`} disabled={position.atStart} onClick={() => step(-1)}>
+            <ChevronLeft size={18} aria-hidden="true" focusable="false" />
+          </Button>
           <output aria-label={`${label} position`}>{position.index + 1} / {total}</output>
-          <button type="button" aria-label={`Next item in ${label}`} disabled={position.atEnd} onClick={() => step(1)}>›</button>
+          <Button variant="gallery" aria-label={`Next item in ${label}`} disabled={position.atEnd} onClick={() => step(1)}>
+            <ChevronRight size={18} aria-hidden="true" focusable="false" />
+          </Button>
         </div>
       )}
     </div>

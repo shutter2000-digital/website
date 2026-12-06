@@ -1,42 +1,19 @@
 @import "tailwindcss";
 
-@theme static {
-  --color-surface: #fcfbf7;
-  --color-panel: #edf3ea;
-  --color-ink: #182821;
-  --color-muted: #43564b;
-  --color-line: #ccd8ce;
-  --color-accent: #214d3a;
-  --color-accent-hover: #17392b;
-  --color-on-accent: #ffffff;
-  --color-focus: #8b4b0b;
-}
+@import "../styles/theme.css";
 
 @layer base {
-  :root {
-    --wireframe-ink: #242424;
-    --wireframe-muted: #555;
-    --wireframe-line: #b0b0b0;
-    --wireframe-light-line: #d8d8d8;
-    --wireframe-paper: #fff;
-    --wireframe-shade: #f4f4f4;
-    --wireframe-media: #eaeaea;
-    --wireframe-footer: #ededed;
-    --wireframe-font: Arial, sans-serif;
-    --wireframe-gutter: clamp(1rem, 4vw, 2.5rem);
-  }
-
   html {
     color-scheme: light;
   }
 
   a:focus-visible {
-    outline: 3px solid var(--color-focus);
+    outline: 3px solid var(--link-ring);
     outline-offset: 4px;
   }
 
   main:focus-visible {
-    outline: 3px solid var(--color-focus);
+    outline: 3px solid var(--link-ring);
     outline-offset: -3px;
   }
 }

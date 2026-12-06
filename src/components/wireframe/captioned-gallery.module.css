@@ -8,7 +8,7 @@
   place-items: center;
   width: 2rem;
   height: 2rem;
-  border: 1px solid var(--wireframe-line);
-  background: var(--wireframe-paper);
+  border: 1px solid var(--border);
+  background: var(--background);
 }
-.caption { margin-top: .65rem; color: var(--wireframe-muted); font-size: .78rem; letter-spacing: .05em; }
+.caption { margin-top: .65rem; color: var(--muted-foreground); font-size: .78rem; letter-spacing: .05em; }
