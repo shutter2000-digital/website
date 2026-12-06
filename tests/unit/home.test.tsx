@@ -14,6 +14,7 @@ describe("homepage wireframe", () => {
       "Company statistics",
       "What we do",
       "What we offer",
+      "Featured Projects",
       "Get a quote",
     ]);
   });
@@ -26,6 +27,18 @@ describe("homepage wireframe", () => {
     expect(services.getAllByRole("listitem")).toHaveLength(3);
     expect(products.getAllByRole("listitem")).toHaveLength(6);
     expect(screen.queryAllByRole("link")).toHaveLength(0);
-    expect(screen.getAllByRole<HTMLButtonElement>("button").every((button) => button.disabled)).toBe(true);
+    for (const section of [services, products, within(screen.getByRole("region", { name: "Get a quote" }))]) {
+      expect(section.getAllByRole<HTMLButtonElement>("button").every((button) => button.disabled)).toBe(true);
+    }
+    expect(screen.getByRole<HTMLButtonElement>("button", { name: "Our projects" }).disabled).toBe(true);
+  });
+
+  it("shows all six featured project positions without linking to the pending project page", () => {
+    render(<HomePage />);
+
+    const projects = within(screen.getByRole("group", { name: "Featured projects gallery" }));
+    expect(projects.getAllByRole("listitem")).toHaveLength(6);
+    expect(projects.getByText("1 / 6")).toBeDefined();
+    expect(projects.queryAllByRole("link")).toHaveLength(0);
   });
 });

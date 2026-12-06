@@ -1,0 +1,77 @@
+"use client";
+
+import { Children, type ReactNode, useEffect, useRef, useState } from "react";
+import styles from "./home-gallery.module.css";
+
+function firstVisibleIndex(track: HTMLUListElement) {
+  const left = track.getBoundingClientRect().left;
+  const visible = Array.from(track.children).findIndex((item) => item.getBoundingClientRect().right > left + 1);
+  return Math.max(0, visible);
+}
+
+export function HomeGallery({ children, className, label }: {
+  children: ReactNode;
+  className: string;
+  label: string;
+}) {
+  const track = useRef<HTMLUListElement>(null);
+  const total = Children.count(children);
+  const [position, setPosition] = useState({ index: 0, atStart: true, atEnd: total <= 1 });
+
+  useEffect(() => {
+    const list = track.current;
+    if (!list) return;
+
+    const update = () => {
+      const index = firstVisibleIndex(list);
+      const atStart = list.scrollLeft <= 1;
+      const atEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1;
+      setPosition((current) =>
+        current.index === index && current.atStart === atStart && current.atEnd === atEnd
+          ? current
+          : { index, atStart, atEnd },
+      );
+    };
+
+    const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(update);
+    observer?.observe(list);
+    list.addEventListener("scroll", update, { passive: true });
+    update();
+    return () => {
+      list.removeEventListener("scroll", update);
+      observer?.disconnect();
+    };
+  }, [total]);
+
+  function step(direction: -1 | 1) {
+    const list = track.current;
+    if (!list) return;
+
+    const item = list.children[firstVisibleIndex(list) + direction];
+    if (item) {
+      const distance = item.getBoundingClientRect().left - list.getBoundingClientRect().left;
+      list.scrollBy({ left: distance });
+    }
+  }
+
+  return (
+    <div className={`${styles.gallery} ${className}`} role="group" aria-label={label}>
+      <ul
+        ref={track}
+        className={styles.track}
+        role="list"
+        tabIndex={0}
+        aria-label={`${label} items`}
+      >
+        {children}
+      </ul>
+      {total > 1 && (
+        <div className={styles.controls}>
+          <button type="button" aria-label={`Previous item in ${label}`} disabled={position.atStart} onClick={() => step(-1)}>‹</button>
+          <output aria-label={`${label} position`}>{position.index + 1} / {total}</output>
+          <button type="button" aria-label={`Next item in ${label}`} disabled={position.atEnd} onClick={() => step(1)}>›</button>
+        </div>
+      )}
+    </div>
+  );
+}

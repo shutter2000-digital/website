@@ -1,6 +1,7 @@
+import { HomeGallery } from "@/components/home/home-gallery";
 import { HomeMedia } from "@/components/home/home-media";
 import styles from "@/components/home/home.module.css";
-import { companyNotice, companyStatistics, hero, homeProducts, homeServices } from "@/content/home-content";
+import { companyNotice, companyStatistics, featuredProjects, hero, homeProducts, homeServices } from "@/content/home-content";
 
 export default function HomePage() {
   return (
@@ -79,6 +80,30 @@ export default function HomePage() {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.shaded}`} aria-labelledby="home-projects-title">
+        <div className={styles.container}>
+          <h2 id="home-projects-title" className={styles.centeredTitle}>Featured Projects</h2>
+        </div>
+        <HomeGallery className={styles.projectsGallery} label="Featured projects gallery">
+          {featuredProjects.map(({ id, title, description, image }) => (
+            <li key={id}>
+              <figure>
+                <HomeMedia
+                  image={image}
+                  label="Project photo"
+                  className={styles.projectMedia}
+                  sizes="(min-width: 62rem) 25vw, (min-width: 48rem) 33vw, (min-width: 36rem) 50vw, 100vw"
+                />
+                <figcaption className={styles.projectCaption}>
+                  <strong>{title}</strong>
+                  <p>{description}</p>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </HomeGallery>
       </section>
 
       <section className={`${styles.section} ${styles.shaded}`} aria-labelledby="home-quote-title">

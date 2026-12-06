@@ -57,3 +57,12 @@ export const homeProducts: readonly HomeCard[] = products.map((product) => ({
   ...product,
   ...productDetails[product.id],
 }));
+
+export const featuredProjects: readonly HomeCard[] = [
+  { id: "one-galle-face", title: "Commercial installation example 1", description: "Roller shutters" },
+  { id: "new-manning-market", title: "Commercial installation example 2", description: "Roller shutters" },
+  { id: "cinnamon-life", title: "Commercial installation example 3", description: "Roller shutters" },
+  { id: "commercial", title: "Commercial projects", description: "Roller shutters" },
+  { id: "residential-roller-door", title: "Residential roller door", description: "Home garage installation" },
+  { id: "softlogic", title: "Retractable gate example", description: "Commercial installation" },
+];

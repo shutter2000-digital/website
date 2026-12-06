@@ -158,7 +158,15 @@
 .productCard { min-width: 0; padding: 1rem; border: 1px solid var(--wireframe-line); }
 .productCard .productMedia { aspect-ratio: 370 / 220; margin-bottom: .75rem; }
 .productCard button { margin-top: .65rem; text-transform: uppercase; }
+.projectsGallery { --gallery-columns: 1; }
+.projectMedia { aspect-ratio: 16 / 10; }
+.projectCaption { margin-top: .55rem; }
+.projectCaption p { color: var(--wireframe-muted); font-size: .84rem; }
 .quote { display: grid; justify-items: center; gap: .75rem; text-align: center; }
+
+@media (width >= 36rem) {
+  .projectsGallery { --gallery-columns: 2; }
+}
 
 @media (width >= 48rem) {
   .statsGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -166,4 +174,9 @@
   .productsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .productsGrid { grid-template-rows: repeat(2, auto); grid-auto-flow: column; }
   .repairCallout { flex-direction: row; align-items: center; justify-content: space-between; }
+  .projectsGallery { --gallery-columns: 3; }
+}
+
+@media (width >= 62rem) {
+  .projectsGallery { --gallery-columns: 4; }
 }
