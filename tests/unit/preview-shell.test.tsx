@@ -1,7 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import HomePage from "@/app/page";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 
@@ -24,13 +23,5 @@ describe("website preview shell", () => {
 
     expect(navigation.getByRole("link", { name: "Preview guide" }).getAttribute("href")).toBe("/preview");
     expect(navigation.getByRole("link", { name: "Back to top" }).getAttribute("href")).toBe("#top");
-  });
-
-  it("labels the landing page as a development preview and links to its guide", () => {
-    render(<HomePage />);
-
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Website development preview");
-    const guideLink = screen.getByRole("link", { name: "Read the preview guide" });
-    expect(guideLink.getAttribute("href")).toBe("/preview");
   });
 });

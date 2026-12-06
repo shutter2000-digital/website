@@ -14,7 +14,7 @@ test("navigates between the preview pages without horizontal overflow", async ({
 
   await expect(page.getByRole("banner")).toBeVisible();
   await expect(page.getByRole("contentinfo")).toBeVisible();
-  await expect(main.getByRole("heading", { name: "Website development preview", level: 1 })).toBeVisible();
+  await expect(main.getByRole("heading", { name: /the ultimate roller door experts/i, level: 1 })).toBeVisible();
   expect(await fitsViewport()).toBe(true);
 
   await footerNavigation.getByRole("link", { name: "Preview guide" }).click();
@@ -24,7 +24,7 @@ test("navigates between the preview pages without horizontal overflow", async ({
 
   if (await menu.isVisible()) await menu.click();
   await navigation.getByRole("link", { name: "Home", exact: true }).click();
-  await expect(main.getByRole("heading", { name: "Website development preview", level: 1 })).toBeVisible();
+  await expect(main.getByRole("heading", { name: /the ultimate roller door experts/i, level: 1 })).toBeVisible();
 });
 
 test("opens the site disclosures and restores focus with Escape", async ({ page }) => {
@@ -98,5 +98,5 @@ test("returns a 404 page with a working link back to the preview", async ({ page
   await expect(page.getByRole("heading", { name: "Page not found", level: 1 })).toBeVisible();
 
   await page.getByRole("link", { name: "Back to home" }).click();
-  await expect(page.getByRole("heading", { name: "Website development preview", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /the ultimate roller door experts/i, level: 1 })).toBeVisible();
 });
