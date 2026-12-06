@@ -29,7 +29,7 @@ export function SiteFooter() {
           <nav aria-label="Footer navigation">
             <ul>
               <li><Link href="/about">About Us</Link></li>
-              <li><span aria-disabled="true">Contact Us</span></li>
+              <li><Link href="/contact">Contact Us</Link></li>
               <li><Link href="/preview">Preview guide</Link></li>
               <li><a href="#top">Back to top</a></li>
             </ul>

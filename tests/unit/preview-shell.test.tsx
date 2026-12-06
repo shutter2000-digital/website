@@ -5,15 +5,16 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 
 describe("website preview shell", () => {
-  it("connects Home and About Us and keeps pending destinations disconnected", () => {
+  it("connects the homepage and implemented pages in the main navigation", () => {
     render(<SiteHeader />);
 
     const navigation = within(screen.getByRole("navigation", { name: "Main navigation" }));
 
-    expect(navigation.getAllByRole("link")).toHaveLength(3);
+    expect(navigation.getAllByRole("link")).toHaveLength(4);
     expect(navigation.getByRole("link", { name: /^Home$/ }).getAttribute("href")).toBe("/");
     expect(navigation.getByRole("link", { name: "About Us" }).getAttribute("href")).toBe("/about");
-    expect(navigation.getByText("Contact Us").tagName).toBe("SPAN");
+    expect(navigation.getByRole("link", { name: "Projects" }).getAttribute("href")).toBe("/projects");
+    expect(navigation.getByRole("link", { name: "Contact Us" }).getAttribute("href")).toBe("/contact");
   });
 
   it("keeps the preview guide and back-to-top links in the footer", () => {

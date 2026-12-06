@@ -33,11 +33,12 @@ describe("homepage wireframe", () => {
     expect(services.getAllByRole("listitem")).toHaveLength(3);
     expect(products.getAllByRole("listitem")).toHaveLength(6);
     expect(services.queryByText("View all services")).toBeNull();
-    for (const section of [services, products, within(screen.getByRole("region", { name: "Get a quote" }))]) {
+    for (const section of [services, products]) {
       expect(section.getAllByRole<HTMLButtonElement>("button").every((button) => button.disabled)).toBe(true);
     }
     const hero = within(screen.getByRole("region", { name: "The ultimate roller door experts." }));
-    expect(hero.getAllByRole<HTMLButtonElement>("button").every((button) => button.disabled)).toBe(true);
+    expect(hero.getByRole("link", { name: "Get a quote" }).getAttribute("href")).toBe("/contact");
+    expect(within(screen.getByRole("region", { name: "Get a quote" })).getByRole("link", { name: "Contact us" }).getAttribute("href")).toBe("/contact");
     expect(hero.getByRole("link", { name: "Our projects" }).getAttribute("href")).toBe("/projects");
   });
 

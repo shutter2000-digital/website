@@ -12,6 +12,7 @@ import {
   testimonials,
 } from "@/content/home-content";
 import { featuredProjects } from "@/content/projects";
+import { companyQuote } from "@/content/company-content";
 
 export default function HomePage() {
   return (
@@ -30,7 +31,7 @@ export default function HomePage() {
               <h1 id="hero-title">{hero.title}</h1>
               {hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               <div className={styles.heroActions}>
-                <button className={styles.primaryButton} type="button" disabled>Get a quote</button>
+                <Link className={styles.primaryButton} href="/contact">{companyQuote.title}</Link>
                 <Link className={styles.button} href="/projects">Our projects</Link>
               </div>
             </div>
@@ -143,9 +144,9 @@ export default function HomePage() {
 
       <section className={`${styles.section} ${styles.shaded}`} aria-labelledby="home-quote-title">
         <div className={`${styles.container} ${styles.quote}`}>
-          <h2 id="home-quote-title">Get a quote</h2>
-          <p>Tell us what you need for your roller door, shutter, or gate project.</p>
-          <button className={styles.primaryButton} type="button" disabled>Contact us</button>
+          <h2 id="home-quote-title">{companyQuote.title}</h2>
+          <p>{companyQuote.description}</p>
+          <Link className={styles.primaryButton} href="/contact">{companyQuote.label}</Link>
         </div>
       </section>
     </div>

@@ -13,7 +13,7 @@ export default function ProjectsPage() {
     <div className={`${layout.page} ${styles.portfolio}`}>
       <PageMasthead title={projectPortfolio.title} description={projectPortfolio.summary} />
       <ProjectGrid projects={projects} />
-      <QuotePrompt {...projectPortfolio.quote} />
+      <QuotePrompt {...projectPortfolio.quote} href="/contact" />
     </div>
   );
 }

@@ -33,7 +33,7 @@ export default function AboutPage() {
           </section>
         ))}
       </div>
-      <QuotePrompt {...companyQuote} />
+      <QuotePrompt {...companyQuote} href="/contact" />
     </div>
   );
 }
