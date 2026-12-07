@@ -8,15 +8,14 @@ type ProductCard = {
 };
 
 export const hero: {
-  title: string;
-  paragraphs: readonly string[];
+  eyebrow: string;
+  titleLines: readonly [string, string];
+  description: string;
   image?: SiteImage;
 } = {
-  title: "The ultimate roller door experts.",
-  paragraphs: [
-    "Explore roller doors, roller shutters, gates, and door accessories for homes and businesses.",
-    "Discover smart access for compatible doors and gates, repair and servicing options, and shutter branding.",
-  ],
+  eyebrow: "Shutter 2000 Plus",
+  titleLines: ["The ultimate", "roller door experts."],
+  description: "Explore roller doors, roller shutters, gates, and door accessories for homes and businesses.",
 };
 
 export const companyNotice = {

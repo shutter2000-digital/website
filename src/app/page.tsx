@@ -20,23 +20,20 @@ export default function HomePage() {
   return (
     <div className={styles.home}>
       <section className={styles.hero} aria-labelledby="hero-title">
-        <div className={styles.container}>
-          <div className={styles.heroBanner}>
-            <MediaSlot
-              image={hero.image}
-              label="Hero image"
-              className={styles.heroMedia}
-              sizes="(min-width: 80rem) 72rem, 92vw"
-              preload
-            />
-            <div className={styles.heroCopy}>
-              <h1 id="hero-title">{hero.title}</h1>
-              {hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              <div className={styles.heroActions}>
-                <ButtonLink variant="primary" href="/contact">{companyQuote.title}</ButtonLink>
-                <ButtonLink className={styles.outlineAction} href="/projects">Our projects</ButtonLink>
-              </div>
-            </div>
+        <div className={styles.heroMedia}>
+          <div className={styles.heroCrop}>
+            <MediaSlot image={hero.image} label="Hero photograph pending approval" className={styles.heroPlaceholder} sizes="120vw" exposePlaceholder preload />
+          </div>
+        </div>
+        <div className={styles.heroCopy}>
+          <p className={styles.heroEyebrow}>{hero.eyebrow}</p>
+          <h1 id="hero-title">{hero.titleLines[0]} <span>{hero.titleLines[1]}</span></h1>
+          <p>{hero.description}</p>
+          <div className={styles.heroActions}>
+            <ButtonLink variant="primary" href="/contact">Get a Quote</ButtonLink>
+            <Link className={styles.heroProjectsLink} href="/projects">
+              Our Projects <ArrowRight size={16} aria-hidden="true" focusable="false" />
+            </Link>
           </div>
         </div>
       </section>

@@ -29,6 +29,8 @@ The shared footer has an inverted palette, local Inter and Space Mono fonts, and
 
 The sticky header uses a text home link and Inter navigation. It uses a 30% white surface at the top and solid white after scrolling or while the mobile menu is open. Desktop disclosures and the mobile menu use a 60% white tint. The header height sets the in-page scroll offset.
 
+The full-width homepage hero pairs a Georgia headline with a red quote action and a project text link. It displays a neutral media placeholder while the hero photograph awaits approval.
+
 ## Components and accessibility
 
 - Use [Button and ButtonLink](../../src/components/ui/button.tsx) for working and navigational actions respectively. Use `primary` for the main action and `outline` for a supporting action. Use `size="icon"` for square outlined icon buttons and `gallery` for scroll-gallery controls. Use native `disabled` and `aria-pressed` as appropriate. Preserve native links for fragment jumps.

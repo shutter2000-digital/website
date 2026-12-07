@@ -42,9 +42,9 @@ describe("homepage wireframe", () => {
     ]);
     expect(services.getByRole<HTMLButtonElement>("button", { name: "Call for repairs" }).disabled).toBe(true);
     const hero = within(screen.getByRole("region", { name: "The ultimate roller door experts." }));
-    expect(hero.getByRole("link", { name: "Get a quote" }).getAttribute("href")).toBe("/contact");
+    expect(hero.getByRole("link", { name: "Get a Quote" }).getAttribute("href")).toBe("/contact");
     expect(within(screen.getByRole("region", { name: "Get a quote" })).getByRole("link", { name: "Contact us" }).getAttribute("href")).toBe("/contact");
-    expect(hero.getByRole("link", { name: "Our projects" }).getAttribute("href")).toBe("/projects");
+    expect(hero.getByRole("link", { name: "Our Projects" }).getAttribute("href")).toBe("/projects");
   });
 
   it("links all six featured project positions to their project or filter", () => {

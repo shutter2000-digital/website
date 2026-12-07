@@ -1,15 +1,50 @@
 import { expect, test } from "@playwright/test";
 
-test("keeps white text on the red primary action", async ({ page }) => {
+test("shows the full-bleed hero placeholder and keeps its actions keyboard accessible", async ({ page }) => {
   await page.goto("/");
 
   const hero = page.getByRole("region", { name: "The ultimate roller door experts." });
-  const quote = hero.getByRole("link", { name: "Get a quote" });
+  const image = hero.getByRole("img", { name: "Hero photograph pending approval" });
+  const quote = hero.getByRole("link", { name: "Get a Quote", exact: true });
+  const projects = hero.getByRole("link", { name: "Our Projects", exact: true });
+
+  await expect(hero.getByRole("paragraph")).toHaveText([
+    "Shutter 2000 Plus",
+    "Explore roller doors, roller shutters, gates, and door accessories for homes and businesses.",
+  ]);
+  await expect(image).toHaveAttribute("data-placeholder", "true");
   await expect(quote).toHaveCSS("background-color", "rgb(220, 26, 34)");
   await expect(quote).toHaveCSS("color", "rgb(255, 255, 255)");
-  await quote.hover();
-  await expect(quote).toHaveCSS("background-color", "rgb(185, 20, 27)");
-  await expect(quote).toHaveCSS("color", "rgb(255, 255, 255)");
+
+  const viewportWidth = page.viewportSize()!.width;
+  const section = (await hero.boundingBox())!;
+  const photo = (await image.boundingBox())!;
+  expect(section.x).toBe(0);
+  expect(section.width).toBe(viewportWidth);
+  expect(photo.x).toBe(0);
+  expect(photo.y).toBe(0);
+  expect(photo.width / section.width).toBeCloseTo(1671 / 1390, 2);
+  if (viewportWidth >= 768) {
+    expect(photo.y + photo.height).toBe(section.y + section.height);
+  } else {
+    expect(section.width / photo.height).toBeCloseTo(1390 / 941, 2);
+    const title = (await hero.getByRole("heading", { level: 1 }).boundingBox())!;
+    expect(title.y).toBeGreaterThanOrEqual(photo.y + photo.height);
+  }
+
+  await quote.focus();
+  await page.keyboard.press("Tab");
+  await expect(projects).toBeFocused();
+  await expect(projects).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Shift+Tab");
+  await expect(quote).toBeFocused();
+  await expect(quote).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/contact$/);
+
+  await page.goBack();
+  await projects.press("Enter");
+  await expect(page).toHaveURL(/\/projects$/);
 });
 
 test("scrolls the featured projects by one card and disables controls at the ends", async ({ page }) => {
