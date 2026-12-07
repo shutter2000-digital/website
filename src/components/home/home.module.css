@@ -119,7 +119,7 @@
   height: 100%;
 }
 
-a.serviceCard:hover { background: var(--muted); }
+a.serviceCard:hover { background: var(--accent); color: var(--accent-foreground); }
 a.serviceCard:hover h3 { text-decoration: underline; }
 .servicesGrid > li { min-width: 0; }
 .serviceCard .serviceMedia { width: 2rem; aspect-ratio: 1; }
