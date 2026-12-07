@@ -11,14 +11,17 @@ The preview uses a light public theme and a distinct review shell. The design sy
 | `background` / `foreground`, `card` / `card-foreground` | Public canvas and content panels |
 | `primary`, `secondary`, `muted`, `accent` and their foregrounds | Filled action, outlined action surface, subdued region, and interaction highlight |
 | `border`, `border-subtle`, `input`, `control-border` | Structural edge, divider, field edge, and button edge |
-| `ring`, `link-ring` | Keyboard focus on public controls, links, and main |
+| `ring`, `link-ring`, `footer-ring` | Keyboard focus on public controls, links, main content, and the inverted footer |
 | `control-disabled`, `control-selected`, `gallery-control-hover` and their foregrounds | Control states with context-specific treatment |
+| `header-menu-background` | 60% white overlay for desktop disclosure panels and the mobile navigation |
+| `testimonial-card-highlight`, `testimonial-card-background` | Translucent blush gradient for homepage testimonial cards |
+| `quote-background`, `quote-foreground`, `quote-scrim` | Quote banner fallback surface, text and focus outline, and contrast over the image |
 | Header, masthead, popover, preview, skip-link, media, viewer, and footer roles | Surfaces and content with independent visual requirements |
 | `success`, `warning`, `info`, `destructive` and their foregrounds | Labeled feedback states |
 
 Filled primary actions use `#dc1a22` with white labels. Hover uses `#b9141b`.
 
-The shared footer has an inverted palette, local Inter and Space Mono fonts, and an animated link underline that respects reduced motion. The public preview uses a text home link and shows pending company contact details.
+The theme imports the [shared footer stylesheet](../../src/components/layout/site-footer.css) for its inverted palette, local Inter and Space Mono fonts, and hover and focus transitions. The link underline appears immediately with reduced motion. The public preview uses a text home link and marks company contact details as pending.
 
 ## Typography, spacing, and motion
 
@@ -27,19 +30,19 @@ The shared footer has an inverted palette, local Inter and Space Mono fonts, and
 - Public controls and panels use square edges and flat surfaces. The preview guide and skip link use Tailwind radii. Use the existing radius and shadow scales when a reviewed design needs them.
 - Keep transitions short and local to the interaction. The project preview honors reduced motion and hover capability in its existing client logic.
 
-The sticky header uses a text home link and Inter navigation. It uses a 30% white surface at the top and solid white after scrolling or while the mobile menu is open. Desktop disclosures and the mobile menu use a 60% white tint. The header height sets the in-page scroll offset.
+The sticky header uses a text home link and Inter navigation. It uses a 30% white surface at the top and solid white after scrolling or while the mobile menu is open. Desktop disclosures and the mobile menu use a 60% white tint. The header height sets the in-page scroll offset. The top-level links, **Menu**, and **Contact Us** use `.6rem` labels, while disclosure links use `.875rem`. A 1 px underline tracks hover, focus, and current or expanded state. Desktop panels align with their triggers and support hover, click, and keyboard activation. Mobile disclosures support tap and keyboard activation.
 
 The full-width homepage hero pairs a Georgia headline with a red quote action and a project text link. It displays a neutral media placeholder while the hero photograph awaits approval.
 
-Homepage testimonial cards use a translucent blush surface and Space Mono bylines. The manual carousel displays one card below 768 px and two above it, with wrapping arrows, page dots, and reduced-motion support.
+Homepage testimonial cards use a translucent blush surface and Space Mono bylines. The manual carousel displays one card below 768 px and two from 768 px. Wrapping arrows and page dots share the position with touch, trackpad, and keyboard scrolling. Reduced motion switches pages instantly.
 
-The full-width partner strip loops in two minutes and shows one accessible list. With reduced motion it displays a static grid. The public preview uses 21 labeled placeholders pending logo approval.
+The full-width partner strip loops right to left in two minutes with faded edges and exposes one list to assistive technology. With reduced motion it displays a static grid. The public preview uses 21 labeled placeholders pending logo approval.
 
-The closing quote banner uses a decorative synthetic image, a scrim, a white outline for keyboard focus, and the shared red primary action.
+The closing quote banner uses a decorative synthetic image, a scrim, a white outline for keyboard focus, and a red primary action with an uppercase Space Mono label and Lucide arrow. The action opens Contact Us.
 
 ## Components and accessibility
 
-- Use [Button and ButtonLink](../../src/components/ui/button.tsx) for working and navigational actions respectively. Use `primary` for the main action and `outline` for a supporting action. Use `size="icon"` for square outlined icon buttons and `gallery` for scroll-gallery controls. Use native `disabled` and `aria-pressed` as appropriate. Preserve native links for fragment jumps.
+- Use [Button and ButtonLink](../../src/components/ui/button.tsx) for working and navigational actions respectively. Use `primary` for the main action and `outline` for a supporting action. Use `size="icon"` for square outlined icon buttons and `gallery` for scroll-gallery controls. Use native `disabled` and `aria-pressed` as appropriate. Preserve native links for fragment jumps. Homepage service cards use the accent surface and foreground on hover, with an underlined title.
 - Use [Input, Textarea, FieldLabel, FieldHint, and FieldError](../../src/components/ui/field.tsx) for fields. Associate labels through nesting or `htmlFor` and an ID. Set `aria-invalid` when validation fails and associate hints and errors with `aria-describedby`. Contact remains a disabled, non-submitting preview.
 - Pair status colors with text. Keep keyboard focus visible on each surface, preserve focus when closing the viewer or navigation, and use named Lucide imports with inherited color. Decorative SVGs use `aria-hidden="true"` and `focusable="false"`. Icon-only controls need accessible names.
 - Keep native disclosures, the photo viewer, and scroll galleries in their current components. Shadcn token names make future adoption possible. Review one component and its dependencies when a specific interaction warrants it.
@@ -47,7 +50,7 @@ The closing quote banner uses a decorative synthetic image, a scrim, a white out
 ## Change and verify the theme
 
 1. Review the semantic role and its callers before editing the palette or the role mapping. Update paired foregrounds and interaction states together. Add a separate role when two surfaces need independent changes.
-2. Open `/design-system` under `pnpm dev` for palette, typography, field, control, and focus examples. The route uses synthetic data and returns 404 from the production build.
+2. Open `/design-system` under `pnpm dev` for palette, semantic colors, typography, field, control, focus, and status examples. The route uses synthetic data and returns 404 from the production build.
 3. Run `pnpm lint` and the [repository checks](../../README.md#verify-a-checkout). Compare desktop and mobile rendering, keyboard focus, reduced motion, and contrast. Update this guide and the wireframe implementation guide wherever a documented rule changes.
 
 The [color check](../../scripts/check-ui-colors.mjs) covers authored CSS declarations and literal component styles and utilities. Use semantic classes in a typed map for data-driven states. Keep computed styling tied to semantic CSS properties. Review computed values and asset colors by inspection. Brand marks and photos keep their authored colors. Document any further exception with its file and reason.
