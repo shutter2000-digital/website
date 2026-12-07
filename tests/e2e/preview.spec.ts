@@ -1,5 +1,54 @@
 import { expect, test } from "@playwright/test";
 
+test("keeps the header pinned and changes it from translucent to white on scroll", async ({ page }) => {
+  await page.goto("/");
+
+  const header = page.getByRole("banner");
+  const logo = header.getByRole("link", { name: "Shutter 2000 Plus home" });
+  const contact = header.getByRole("link", { name: "Contact Us", exact: true });
+  const menu = header.getByRole("button", { name: "Menu", exact: true });
+  const navigation = header.getByRole("navigation", { name: "Main navigation" });
+
+  const translucentWhite = /(?:color\(srgb 1 1 1 \/ 0\.3\)|rgba\(255, 255, 255, 0\.3\))/;
+  await expect(header).toHaveCSS("background-color", translucentWhite);
+  await expect(header).toHaveCSS("backdrop-filter", "none");
+  expect(await header.evaluate(element => getComputedStyle(element, "::before").backdropFilter)).toBe("none");
+  await expect(contact).toHaveCSS("background-color", "rgb(220, 26, 34)");
+  await expect(contact).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(contact).toHaveCSS("font-size", "9.6px");
+  await expect(contact).toBeInViewport();
+  const initialHeight = (await header.boundingBox())!.height;
+  const logoRight = await logo.evaluate((element) => element.getBoundingClientRect().right);
+  expect((await contact.boundingBox())!.x).toBeGreaterThan(logoRight);
+
+  await page.evaluate(() => window.scrollTo(0, 800));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(600);
+  await expect.poll(() => header.evaluate((element) => element.getBoundingClientRect().top)).toBe(0);
+  await expect(header).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(header).toHaveCSS("background-color", translucentWhite);
+
+  if (await menu.isVisible()) {
+    await expect(menu).toHaveCSS("font-size", "9.6px");
+    await menu.press("Enter");
+    await expect(navigation).toBeVisible();
+    await expect(menu).toHaveCSS("text-decoration-color", "rgb(36, 36, 36)");
+    await expect(header).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    expect((await header.boundingBox())!.height).toBe(initialHeight);
+    await menu.press("Escape");
+    await expect(navigation).toBeHidden();
+    await expect(menu).toBeFocused();
+  }
+
+  await contact.hover();
+  await expect(contact).toHaveCSS("text-decoration-color", "rgb(255, 255, 255)");
+  await contact.press("Enter");
+  await expect(page).toHaveURL("/contact");
+  await expect(contact).toHaveAttribute("aria-current", "page");
+  await page.mouse.move(0, 0);
+  await expect(contact).toHaveCSS("text-decoration-color", "rgb(255, 255, 255)");
+});
+
 test("navigates between the preview pages without horizontal overflow", async ({ page }) => {
   await page.goto("/");
 
@@ -14,7 +63,7 @@ test("navigates between the preview pages without horizontal overflow", async ({
 
   await expect(page.getByRole("banner")).toBeVisible();
   await expect(page.getByRole("contentinfo")).toBeVisible();
-  await expect(main.getByRole("heading", { name: /the ultimate roller door experts/i, level: 1 })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "The ultimate roller door experts.", level: 1 })).toBeVisible();
   expect(await fitsViewport()).toBe(true);
 
   await footerNavigation.getByRole("link", { name: "Preview guide" }).click();
@@ -24,7 +73,7 @@ test("navigates between the preview pages without horizontal overflow", async ({
 
   if (await menu.isVisible()) await menu.click();
   await navigation.getByRole("link", { name: "Home", exact: true }).click();
-  await expect(main.getByRole("heading", { name: /the ultimate roller door experts/i, level: 1 })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "The ultimate roller door experts.", level: 1 })).toBeVisible();
 });
 
 test("opens the site disclosures and restores focus with Escape", async ({ page }) => {
@@ -33,25 +82,84 @@ test("opens the site disclosures and restores focus with Escape", async ({ page 
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
   const menu = page.getByRole("button", { name: "Menu", exact: true });
   const narrow = await menu.isVisible();
+  const translucentWhite = /^(?:color\(srgb 1 1 1 \/ 0\.6\)|rgba\(255, 255, 255, 0\.6\))$/;
+  const transparent = "rgba(0, 0, 0, 0)";
+  const normalText = "rgb(36, 36, 36)";
+  const panelHover = "rgb(99, 9, 15)";
+  const topLevelHover = narrow ? panelHover : "rgb(185, 20, 27)";
   if (narrow) {
     await expect(navigation).toBeHidden();
     await menu.press("Enter");
     await expect(menu).toHaveAttribute("aria-expanded", "true");
+    await expect(navigation).toHaveCSS("background-color", translucentWhite);
+    await expect(navigation).toHaveCSS("backdrop-filter", "none");
   }
 
-  await expect(navigation.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+  const home = navigation.getByRole("link", { name: "Home" });
+  await expect(home).toHaveAttribute("aria-current", "page");
+  await expect(home).toHaveCSS("text-decoration-color", normalText);
+  const about = navigation.getByRole("link", { name: "About Us", exact: true });
+  await expect(about).toHaveCSS("text-decoration-color", transparent);
+  await about.hover();
+  await expect(about).toHaveCSS("text-decoration-color", topLevelHover);
+  await expect(about).toHaveCSS("color", topLevelHover);
+  await expect(about).toHaveCSS("background-color", transparent);
   const services = navigation.locator("summary").filter({ hasText: /^Services$/ });
   const products = navigation.locator("summary").filter({ hasText: /^Products$/ });
-  const smartAccess = navigation.getByText("Easy Access with Smart Mobile App", { exact: true });
+  const smartAccess = navigation.getByRole("link", { name: "Easy Access with Smart Mobile App", exact: true });
+  const rollerDoors = navigation.getByRole("link", { name: "Roller Doors", exact: true });
+
+  if (!narrow) {
+    await expect(navigation).toHaveCSS("background-color", transparent);
+    await services.hover();
+    await expect(smartAccess).toBeVisible();
+    expect(await smartAccess.evaluate((link) => link.closest("ul")!.getBoundingClientRect().left)).toBe((await services.boundingBox())!.x);
+    await smartAccess.hover();
+    await expect(smartAccess).toHaveCSS("color", panelHover);
+    await expect(smartAccess).toHaveCSS("background-color", transparent);
+    await expect(smartAccess).toHaveCSS("text-decoration-line", "none");
+    await products.hover();
+    await expect(smartAccess).toBeHidden();
+    await expect(rollerDoors).toBeVisible();
+    expect(await rollerDoors.evaluate((link) => link.closest("ul")!.getBoundingClientRect().left)).toBe((await products.boundingBox())!.x);
+    await home.hover();
+    await expect(rollerDoors).toBeHidden();
+  }
+
   await services.press("Enter");
   await expect(smartAccess).toBeVisible();
+  await expect(home).toHaveCSS("font-size", "9.6px");
+  await expect(services).toHaveCSS("font-size", "9.6px");
+  await expect(services).toHaveCSS("background-color", transparent);
+  await expect(services).toHaveCSS("text-decoration-color", normalText);
+  await expect(services).toHaveCSS("text-decoration-thickness", "1px");
+  await expect(products).toHaveCSS("font-size", "9.6px");
+  await expect(smartAccess).toHaveCSS("font-size", "14px");
+  const servicesPanel = services.locator("..").getByRole("list");
+  await expect(servicesPanel).toHaveCSS("background-color", narrow ? transparent : translucentWhite);
+  await expect(servicesPanel).toHaveCSS("backdrop-filter", "none");
+  await expect(servicesPanel).toHaveCSS("box-shadow", "none");
+  await expect(servicesPanel).toHaveCSS("border-top-color", "rgb(176, 176, 176)");
+  await page.keyboard.press("Tab");
+  await expect(smartAccess).toBeFocused();
+  await expect(smartAccess).toHaveCSS("outline-style", "solid");
+  await expect(smartAccess).toHaveCSS("color", normalText);
+  await expect(smartAccess).toHaveCSS("background-color", transparent);
+  await expect(smartAccess).toHaveCSS("text-decoration-line", "none");
   await expect(navigation.getByText("All services", { exact: true })).toHaveCount(0);
   await products.click();
   await expect(smartAccess).toBeHidden();
-  await expect(navigation.getByText("Roller Doors", { exact: true })).toBeVisible();
+  await expect(rollerDoors).toBeVisible();
+  const productsPanel = products.locator("..").getByRole("list");
+  await expect(productsPanel).toHaveCSS("background-color", narrow ? transparent : translucentWhite);
+  await expect(productsPanel).toHaveCSS("backdrop-filter", "none");
+  await products.hover();
+  await expect(products).toHaveCSS("text-decoration-color", topLevelHover);
+  await page.mouse.move(0, 0);
+  await expect(products).toHaveCSS("text-decoration-color", normalText);
   await page.keyboard.press("Escape");
   await expect(products).toBeFocused();
-  await expect(navigation.getByText("Roller Doors", { exact: true })).toBeHidden();
+  await expect(rollerDoors).toBeHidden();
 
   if (narrow) {
     await page.keyboard.press("Escape");
@@ -59,6 +167,50 @@ test("opens the site disclosures and restores focus with Escape", async ({ page 
     await expect(menu).toHaveAttribute("aria-expanded", "false");
     await expect(navigation).toBeHidden();
   }
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/products/roller-doors");
+  await page.mouse.move(0, 0);
+  if (narrow) await menu.press("Enter");
+  await products.press("Enter");
+  await expect(products).toHaveCSS("transition-duration", "0s");
+  await expect(rollerDoors).toHaveAttribute("aria-current", "page");
+  await expect(rollerDoors).toHaveCSS("color", normalText);
+  await expect(rollerDoors).toHaveCSS("background-color", transparent);
+  await expect(rollerDoors).toHaveCSS("text-decoration-line", "underline");
+  await expect(rollerDoors).toHaveCSS("transition-duration", "0s");
+  await rollerDoors.hover();
+  await expect(rollerDoors).toHaveCSS("color", panelHover);
+  await expect(rollerDoors).toHaveCSS("background-color", transparent);
+  await expect(rollerDoors).toHaveCSS("text-decoration-line", "underline");
+});
+
+test("fits the company name beside the header controls and returns home", async ({ page }) => {
+  await page.goto("/products/gates");
+
+  const header = page.getByRole("banner");
+  const homeLink = header.getByRole("link", { name: "Shutter 2000 Plus home" });
+  const brand = homeLink.getByText("Shutter 2000 Plus");
+  const menu = header.getByRole("button", { name: "Menu", exact: true });
+  const navigation = header.getByRole("navigation", { name: "Main navigation" });
+
+  await expect(header.getByText("Website development preview")).toBeVisible();
+
+  for (const width of [320, 390, 767, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(brand).toBeInViewport();
+    const label = (await brand.boundingBox())!;
+    const controls = (await (width < 768 ? menu : navigation).boundingBox())!;
+    expect(label.x + label.width).toBeLessThanOrEqual(controls.x);
+    expect(controls.x + controls.width).toBeLessThanOrEqual(width);
+    expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBe(width);
+  }
+
+  await homeLink.press("Enter");
+  await expect(page).toHaveURL("/");
+  await page.goto("/products/gates");
+  await homeLink.click();
+  await expect(page).toHaveURL("/");
 });
 
 test("groups footer links and details in the catalogue, company, and contact columns", async ({ page }) => {

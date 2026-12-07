@@ -8,6 +8,8 @@ describe("website preview shell", () => {
   it("connects the homepage and implemented pages in the main navigation", () => {
     render(<SiteHeader />);
 
+    expect(screen.getByRole("link", { name: "Shutter 2000 Plus home" }).getAttribute("href")).toBe("/");
+
     const navigation = within(screen.getByRole("navigation", { name: "Main navigation" }));
 
     expect(navigation.getByRole("link", { name: /^Home$/ }).getAttribute("href")).toBe("/");

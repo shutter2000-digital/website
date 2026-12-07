@@ -46,8 +46,15 @@
     --link-ring: var(--palette-amber-800);
 
 
+    --palette-brand-red-deep: #63090f;
+
     --header-background: var(--palette-white);
+    --header-background-top: color-mix(in srgb, var(--header-background) 30%, transparent);
+    --header-menu-background: color-mix(in srgb, var(--header-background) 60%, transparent);
+    --header-menu-hover: var(--palette-brand-red-deep);
     --header-foreground: var(--palette-gray-900);
+    --header-hover: var(--palette-brand-red-dark);
+    --site-header-height: 4.75rem;
     --popover: var(--palette-white);
     --popover-foreground: var(--palette-gray-900);
     --masthead: var(--palette-gray-50);
@@ -86,6 +93,7 @@
     --destructive-foreground: var(--palette-white);
 
     --type-site: Arial, sans-serif;
+    --type-header-nav: Inter, Arial, sans-serif;
     --type-heading-1: clamp(1.85rem, 4.4vw, 3rem);
     --type-heading-2: clamp(1.25rem, 2.9vw, 1.8rem);
     --type-heading-3: clamp(1.05rem, 2.5vw, 1.25rem);
@@ -94,6 +102,10 @@
     --site-content-width: 72rem;
     --site-section-space: clamp(1.5rem, 5vw, 4rem);
     --control-height: 2.75rem;
+  }
+
+  @media (width >= 48rem) {
+    :root { --site-header-height: 5.25rem; }
   }
 }
 
