@@ -182,7 +182,59 @@ a.serviceCard:hover h3 { text-decoration: underline; }
 }
 .testimonialsAction a:hover, .testimonialsAction svg { color: var(--primary-hover); }
 
-.quote { display: grid; justify-items: center; gap: .75rem; text-align: center; }
+.quoteSection {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-block-size: clamp(22rem, 38vw, 34rem);
+  padding-block: clamp(3.5rem, 7vw, 7rem);
+  background: var(--quote-background);
+  color: var(--quote-foreground);
+  text-align: center;
+}
+
+.quoteMedia { position: absolute; z-index: -1; inset: 0; }
+.quoteMedia img { object-fit: cover; object-position: 82% center; }
+.quoteMedia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--quote-scrim) 38%, transparent),
+    var(--quote-scrim) 47%,
+    color-mix(in srgb, var(--quote-scrim) 75%, transparent)
+  );
+}
+
+.quoteCopy { display: grid; justify-items: center; gap: 1rem; }
+.home .quoteTitle {
+  font-family: var(--type-hero-display);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -.035em;
+}
+
+.quoteCopy p {
+  max-inline-size: 42ch;
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  text-wrap: balance;
+}
+
+.quoteAction {
+  gap: .8rem;
+  min-block-size: 3.125rem;
+  margin-block-start: .75rem;
+  padding-inline: 1.4rem;
+  font-family: var(--type-mono);
+  font-size: .75rem;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.quoteAction:focus-visible { outline-color: var(--quote-foreground); }
 
 @media (width >= 36rem) {
   .projectsGallery { --gallery-columns: 2; }
@@ -227,6 +279,7 @@ a.serviceCard:hover h3 { text-decoration: underline; }
   .productsGrid { grid-template-rows: repeat(2, auto); grid-auto-flow: column; column-gap: clamp(1rem, 3vw, 2rem); }
   .repairCallout { flex-direction: row; align-items: center; justify-content: space-between; }
   .projectsGallery { --gallery-columns: 3; }
+  .quoteMedia img { object-position: center; }
 }
 
 @media (width >= 62rem) {

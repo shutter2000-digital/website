@@ -1,5 +1,6 @@
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { PartnerLogoSlideshow } from "@/components/home/partner-logo-slideshow";
 import { TestimonialCarousel } from "@/components/home/testimonial-carousel";
@@ -134,11 +135,21 @@ export default function HomePage() {
         <PartnerLogoSlideshow />
       </section>
 
-      <section className={`${styles.section} ${styles.shaded}`} aria-labelledby="home-quote-title">
-        <div className={`${styles.container} ${styles.quote}`}>
-          <h2 id="home-quote-title">{companyQuote.title}</h2>
+      <section className={styles.quoteSection} aria-labelledby="home-quote-title">
+        <div className={styles.quoteMedia}>
+          <Image
+            src="/images/home-quote-roller-door.webp"
+            alt=""
+            fill
+            sizes="(max-width: 44rem) 44rem, 100vw"
+          />
+        </div>
+        <div className={`${styles.container} ${styles.quoteCopy}`}>
+          <h2 className={styles.quoteTitle} id="home-quote-title">{companyQuote.title}</h2>
           <p>{companyQuote.description}</p>
-          <ButtonLink variant="primary" href="/contact">{companyQuote.label}</ButtonLink>
+          <ButtonLink className={styles.quoteAction} variant="primary" href="/contact">
+            {companyQuote.label} <ArrowRight size={16} aria-hidden="true" focusable="false" />
+          </ButtonLink>
         </div>
       </section>
     </div>

@@ -33,6 +33,9 @@
     --card-foreground: var(--palette-gray-900);
     --testimonial-card-background: rgb(239 229 230 / .85);
     --testimonial-card-highlight: rgb(245 236 237 / .74);
+    --quote-background: var(--palette-gray-900);
+    --quote-foreground: var(--palette-white);
+    --quote-scrim: var(--palette-scrim);
     --primary: var(--palette-brand-red);
     --primary-hover: var(--palette-brand-red-dark);
     --primary-foreground: var(--palette-white);

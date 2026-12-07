@@ -47,6 +47,31 @@ test("shows the full-bleed hero placeholder and keeps its actions keyboard acces
   await expect(page).toHaveURL(/\/projects$/);
 });
 
+test("shows the closing quote banner and opens Contact Us by keyboard", async ({ page }) => {
+  await page.goto("/");
+
+  const banner = page.getByRole("region", { name: "Get a quote", exact: true });
+  const photo = banner.locator("img");
+  const contact = banner.getByRole("link", { name: "Contact us", exact: true });
+
+  await banner.scrollIntoViewIfNeeded();
+  await expect(photo).toHaveAttribute("alt", "");
+  await expect(photo).toHaveAttribute("src", /home-quote-roller-door\.webp/);
+  await photo.evaluate((element: HTMLImageElement) => element.decode());
+  const section = (await banner.boundingBox())!;
+  expect(section.x).toBe(0);
+  expect(section.width).toBe(page.viewportSize()!.width);
+  expect(await photo.boundingBox()).toEqual(section);
+
+  await expect(banner.getByRole("paragraph")).toHaveText("Tell us what you need for your roller door, shutter, or gate project.");
+  await expect(contact).toHaveAttribute("href", "/contact");
+  await contact.focus();
+  await expect(contact).toBeFocused();
+  await expect(contact).toHaveCSS("outline-color", "rgb(255, 255, 255)");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { name: "Contact Us", exact: true })).toBeVisible();
+});
+
 test("scrolls the featured projects by one card and disables controls at the ends", async ({ page }) => {
   await page.goto("/");
 
