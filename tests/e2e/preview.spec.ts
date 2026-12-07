@@ -253,6 +253,7 @@ test("groups footer links and details in the catalogue, company, and contact col
   await expect(about).toHaveCSS("translate", "none");
   await expect(about).toHaveCSS("text-decoration-line", "none");
   await expect(about).toHaveCSS("color", "rgb(232, 221, 209)");
+  await page.mouse.move(0, 0);
   const projects = company.getByRole("link", { name: "Projects" });
   await projects.focus();
   await page.keyboard.press("Shift+Tab");
