@@ -20,6 +20,7 @@
     --palette-green-950: #182821;
     --palette-amber-800: #8b4b0b;
     --palette-brand-red: #dc1a22;
+    --palette-brand-red-tint: #fceced;
     --palette-brand-red-deep: #63090f;
     --palette-brand-red-dark: #b9141b;
     --palette-scrim: rgb(0 0 0 / .6);
@@ -55,7 +56,8 @@
 
     --header-background: var(--palette-white);
     --header-background-top: color-mix(in srgb, var(--header-background) 30%, transparent);
-    --header-menu-background: color-mix(in srgb, var(--header-background) 60%, transparent);
+    --header-menu-background: var(--palette-white);
+    --header-menu-highlight: var(--palette-brand-red-tint);
     --header-menu-hover: var(--palette-brand-red-deep);
     --header-foreground: var(--palette-gray-900);
     --header-hover: var(--palette-brand-red-dark);

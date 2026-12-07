@@ -63,7 +63,7 @@
 .navigation > ul > li > a:not(.contactAction),
 .navigation summary {
   font-family: var(--type-header-nav);
-  font-size: .6rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -142,6 +142,10 @@
 .navigation .submenu a[aria-current="page"] {
   text-decoration: underline 1px;
   text-underline-offset: .35em;
+}
+
+.navigation .submenu a:is(:hover, :focus-visible) {
+  background-color: var(--header-menu-highlight);
 }
 
 .navigation .submenu a:hover { color: var(--header-menu-hover); }

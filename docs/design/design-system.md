@@ -13,7 +13,7 @@ The preview uses a light public theme and a distinct review shell. The design sy
 | `border`, `border-subtle`, `input`, `control-border` | Structural edge, divider, field edge, and button edge |
 | `ring`, `link-ring`, `footer-ring` | Keyboard focus on public controls, links, main content, and the inverted footer |
 | `control-disabled`, `control-selected`, `gallery-control-hover` and their foregrounds | Control states with context-specific treatment |
-| `header-menu-background` | 60% white overlay for desktop disclosure panels and the mobile navigation |
+| `header-menu-background`, `header-menu-highlight` | Solid white desktop disclosure panels and mobile navigation, with a light red tint on hovered or keyboard-focused dropdown rows |
 | `testimonial-card-highlight`, `testimonial-card-background` | Translucent blush gradient for homepage testimonial cards |
 | `quote-background`, `quote-foreground`, `quote-scrim` | Quote banner fallback surface, text and focus outline, and contrast over the image |
 | Header, masthead, popover, preview, skip-link, media, viewer, and footer roles | Surfaces and content with independent visual requirements |
@@ -30,7 +30,7 @@ The theme imports the [shared footer stylesheet](../../src/components/layout/sit
 - Public controls and panels use square edges and flat surfaces. The preview guide and skip link use Tailwind radii. Use the existing radius and shadow scales when a reviewed design needs them.
 - Keep transitions short and local to the interaction. The project preview honors reduced motion and hover capability in its existing client logic.
 
-The sticky header uses a transparent company logo linking to Home and Inter navigation. It uses a 30% white surface at the top and solid white after scrolling or while the mobile menu is open. Desktop disclosures and the mobile menu use a 60% white tint. The header height sets the in-page scroll offset. The top-level links, **Menu**, and **Contact Us** use `.6rem` labels, while disclosure links use `.875rem`. A 1 px underline tracks hover, focus, and current or expanded state. Desktop panels align with their triggers and support hover, click, and keyboard activation. Mobile disclosures support tap and keyboard activation.
+The sticky header uses a transparent company logo linking to Home and Inter navigation. It uses a 30% white surface at the top and solid white after scrolling or while the mobile menu is open. Desktop disclosures and the mobile menu use solid white. Dropdown rows use a light red background on hover and keyboard focus. The header height sets the in-page scroll offset. The top-level links, **Menu**, and **Contact Us** use `0.8rem` labels. Disclosure links use `.875rem`. A 1 px underline tracks hover, focus, and current or expanded state. Desktop panels align with their triggers and support hover, click, and keyboard activation. Mobile disclosures support tap and keyboard activation.
 
 The full-width homepage hero pairs a Georgia headline with a red quote action and a project text link. It uses the Norfolk home photograph approved for the prototype, with the image extending behind the header and fading into the copy area.
 

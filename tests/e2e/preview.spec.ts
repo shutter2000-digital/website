@@ -15,7 +15,7 @@ test("keeps the header pinned and changes it from translucent to white on scroll
   expect(await header.evaluate(element => getComputedStyle(element, "::before").backdropFilter)).toBe("none");
   await expect(contact).toHaveCSS("background-color", "rgb(220, 26, 34)");
   await expect(contact).toHaveCSS("color", "rgb(255, 255, 255)");
-  await expect(contact).toHaveCSS("font-size", "9.6px");
+  await expect(contact).toHaveCSS("font-size", "12.8px");
   await expect(contact).toBeInViewport();
   const initialHeight = (await header.boundingBox())!.height;
   const logoRight = await logo.evaluate((element) => element.getBoundingClientRect().right);
@@ -29,7 +29,7 @@ test("keeps the header pinned and changes it from translucent to white on scroll
   await expect(header).toHaveCSS("background-color", translucentWhite);
 
   if (await menu.isVisible()) {
-    await expect(menu).toHaveCSS("font-size", "9.6px");
+    await expect(menu).toHaveCSS("font-size", "12.8px");
     await menu.press("Enter");
     await expect(navigation).toBeVisible();
     await expect(menu).toHaveCSS("text-decoration-color", "rgb(36, 36, 36)");
@@ -82,16 +82,17 @@ test("opens the site disclosures and restores focus with Escape", async ({ page 
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
   const menu = page.getByRole("button", { name: "Menu", exact: true });
   const narrow = await menu.isVisible();
-  const translucentWhite = /^(?:color\(srgb 1 1 1 \/ 0\.6\)|rgba\(255, 255, 255, 0\.6\))$/;
+  const white = "rgb(255, 255, 255)";
   const transparent = "rgba(0, 0, 0, 0)";
   const normalText = "rgb(36, 36, 36)";
   const panelHover = "rgb(99, 9, 15)";
+  const rowHighlight = "rgb(252, 236, 237)";
   const topLevelHover = narrow ? panelHover : "rgb(185, 20, 27)";
   if (narrow) {
     await expect(navigation).toBeHidden();
     await menu.press("Enter");
     await expect(menu).toHaveAttribute("aria-expanded", "true");
-    await expect(navigation).toHaveCSS("background-color", translucentWhite);
+    await expect(navigation).toHaveCSS("background-color", white);
     await expect(navigation).toHaveCSS("backdrop-filter", "none");
   }
 
@@ -116,7 +117,7 @@ test("opens the site disclosures and restores focus with Escape", async ({ page 
     expect(await smartAccess.evaluate((link) => link.closest("ul")!.getBoundingClientRect().left)).toBe((await services.boundingBox())!.x);
     await smartAccess.hover();
     await expect(smartAccess).toHaveCSS("color", panelHover);
-    await expect(smartAccess).toHaveCSS("background-color", transparent);
+    await expect(smartAccess).toHaveCSS("background-color", rowHighlight);
     await expect(smartAccess).toHaveCSS("text-decoration-line", "none");
     await products.hover();
     await expect(smartAccess).toBeHidden();
@@ -128,15 +129,15 @@ test("opens the site disclosures and restores focus with Escape", async ({ page 
 
   await services.press("Enter");
   await expect(smartAccess).toBeVisible();
-  await expect(home).toHaveCSS("font-size", "9.6px");
-  await expect(services).toHaveCSS("font-size", "9.6px");
+  await expect(home).toHaveCSS("font-size", "12.8px");
+  await expect(services).toHaveCSS("font-size", "12.8px");
   await expect(services).toHaveCSS("background-color", transparent);
   await expect(services).toHaveCSS("text-decoration-color", normalText);
   await expect(services).toHaveCSS("text-decoration-thickness", "1px");
-  await expect(products).toHaveCSS("font-size", "9.6px");
+  await expect(products).toHaveCSS("font-size", "12.8px");
   await expect(smartAccess).toHaveCSS("font-size", "14px");
   const servicesPanel = services.locator("..").getByRole("list");
-  await expect(servicesPanel).toHaveCSS("background-color", narrow ? transparent : translucentWhite);
+  await expect(servicesPanel).toHaveCSS("background-color", narrow ? transparent : white);
   await expect(servicesPanel).toHaveCSS("backdrop-filter", "none");
   await expect(servicesPanel).toHaveCSS("box-shadow", "none");
   await expect(servicesPanel).toHaveCSS("border-top-color", "rgb(176, 176, 176)");
@@ -144,14 +145,14 @@ test("opens the site disclosures and restores focus with Escape", async ({ page 
   await expect(smartAccess).toBeFocused();
   await expect(smartAccess).toHaveCSS("outline-style", "solid");
   await expect(smartAccess).toHaveCSS("color", normalText);
-  await expect(smartAccess).toHaveCSS("background-color", transparent);
+  await expect(smartAccess).toHaveCSS("background-color", rowHighlight);
   await expect(smartAccess).toHaveCSS("text-decoration-line", "none");
   await expect(navigation.getByText("All services", { exact: true })).toHaveCount(0);
   await products.click();
   await expect(smartAccess).toBeHidden();
   await expect(rollerDoors).toBeVisible();
   const productsPanel = products.locator("..").getByRole("list");
-  await expect(productsPanel).toHaveCSS("background-color", narrow ? transparent : translucentWhite);
+  await expect(productsPanel).toHaveCSS("background-color", narrow ? transparent : white);
   await expect(productsPanel).toHaveCSS("backdrop-filter", "none");
   await products.hover();
   await expect(products).toHaveCSS("text-decoration-color", topLevelHover);
@@ -181,7 +182,7 @@ test("opens the site disclosures and restores focus with Escape", async ({ page 
   await expect(rollerDoors).toHaveCSS("transition-duration", "0s");
   await rollerDoors.hover();
   await expect(rollerDoors).toHaveCSS("color", panelHover);
-  await expect(rollerDoors).toHaveCSS("background-color", transparent);
+  await expect(rollerDoors).toHaveCSS("background-color", rowHighlight);
   await expect(rollerDoors).toHaveCSS("text-decoration-line", "underline");
 });
 
@@ -192,6 +193,7 @@ test("fits the company logo beside the header controls and returns home", async 
   const homeLink = header.getByRole("link", { name: "Shutter 2000 Plus home" });
   const brand = homeLink.getByRole("img", { name: "Shutter 2000 Plus" });
   const menu = header.getByRole("button", { name: "Menu", exact: true });
+  const contact = header.getByRole("link", { name: "Contact Us", exact: true });
   const navigation = header.getByRole("navigation", { name: "Main navigation" });
 
   await expect(header.getByText("Website development preview")).toBeVisible();
@@ -201,6 +203,7 @@ test("fits the company logo beside the header controls and returns home", async 
   for (const width of [320, 390, 767, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await expect(brand).toBeInViewport();
+    await expect(contact).toBeInViewport();
     const label = (await brand.boundingBox())!;
     const controls = (await (width < 768 ? menu : navigation).boundingBox())!;
     expect(label.width / label.height).toBeCloseTo(300 / 68, 2);
