@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-test("shows the full-bleed hero placeholder and keeps its actions keyboard accessible", async ({ page }) => {
+test("shows the full-bleed hero photograph and keeps its actions keyboard accessible", async ({ page }) => {
   await page.goto("/");
 
   const hero = page.getByRole("region", { name: "The ultimate roller door experts." });
-  const image = hero.getByRole("img", { name: "Hero photograph pending approval" });
+  const image = hero.getByRole("img", { name: "Modern house at dusk with a lit entrance and a dark roller garage door" });
   const quote = hero.getByRole("link", { name: "Get a Quote", exact: true });
   const projects = hero.getByRole("link", { name: "Our Projects", exact: true });
 
@@ -12,7 +12,8 @@ test("shows the full-bleed hero placeholder and keeps its actions keyboard acces
     "Shutter 2000 Plus",
     "Explore roller doors, roller shutters, gates, and door accessories for homes and businesses.",
   ]);
-  await expect(image).toHaveAttribute("data-placeholder", "true");
+  await expect(image).toHaveAttribute("src", /norfolk-homepage-hero\.png/);
+  await image.evaluate((element: HTMLImageElement) => element.decode());
   await expect(quote).toHaveCSS("background-color", "rgb(220, 26, 34)");
   await expect(quote).toHaveCSS("color", "rgb(255, 255, 255)");
 

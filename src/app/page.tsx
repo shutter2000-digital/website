@@ -25,7 +25,7 @@ export default function HomePage() {
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroMedia}>
           <div className={styles.heroCrop}>
-            <MediaSlot image={hero.image} label="Hero photograph pending approval" className={styles.heroPlaceholder} sizes="120vw" exposePlaceholder preload />
+            <Image src={hero.image.src} alt={hero.image.alt} fill sizes="120vw" preload />
           </div>
         </div>
         <div className={styles.heroCopy}>

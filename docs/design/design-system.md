@@ -32,7 +32,7 @@ The theme imports the [shared footer stylesheet](../../src/components/layout/sit
 
 The sticky header uses a text home link and Inter navigation. It uses a 30% white surface at the top and solid white after scrolling or while the mobile menu is open. Desktop disclosures and the mobile menu use a 60% white tint. The header height sets the in-page scroll offset. The top-level links, **Menu**, and **Contact Us** use `.6rem` labels, while disclosure links use `.875rem`. A 1 px underline tracks hover, focus, and current or expanded state. Desktop panels align with their triggers and support hover, click, and keyboard activation. Mobile disclosures support tap and keyboard activation.
 
-The full-width homepage hero pairs a Georgia headline with a red quote action and a project text link. It displays a neutral media placeholder while the hero photograph awaits approval.
+The full-width homepage hero pairs a Georgia headline with a red quote action and a project text link. It uses the Norfolk home photograph approved for the prototype, with the image extending behind the header and fading into the copy area.
 
 Homepage testimonial cards use a translucent blush surface and Space Mono bylines. The manual carousel displays one card below 768 px and two from 768 px. Wrapping arrows and page dots share the position with touch, trackpad, and keyboard scrolling. Reduced motion switches pages instantly.
 

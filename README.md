@@ -39,7 +39,7 @@ Place approved images under `public/` and add an `image` with a root-relative `s
 
 Import UI icons by name from `lucide-react`. Give each icon-only control an accessible name and hide decorative SVGs from assistive technology.
 
-The homepage carousel and `/testimonials` share six review placeholders. The preview uses a text home link, a neutral hero placeholder, and empty partner logo slots while supporting material awaits approval. The closing quote banner uses a decorative synthetic image.
+The homepage carousel and `/testimonials` share six review placeholders. The preview uses the approved Norfolk photograph in the hero, a text home link, and empty partner logo slots. The closing quote banner uses a decorative synthetic image.
 
 ## Verify a checkout
 
