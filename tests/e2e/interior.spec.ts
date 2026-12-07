@@ -6,7 +6,9 @@ test("renders About Us in order with shared statistics and a working breadcrumb"
   await expect(page.locator("main h2")).toHaveText([
     "Who We Are", "Vision", "Mission", "Australian Technology", "What sets us apart?", "Get a quote",
   ]);
-  await expect(page.getByRole("region", { name: "Company statistics" }).locator("dd")).toHaveText(["—", "—", "—", "—"]);
+  const statistics = page.getByRole("region", { name: "Company statistics" });
+  await expect(statistics.getByText("Figures from the archived company website")).toBeVisible();
+  await expect(statistics.locator("dd")).toHaveText(["13,691", "25", "3,725", "63"]);
   await expect(page.getByRole("main").getByRole("link", { name: "Contact us", exact: true })).toHaveAttribute("href", "/contact");
 
   for (const width of [320, 390, 767, 768, 1440]) {
@@ -29,6 +31,11 @@ test("renders the Contact layout and its disabled preview controls", async ({ pa
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Contact Us");
   await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Call us", "Get in touch with us", "Visit our showroom"]);
   await expect(main.locator("dt")).toHaveText(["Address", "Phone", "E-mail"]);
+  const detailsSection = main.getByRole("region", { name: "Call us" });
+  await expect(detailsSection.getByText(/No\. 12, Kawdana Broadway/)).toBeVisible();
+  await expect(detailsSection.locator('a[href^="tel:"]')).toHaveCount(4);
+  await expect(detailsSection.getByRole("link", { name: "customercare@shutter2000plus.com" }))
+    .toHaveAttribute("href", "mailto:customercare@shutter2000plus.com");
   await expect(fields.getByRole("textbox")).toHaveCount(5);
   for (const [index, label] of ["Name", "E-mail", "Phone Number", "Subject", "Message"].entries()) {
     const field = fields.getByRole("textbox").nth(index);
@@ -66,8 +73,8 @@ test("opens Testimonials from the homepage and Company footer and lays out the r
   await expect(breadcrumb.getByText("Testimonials")).toHaveAttribute("aria-current", "page");
   await expect(reviews.getByRole("listitem")).toHaveCount(6);
   await expect(reviews.locator("img, svg")).toHaveCount(0);
-  await expect(reviews.getByText("Testimonial pending")).toHaveCount(6);
-  await expect(main.getByText("Verified testimonials will appear here once approved.")).toBeVisible();
+  await expect(reviews.locator("blockquote")).toHaveCount(6);
+  await expect(reviews.getByText("Thimira Nirasha", { exact: true })).toBeVisible();
 
   for (const [width, columns] of [[320, 1], [575, 1], [576, 2], [767, 2], [768, 3], [1440, 3]]) {
     await page.setViewportSize({ width, height: 900 });

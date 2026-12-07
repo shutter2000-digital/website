@@ -1,9 +1,11 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { companyLogo } from "@/content/company-content";
 import { products, services } from "@/content/site-navigation";
 import { ButtonLink } from "@/components/ui/button";
 import styles from "./site-shell.module.css";
@@ -97,7 +99,7 @@ export function SiteHeader() {
       <div className={styles.headerInner}>
         <div className={styles.logo}>
           <Link href="/" aria-label="Shutter 2000 Plus home" onClick={closeNavigation}>
-            <strong>Shutter 2000 Plus</strong>
+            <Image {...companyLogo} loading="eager" unoptimized />
           </Link>
           <small>Website development preview</small>
         </div>

@@ -1,18 +1,19 @@
 import { expect, test } from "@playwright/test";
 
-test("shows the full-bleed hero placeholder and keeps its actions keyboard accessible", async ({ page }) => {
+test("shows the full-bleed hero photograph and keeps its actions keyboard accessible", async ({ page }) => {
   await page.goto("/");
 
   const hero = page.getByRole("region", { name: "The ultimate roller door experts." });
-  const image = hero.getByRole("img", { name: "Hero photograph pending approval" });
+  const image = hero.getByRole("img", { name: "Modern house at dusk with a lit entrance and a dark roller garage door" });
   const quote = hero.getByRole("link", { name: "Get a Quote", exact: true });
   const projects = hero.getByRole("link", { name: "Our Projects", exact: true });
 
   await expect(hero.getByRole("paragraph")).toHaveText([
     "Shutter 2000 Plus",
-    "Explore roller doors, roller shutters, gates, and door accessories for homes and businesses.",
+    "Shutter 2000 Plus manufactures and supplies roller doors, shutters, gates, and door accessories for homes, businesses, and industrial sites.",
   ]);
-  await expect(image).toHaveAttribute("data-placeholder", "true");
+  await expect(image).toHaveAttribute("src", /norfolk-homepage-hero\.png/);
+  await image.evaluate((element: HTMLImageElement) => element.decode());
   await expect(quote).toHaveCSS("background-color", "rgb(220, 26, 34)");
   await expect(quote).toHaveCSS("color", "rgb(255, 255, 255)");
 
@@ -201,20 +202,18 @@ test("snaps touch swipes to a single testimonial and updates the current dot", a
 test("loops partner logos from right to left with faded edges", async ({ page }) => {
   await page.goto("/");
 
-  const partners = page.getByRole("region", { name: "Partner logos" });
+  const partners = page.getByRole("region", { name: "Partners we’ve worked with" });
   const logos = partners.getByRole("img");
   const track = partners.locator("#partner-logo-track");
   const viewport = track.locator("..");
-  const placeholders = track.locator("[data-placeholder=true]");
-
-  await expect(partners.getByRole("heading", { level: 2 })).toHaveText("Partner logos");
-  await expect(partners.getByRole("paragraph")).toHaveText("Partner logos will appear here once approved.");
+  await expect(partners.getByRole("paragraph")).toHaveText(/From shops and hotels to public spaces,/);
   await expect(partners.getByRole("button")).toHaveCount(0);
   await expect(partners.getByRole("list")).toHaveCount(1);
   await expect(viewport).toHaveCSS("mask-image", /^linear-gradient\(to right,/);
   await expect(logos).toHaveCount(21);
-  await expect(logos.nth(7)).toHaveAccessibleName("Partner logo placeholder 8");
-  await expect(placeholders).toHaveCount(42);
+  await expect(logos.nth(7)).toHaveAccessibleName("Mövenpick Hotel Colombo");
+  await expect(track.locator("img")).toHaveCount(42);
+  await logos.evaluateAll((images) => Promise.all(images.map((image) => (image as HTMLImageElement).decode())));
 
   const trackLeft = () => track.evaluate((element) => element.getBoundingClientRect().left);
   const start = await trackLeft();
@@ -247,7 +246,7 @@ test("shows a static grid of all partner logos with reduced motion", async ({ pa
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
-  const partners = page.getByRole("region", { name: "Partner logos" });
+  const partners = page.getByRole("region", { name: "Partners we’ve worked with" });
   const logos = partners.getByRole("img");
   const track = partners.locator("#partner-logo-track");
   await expect(logos).toHaveCount(21);
@@ -314,16 +313,16 @@ test("fits the homepage project gallery, testimonial cards, and logo slideshow w
     expect(cardsInView, `Testimonial cards per page at ${width}px`).toBe(width >= 768 ? 2 : 1);
     expect(Math.max(...nameTops) - Math.min(...nameTops), `Reviewer name alignment at ${width}px`).toBeLessThanOrEqual(1);
     if (width === 320) {
-      const placeholdersFit = await testimonials.locator("figure").evaluateAll((figures) =>
+      const reviewsFit = await testimonials.locator("figure").evaluateAll((figures) =>
         figures.every((figure) => {
-          const review = figure.querySelector("[aria-hidden=true]")!;
+          const review = figure.querySelector("blockquote")!;
           const byline = figure.querySelector("figcaption")!;
           return review.scrollWidth <= review.clientWidth
             && review.getBoundingClientRect().bottom <= byline.getBoundingClientRect().top
             && byline.getBoundingClientRect().bottom <= figure.getBoundingClientRect().bottom;
         }),
       );
-      expect(placeholdersFit).toBe(true);
+      expect(reviewsFit).toBe(true);
     }
     const action = (await more.boundingBox())!;
     expect(action.x + action.width / 2).toBeCloseTo(width / 2, 0);

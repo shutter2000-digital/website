@@ -37,7 +37,8 @@ describe("website preview shell", () => {
     expect(catalogue.getByRole("link", { name: "Door Branding" }).getAttribute("href")).toBe("/services/door-branding");
     expect(catalogue.getByRole("link", { name: "Door Accessories" }).getAttribute("href")).toBe("/products/door-accessories");
     const contact = within(screen.getByRole("region", { name: "Contact" }));
-    expect(contact.getByText("Contact details are pending.")).toBeDefined();
-    expect(contact.queryByRole("link")).toBeNull();
+    expect(contact.getByText(/No\. 12, Kawdana Broadway/)).toBeDefined();
+    expect(contact.getAllByRole("link")).toHaveLength(5);
+    expect(contact.getByText("Hotline +94 777 344 774").closest("a")).toBeNull();
   });
 });

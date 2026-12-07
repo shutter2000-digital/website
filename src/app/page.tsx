@@ -12,6 +12,7 @@ import styles from "@/components/home/home.module.css";
 import { CompanyStatistics } from "@/components/wireframe/company-statistics";
 import {
   companyNotice,
+  directoryIntroductions,
   hero,
   homeProducts,
   homeServices,
@@ -25,7 +26,7 @@ export default function HomePage() {
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroMedia}>
           <div className={styles.heroCrop}>
-            <MediaSlot image={hero.image} label="Hero photograph pending approval" className={styles.heroPlaceholder} sizes="120vw" exposePlaceholder preload />
+            <Image src={hero.image.src} alt={hero.image.alt} fill sizes="120vw" preload />
           </div>
         </div>
         <div className={styles.heroCopy}>
@@ -50,6 +51,7 @@ export default function HomePage() {
       <section id="services" className={styles.section} aria-labelledby="home-services-title">
         <div className={styles.container}>
           <h2 id="home-services-title">What we do</h2>
+          <p className={styles.directoryIntro}>{directoryIntroductions.services}</p>
           <ul className={styles.servicesGrid} role="list">
             {homeServices.map(({ id, title, description, image, href }) => (
               <li key={id}>
@@ -74,6 +76,7 @@ export default function HomePage() {
       <section id="products" className={styles.section} aria-labelledby="home-products-title">
         <div className={styles.container}>
           <h2 id="home-products-title" className={styles.centeredTitle}>What we offer</h2>
+          <p className={styles.directoryIntro}>{directoryIntroductions.products}</p>
           <ul className={styles.productsGrid} role="list">
             {homeProducts.map(({ id, title, description, image, href }) => (
               <li key={id} className={styles.productCard}>
@@ -129,8 +132,11 @@ export default function HomePage() {
 
       <section className={`${styles.section} ${styles.partners}`} aria-labelledby="home-partners-title">
         <div className={styles.container}>
-          <h2 id="home-partners-title" className={styles.centeredTitle}>Partner logos</h2>
-          <p className={styles.partnerIntro}>Partner logos will appear here once approved.</p>
+          <h2 id="home-partners-title" className={styles.centeredTitle}>Partners we’ve worked with</h2>
+          <p className={styles.partnerIntro}>
+            From shops and hotels to public spaces,<br />
+            we supply doors, shutters, and gates.
+          </p>
         </div>
         <PartnerLogoSlideshow />
       </section>

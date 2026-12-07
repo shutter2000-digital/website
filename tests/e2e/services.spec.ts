@@ -36,7 +36,7 @@ test("opens services from the shared menu and homepage cards", async ({ page }) 
   await expect(page).toHaveURL("/services/door-repair-and-services");
   await expect(main.getByRole("heading", { level: 3 })).toHaveText(["Door repair", "Routine servicing", "After-sales support"]);
   await expect(main.getByRole("button", { name: "Call for repairs" })).toBeDisabled();
-  await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+  await expect(main.locator('a[href^="tel:"]')).toHaveCount(0);
   await main.getByRole("link", { name: "Contact the service team" }).click();
   await expect(page).toHaveURL("/contact");
 });
