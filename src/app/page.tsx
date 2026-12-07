@@ -9,6 +9,7 @@ import { testimonials } from "@/content/testimonials";
 import { ScrollGallery } from "@/components/wireframe/scroll-gallery";
 import { MediaSlot } from "@/components/wireframe/media-slot";
 import styles from "@/components/home/home.module.css";
+import productStyles from "@/components/home/product-grid.module.css";
 import { CompanyStatistics } from "@/components/wireframe/company-statistics";
 import {
   companyNotice,
@@ -77,17 +78,36 @@ export default function HomePage() {
         <div className={styles.container}>
           <h2 id="home-products-title" className={styles.centeredTitle}>What we offer</h2>
           <p className={styles.directoryIntro}>{directoryIntroductions.products}</p>
-          <ul className={styles.productsGrid} role="list">
-            {homeProducts.map(({ id, title, description, image, href }) => (
-              <li key={id} className={styles.productCard}>
-                <MediaSlot image={image} label="Product photo" className={styles.productMedia} sizes="(min-width: 48rem) 31vw, 92vw" />
-                <h3>{title}</h3>
-                {description && <p>{description}</p>}
-                <ButtonLink className={styles.outlineAction} href={href} aria-label={`Read more about ${title}`}>Read more</ButtonLink>
-              </li>
-            ))}
-          </ul>
         </div>
+        <ul className={productStyles.grid} role="list">
+          {homeProducts.map(({ id, title, category, description, href, image }) => (
+            <li key={id}>
+              <Link
+                className={productStyles.card}
+                data-product={id}
+                href={href}
+                aria-labelledby={`product-${id}-action product-${id}-title`}
+              >
+                <Image
+                  className={productStyles.image}
+                  src={image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 81rem) 25rem, (min-width: 62rem) 30vw, (min-width: 40rem) 45vw, 92vw"
+                />
+                <div className={productStyles.content}>
+                  <span className={productStyles.category}>{category}</span>
+                  <h3 className={productStyles.title} id={`product-${id}-title`}>{title}</h3>
+                  <p className={productStyles.description}>{description}</p>
+                  <span className={productStyles.action} id={`product-${id}-action`}>
+                    <span className={productStyles.actionLabel}>Explore product</span>
+                    <ArrowRight size={16} aria-hidden="true" focusable="false" />
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className={`${styles.section} ${styles.shaded}`} aria-labelledby="home-projects-title">

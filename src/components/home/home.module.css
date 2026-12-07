@@ -94,11 +94,9 @@
   text-decoration: underline;
 }
 
-.outlineAction { --button-foreground: var(--muted-foreground); }
 .repairButton:disabled { --button-disabled-background: var(--control-border); --button-disabled-foreground: var(--primary-foreground); }
 
-.servicesGrid,
-.productsGrid { display: grid; gap: 1rem; margin-block: 1rem; }
+.servicesGrid { display: grid; gap: 1rem; margin-block: 1rem; }
 
 .serviceCard {
   display: grid;
@@ -115,8 +113,7 @@ a.serviceCard:hover { background: var(--accent); color: var(--accent-foreground)
 a.serviceCard:hover h3 { text-decoration: underline; }
 .servicesGrid > li { min-width: 0; }
 .serviceCard .serviceMedia { width: 2rem; aspect-ratio: 1; }
-.serviceCard p,
-.productCard p { margin-top: .4rem; color: var(--muted-foreground); font-size: .9rem; }
+.serviceCard p { margin-top: .4rem; color: var(--muted-foreground); font-size: .9rem; }
 
 .repairCallout {
   display: flex;
@@ -140,9 +137,6 @@ a.serviceCard:hover h3 { text-decoration: underline; }
   text-align: center;
 }
 
-.productCard { min-width: 0; padding: 1rem; border: 1px solid var(--border); }
-.productCard .productMedia { aspect-ratio: 370 / 220; margin-bottom: .75rem; }
-.productCard a { margin-top: .65rem; text-transform: uppercase; }
 .projectsGallery { --gallery-columns: 1; }
 .projectMedia { aspect-ratio: 16 / 10; }
 .projectCaption { margin-top: .55rem; }
@@ -268,9 +262,7 @@ a.serviceCard:hover h3 { text-decoration: underline; }
   .heroCopy p { color: var(--foreground); }
 
 
-  .servicesGrid,
-  .productsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .productsGrid { grid-template-rows: repeat(2, auto); grid-auto-flow: column; column-gap: clamp(1rem, 3vw, 2rem); }
+  .servicesGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .repairCallout { flex-direction: row; align-items: center; justify-content: space-between; }
   .projectsGallery { --gallery-columns: 3; }
   .quoteMedia img { object-position: center; }

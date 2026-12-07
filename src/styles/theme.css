@@ -12,6 +12,7 @@
     --palette-gray-500: #888;
     --palette-gray-700: #555;
     --palette-gray-900: #242424;
+    --palette-gray-950: #111;
     --palette-green-50: #edf3ea;
     --palette-green-200: #ccd8ce;
     --palette-green-700: #43564b;
@@ -31,6 +32,7 @@
     --foreground: var(--palette-gray-900);
     --card: var(--palette-white);
     --card-foreground: var(--palette-gray-900);
+    --product-card-foreground: var(--palette-gray-950);
     --testimonial-card-background: rgb(239 229 230 / .85);
     --testimonial-card-highlight: rgb(245 236 237 / .74);
     --quote-background: var(--palette-gray-900);

@@ -3,8 +3,9 @@ import type { SiteImage } from "./media";
 
 type ProductCard = {
   title?: string;
-  description?: string;
-  image?: SiteImage;
+  category: string;
+  description: string;
+  image?: string;
 };
 
 export const hero: {
@@ -40,14 +41,40 @@ export const homeServices = services.map((service) => ({
   image: serviceImages[service.id],
 }));
 
-const productDetails: Partial<Record<ProductSlug, ProductCard>> = {
-  "roller-shutters": { title: "Roller Shutter Door" },
-  "fire-resistant-shutters": { title: "Fire Resistance Roller Shutter" },
-  "retractable-gates": { title: "Retractable Door" },
+const productDetails: Record<ProductSlug, ProductCard> = {
+  "roller-doors": {
+    category: "Roll-up doors",
+    description: "Custom roller doors for homes, businesses, and industrial spaces, with colour and wood-look finishes.",
+  },
+  "roller-shutters": {
+    title: "Roller Shutter Door",
+    category: "Shopfront shutters",
+    description: "Steel and see-through polycarbonate shutters for shopfronts, storage units, and warehouses.",
+  },
+  "gates": {
+    category: "Entrance gates",
+    description: "Sliding, swing, pedestrian, and barrier gates for homes, businesses, and industrial entrances.",
+  },
+  "fire-resistant-shutters": {
+    title: "Fire Resistance Roller Shutter",
+    category: "Fire protection",
+    description: "Fire-resistant roller shutter options for openings in malls, warehouses, factories, and hospitals.",
+  },
+  "retractable-gates": {
+    title: "Retractable Door",
+    category: "Folding security",
+    description: "Space-saving folding metal grilles for offices, shopping malls, and other commercial properties.",
+  },
+  "door-accessories": {
+    category: "Door hardware",
+    description: "Locks, latches, and fittings for doors and windows in a range of materials and finishes.",
+    image: "/images/products/door-accessories-window-light-no-padlock.webp",
+  },
 };
 
 export const homeProducts = products.map((product) => ({
   ...product,
+  image: `/images/products/${product.id}.webp`,
   ...productDetails[product.id],
 }));
 

@@ -62,7 +62,7 @@ test("connects the Products menu, homepage cards, breadcrumb, and enquiry path",
   await main.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Products" }).click();
   await expect(page).toHaveURL("/#products");
   await expect(page.locator("#products")).toBeInViewport();
-  await main.getByRole("link", { name: "Read more about Roller Shutter Door", exact: true }).click();
+  await main.getByRole("link", { name: "Explore product Roller Shutter Door", exact: true }).click();
   await expect(page).toHaveURL("/products/roller-shutters");
   await main.getByRole("link", { name: "Contact us", exact: true }).click();
   await expect(page).toHaveURL("/contact");
