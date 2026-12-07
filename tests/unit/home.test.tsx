@@ -56,7 +56,7 @@ describe("homepage wireframe", () => {
     expect(projects.getByText("1 / 6")).toBeDefined();
     expect(projects.getAllByRole("link")).toHaveLength(6);
     expect(projects.getByRole("link", { name: /^Commercial projects/ }).getAttribute("href")).toBe("/projects#commercial");
-    expect(projects.getByRole("link", { name: /^Commercial installation example 1/ }).getAttribute("href")).toBe("/projects#one-galle-face");
+    expect(projects.getByRole("link", { name: /^One Galle Face/ }).getAttribute("href")).toBe("/projects#one-galle-face");
   });
 
   it("renders the original six testimonials and 21 partner logos", () => {

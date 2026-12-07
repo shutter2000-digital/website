@@ -19,11 +19,11 @@ function photoPlaceholders(caption: string, count: number): GalleryPhotos {
 
 const productDetails: Record<ProductSlug, ProductDetail> = {
   "roller-doors": {
-    summary: "Custom roller doors for homes, businesses, and industrial spaces.",
+    summary: "Roller doors made to fit residential, commercial, and industrial openings. The catalogue includes coloured and wood finishes, see-through polycarbonate, and high-speed doors.",
     options: [
       {
         title: "Coloured roller doors",
-        description: "Ask about a coloured finish to suit your garage or building exterior.",
+        description: "Choose a coloured finish to suit a garage or building exterior and ask about manual, remote, or compatible mobile operation.",
         points: ["Manual or remote operation", "Sizing for your opening"],
         photos: photoPlaceholders("Coloured roller door installation", 8),
       },
@@ -45,7 +45,7 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
     ],
   },
   "roller-shutters": {
-    summary: "Steel and see-through roller shutters for shopfronts, storage, and other openings.",
+    summary: "Solid steel and see-through polycarbonate roller shutters for shopfronts, storage units, warehouses, and residential properties.",
     options: [
       {
         title: "Steel roller shutters",
@@ -61,7 +61,7 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
     ],
   },
   gates: {
-    summary: "Gate options for pedestrian entrances, driveways, and vehicle access points.",
+    summary: "Custom gates for residential, commercial, industrial, and government properties. The range includes pedestrian wicket gates, vehicle barriers, and swing and sliding gates.",
     options: [
       {
         title: "Wicket gates",
@@ -86,7 +86,7 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
     ],
   },
   "fire-resistant-shutters": {
-    summary: "Shutter options for openings with fire safety requirements.",
+    summary: "The archived catalogue lists fire-resistant shutter options for openings in shopping malls, warehouses, factories, and hospitals.",
     options: [
       {
         title: "Fire-resistant shutters",
@@ -96,7 +96,7 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
     ],
   },
   "retractable-gates": {
-    summary: "Folding grille options for offices, shopping malls, and other commercial properties.",
+    summary: "Space-saving folding metal grilles for offices, shopping malls, and other commercial properties.",
     options: [
       {
         title: "Retractable security gates",
@@ -106,7 +106,7 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
     ],
   },
   "door-accessories": {
-    summary: "Hardware for securing, operating, and fitting doors and shutters.",
+    summary: "Door and window hardware in a range of materials and finishes. The archived catalogue describes locally manufactured fittings and products distributed through Shanthi Plastic (Pvt) Ltd.",
     options: [
       {
         title: "Locks and latches",

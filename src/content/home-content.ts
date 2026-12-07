@@ -15,7 +15,7 @@ export const hero: {
 } = {
   eyebrow: "Shutter 2000 Plus",
   titleLines: ["The ultimate", "roller door experts."],
-  description: "Explore roller doors, roller shutters, gates, and door accessories for homes and businesses.",
+  description: "Shutter 2000 Plus manufactures and supplies roller doors, shutters, gates, and door accessories for homes, businesses, and industrial sites.",
   image: {
     src: "/images/norfolk-homepage-hero.png",
     alt: "Modern house at dusk with a lit entrance and a dark roller garage door",
@@ -25,6 +25,11 @@ export const hero: {
 export const companyNotice = {
   text: "Sinhala company-name notice pending",
   language: "en",
+};
+
+export const directoryIntroductions = {
+  services: "Explore smart access for your door or gate, arrange repairs and servicing, or use your shop shutter to display your branding.",
+  products: "Browse custom roller doors and shutters, automatic and retractable gates, and the hardware used to operate and secure them.",
 };
 
 const serviceImages: Partial<Record<(typeof services)[number]["id"], SiteImage>> = {};

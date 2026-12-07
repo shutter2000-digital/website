@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { FieldLabel, Input, Textarea } from "@/components/ui/field";
 import type { Metadata } from "next";
-import { Fragment } from "react";
 import { MediaSlot } from "@/components/wireframe/media-slot";
 import { PageMasthead } from "@/components/wireframe/page-masthead";
 import layout from "@/components/wireframe/interior.module.css";
@@ -11,7 +10,7 @@ import styles from "./contact.module.css";
 export const metadata: Metadata = { title: contactContent.title, description: contactContent.summary };
 
 export default function ContactPage() {
-  const { title, summary, details, formStatus, showroom } = contactContent;
+  const { title, summary, company, address, officePhones, email, formStatus, showroom } = contactContent;
 
   return (
     <div className={layout.page}>
@@ -21,12 +20,16 @@ export default function ContactPage() {
           <section aria-labelledby="contact-details">
             <h2 id="contact-details">Call us</h2>
             <dl className={styles.details}>
-              {details.map(({ label, value }) => (
-                <Fragment key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </Fragment>
-              ))}
+              <dt>Address</dt>
+              <dd>{[company, ...address].join(", ")}</dd>
+              <dt>Phone</dt>
+              <dd>
+                <ul>
+                  {officePhones.map((phone) => <li key={phone}><a href={`tel:${phone.replaceAll(" ", "")}`}>{phone}</a></li>)}
+                </ul>
+              </dd>
+              <dt>E-mail</dt>
+              <dd><a href={`mailto:${email}`}>{email}</a></dd>
             </dl>
           </section>
           <section aria-labelledby="contact-enquiry">

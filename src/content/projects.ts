@@ -20,24 +20,24 @@ export type Project = {
 
 const projectRecords = {
   "one-galle-face": {
-    title: "Commercial installation example 1", category: "commercial", work: "Roller shutters",
+    title: "One Galle Face", category: "commercial", work: "Roller shutter door",
     photos: [{ caption: "Installation overview" }, { caption: "Shutter detail" }],
   },
   "residential-roller-door": {
-    title: "Residential roller door", category: "residential", work: "Home garage installation", squareCover: true,
+    title: "Residential installation", category: "residential", work: "Roller shutter door", squareCover: true,
     photos: [{ caption: "Installation overview" }],
   },
   "new-manning-market": {
-    title: "Commercial installation example 2", category: "commercial", work: "Roller shutters", squareCover: true,
+    title: "New Manning Market", category: "commercial", work: "Roller shutter door", squareCover: true,
     photos: [{ caption: "Installation overview" }],
   },
   "cinnamon-life": {
-    title: "Commercial installation example 3", category: "commercial", work: "Roller shutters",
+    title: "Cinnamon Life", category: "commercial", work: "Roller shutter door",
     photos: [{ caption: "Installation overview" }, { caption: "Shutter detail" }],
   },
   softlogic: {
-    title: "Retractable gate example", category: "commercial", work: "Retractable gate",
-    photos: [{ caption: "Installation overview" }, { caption: "Gate detail" }],
+    title: "Softlogic", category: "commercial", work: "Roller shutter door",
+    photos: [{ caption: "Installation overview" }, { caption: "Shutter detail" }],
   },
   "pitakotte-repair": {
     title: "Shutter repair example", category: "repairs", work: "Roller shutter repair", squareCover: true,

@@ -10,7 +10,7 @@ test("shows the full-bleed hero photograph and keeps its actions keyboard access
 
   await expect(hero.getByRole("paragraph")).toHaveText([
     "Shutter 2000 Plus",
-    "Explore roller doors, roller shutters, gates, and door accessories for homes and businesses.",
+    "Shutter 2000 Plus manufactures and supplies roller doors, shutters, gates, and door accessories for homes, businesses, and industrial sites.",
   ]);
   await expect(image).toHaveAttribute("src", /norfolk-homepage-hero\.png/);
   await image.evaluate((element: HTMLImageElement) => element.decode());

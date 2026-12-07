@@ -130,6 +130,8 @@ a.serviceCard:hover h3 { text-decoration: underline; }
 .centeredTitle { text-align: center; text-transform: uppercase; }
 .centeredTitle::after { display: block; width: 3rem; height: 2px; margin-block: .65rem 1rem; background: var(--border); content: ""; }
 .centeredTitle::after { margin-inline: auto; }
+.directoryIntro { margin-block: .75rem 1.25rem; color: var(--muted-foreground); }
+.centeredTitle + .directoryIntro { text-align: center; }
 .partners { padding-block: 1.25rem 5rem; }
 .partnerIntro {
   margin-bottom: 4rem;

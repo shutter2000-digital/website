@@ -13,29 +13,29 @@ type ServiceDetail = {
 const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   "smart-mobile-access": {
     heading: "Control your door from your phone",
-    description: "Have your door type and opener model ready when you enquire. We can check compatibility and explain what your setup needs.",
+    description: "Use a phone to operate or monitor a compatible garage door or motorised gate at a home, office, factory, or warehouse. Have your door type and opener model ready when asking about compatibility.",
     action: { type: "contact", label: "Ask about compatibility" },
     photos: [{ caption: "Smart access app and controller" }],
     topics: {
       title: "What you can do with the app",
       items: [
         { title: "Operate and monitor", description: "Open or close a compatible door and check its current status." },
-        { title: "Share access", description: "Ask whether access sharing and activity history are available for your setup." },
-        { title: "Manage multiple doors", description: "Ask which doors and gates can be controlled from one app." },
+        { title: "Share access", description: "The archived app documentation describes access for family members or employees, with optional fingerprint, face, password, or PIN protection." },
+        { title: "Manage multiple doors", description: "The archived app documentation describes controlling several gates and viewing their activity in one app. It also lists voice commands and Android setup via Bluetooth. Confirm support for your controller and app version." },
       ],
     },
     enquiry: { title: "Ready to add smart access?", label: "Get a smart access quote" },
   },
   "door-repair-and-services": {
     heading: "Get your roller door working again",
-    description: "Tell the service team what type of door you have, where it is installed, and what happens when you try to open or close it.",
+    description: "Request servicing or repairs for a garage door. Tell the service team the type of door, its location, and what happens when you try to open or close it.",
     action: { type: "repair", label: "Call for repairs" },
     photos: [{ caption: "Shutter 2000 service van" }],
     topics: {
       title: "How we can help",
       items: [
         { title: "Door repair", description: "Report a fault with your roller door or its operation." },
-        { title: "Routine servicing", description: "Ask how often your door should be serviced for its condition and use." },
+        { title: "Routine servicing", description: "The archived service page recommends servicing roller doors every 12 months, or sooner when needed. Ask the service team what is appropriate for your door and usage." },
         { title: "After-sales support", description: "Get help with a door already installed by Shutter 2000 Plus." },
       ],
     },
@@ -43,7 +43,7 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   },
   "door-branding": {
     heading: "Put your brand on your shutter",
-    description: "Share a photo of your shop or office shutter, its approximate size, and the artwork or wording you want to display.",
+    description: "Add graphics for your business, products, or services to a shop or office shutter so they remain visible when it is closed. Share the shutter’s approximate size, a photo, and the artwork or wording you want to display.",
     action: { type: "samples", label: "View branding samples", heading: "Door branding samples" },
     photos: [{ caption: "Promotional storefront graphics" }, { caption: "Multi-brand shutter graphics" }],
     enquiry: { title: "Planning your door branding?", label: "Get a branding quote" },

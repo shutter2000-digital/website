@@ -21,7 +21,7 @@ The preview uses a light public theme and a distinct review shell. The design sy
 
 Filled primary actions use `#dc1a22` with white labels. Hover uses `#b9141b`.
 
-The theme imports the [shared footer stylesheet](../../src/components/layout/site-footer.css) for its inverted palette, local Inter and Space Mono fonts, and hover and focus transitions. The link underline appears immediately with reduced motion. The footer's transparent company logo links to Home. Company contact details are marked as pending.
+The theme imports the [shared footer stylesheet](../../src/components/layout/site-footer.css) for its inverted palette, local Inter and Space Mono fonts, and hover and focus transitions. The link underline appears immediately with reduced motion. The footer renders the transparent company logo in white and links it to Home. The shared footer data provides the company description, social links, contact details, and copyright. The hotline appears as text.
 
 ## Typography, spacing, and motion
 

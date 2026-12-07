@@ -89,7 +89,7 @@
 }
 
 .s2-footer .s2f-logo { display: block; width: fit-content; max-width: 100%; }
-.s2-footer .s2f-logo img { display: block; width: auto; height: 2.25rem; max-width: 100%; }
+.s2-footer .s2f-logo img { display: block; width: auto; height: 2.25rem; max-width: 100%; filter: brightness(0) invert(1); }
 .s2-footer .s2f-description { max-width: 16.25rem; margin: 1.25rem 0 0; }
 .s2-footer address { margin-bottom: .875rem; font-style: normal; }
 .s2-footer .s2f-links { display: grid; gap: .625rem; overflow-wrap: anywhere; }

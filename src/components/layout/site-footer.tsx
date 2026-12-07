@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { companyLogo } from "@/content/company-content";
+import footer from "@/content/site-footer.json";
 import { products, services } from "@/content/site-navigation";
 
 export function SiteFooter() {
@@ -12,7 +14,16 @@ export function SiteFooter() {
             <Link className="s2f-logo" href="/" aria-label="Shutter 2000 Plus home">
               <Image {...companyLogo} unoptimized />
             </Link>
-            <p className="s2f-description">Prototype for internal review</p>
+            <p className="s2f-description">{footer.description}</p>
+            <ul className="s2f-social" aria-label="Social media">
+              {footer.socialLinks.map(({ name, href, path }) => (
+                <li key={name}>
+                  <a href={href} aria-label={name}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={path} /></svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </section>
           <nav aria-labelledby="footer-catalogue">
             <h2 id="footer-catalogue">Products &amp; Services</h2>
@@ -31,11 +42,19 @@ export function SiteFooter() {
           </nav>
           <section aria-labelledby="footer-contact">
             <h2 id="footer-contact">Contact</h2>
-            <p>Contact details are pending.</p>
+            <address>
+              {footer.company}
+              {footer.address.map((line) => <Fragment key={line}><br />{line}</Fragment>)}
+            </address>
+            <ul className="s2f-links">
+              {footer.officePhones.map((phone) => <li key={phone}><a href={`tel:${phone.replaceAll(" ", "")}`}>{phone}</a></li>)}
+              <li>Hotline {footer.hotline}</li>
+              <li><a href={`mailto:${footer.email}`}>{footer.email}</a></li>
+            </ul>
           </section>
         </div>
         <div className="s2f-credits">
-          <p>Shutter 2000 Plus · Website development preview</p>
+          <p>© {footer.copyrightYear} {footer.company} <span aria-hidden="true">·</span> All rights reserved</p>
           <nav aria-label="Footer navigation">
             <ul>
               <li><Link href="/preview">Preview guide</Link></li>

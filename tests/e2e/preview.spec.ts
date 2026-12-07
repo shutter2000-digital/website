@@ -195,6 +195,7 @@ test("fits the company logo beside the header controls and returns home", async 
   const navigation = header.getByRole("navigation", { name: "Main navigation" });
 
   await expect(header.getByText("Website development preview")).toBeVisible();
+  await expect(brand).toHaveCSS("filter", "none");
   await brand.evaluate((image: HTMLImageElement) => image.decode());
 
   for (const width of [320, 390, 767, 768, 1024, 1440]) {
@@ -236,12 +237,22 @@ test("groups footer links and details in the catalogue, company, and contact col
   await brand.scrollIntoViewIfNeeded();
   await brand.evaluate((image: HTMLImageElement) => image.decode());
   await expect(brand).toHaveCSS("height", "36px");
+  await expect(brand).toHaveCSS("filter", "brightness(0) invert(1)");
   await expect(about).toBeVisible();
   await expect(company.getByRole("link", { name: "Contact Us" })).toBeVisible();
   await expect(footer.getByRole("link", { name: "Preview guide" })).toBeVisible();
   await expect(footer.getByRole("navigation", { name: "Products & Services" }).getByRole("link")).toHaveCount(9);
-  await expect(contact.getByText("Contact details are pending.")).toBeVisible();
-  await expect(contact.getByRole("link")).toHaveCount(0);
+  await expect(footer.getByText(/Part of Shanthi Plastic/)).toBeVisible();
+  await expect(footer.getByText(/© 2026 Shutter 2000 Plus \(Pvt\) Ltd/)).toBeVisible();
+  await expect(footer.getByRole("link", { name: "Facebook" })).toHaveAttribute("href", "https://facebook.com/shutter2000plus");
+  await expect(footer.getByRole("link", { name: "Instagram" })).toHaveAttribute("href", "https://www.instagram.com/shutter2000plus/");
+  await expect(contact.locator("address")).toContainText("No. 12, Kawdana Broadway");
+  await expect(contact.locator('a[href^="tel:"]')).toHaveCount(4);
+  await expect(contact.getByRole("link", { name: "+94 11 271 6572" })).toHaveAttribute("href", "tel:+94112716572");
+  await expect(contact.getByRole("link", { name: "customercare@shutter2000plus.com" }))
+    .toHaveAttribute("href", "mailto:customercare@shutter2000plus.com");
+  await expect(contact.getByText("Hotline +94 777 344 774")).toBeVisible();
+  await expect(contact.getByRole("link", { name: /777 344 774/ })).toHaveCount(0);
 
   for (const [width, columns] of [[320, 1], [560, 1], [561, 2], [1024, 2], [1025, 4], [1440, 4]]) {
     await page.setViewportSize({ width, height: 900 });

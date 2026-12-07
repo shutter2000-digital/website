@@ -41,12 +41,12 @@ Use Lucide (`lucide-react`) for UI icons in menus, galleries, and links. Accessi
 | `/services/[slug]` | Smart access, repair and routine servicing, and door branding details | View service details or open Contact Us |
 | `/projects` | Filterable project portfolio with a paginated grid and an image dialog | Browse projects and open an installation gallery |
 | `/about` | Company profile and shared statistics | Open Contact Us |
-| `/testimonials` | Review grid with placeholders pending content approval | Browse reviews or open Contact Us |
+| `/testimonials` | Review grid with the six approved original testimonials | Browse reviews or open Contact Us |
 | `/contact` | Contact and showroom preview with disabled enquiry controls | Review the enquiry layout |
 | `/preview` | Preview status and approval context | Return to the homepage |
 | `/quote` (planned under WEB-011) | Simulated quotation request | Preview a validated synthetic request |
 
-The Products and Services menus link to their detail routes. Their breadcrumbs return to the corresponding homepage directories. The Projects page supports project and category deep links. The preview uses placeholders while company copy, figures, media, and contact details await approval. Quote prompts lead to Contact Us during this preview stage. WEB-011 tracks the accessible simulated form and server validation.
+The Products and Services menus link to their detail routes. Their breadcrumbs return to the corresponding homepage directories. The Projects page supports project and category deep links. The preview uses sourced company and catalogue descriptions, labels historical figures as coming from the archived site, and uses placeholders for photos awaiting permissions. The footer and Contact Us share the archived office details. Quote prompts lead to Contact Us during this preview stage. WEB-011 tracks the accessible simulated form and server validation.
 
 Use an accessible responsive header/footer, clear CTA and breadcrumbs where useful. Product record: internal stable slug, display name, category, description, verified features/options, image reference/alt, evidence status. Do not invent exact offerings. Maintain an evidence/asset register (source, date, owner, permission, status) privately for anything sensitive. The design system documents the preview theme and shared controls. Avoid unnecessary motion. Quote fields proposed: requested product/service, approximate requirements, optional test contact field only if genuinely needed for simulation; label demo, avoid asking visitors to enter real data, no live storage, no automatic routing. Validate on server, cap input, never log raw payload, render errors inline; no actual customer destination until approved.
 

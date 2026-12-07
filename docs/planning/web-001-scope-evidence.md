@@ -19,18 +19,24 @@ The original paths identify the pages inspected in the local archive. The archiv
 | Services | `/roller-door-access-with-smart-mobile-app.html`, `/roller-door-repair-and-services-in-sri-lanka.html`, `/door-branding-in-sri-lanka.html` | The old site identifies smart access, repairs, and branding. The proposal adds prompts to help visitors describe the work. Confirm supported app features, repair routing, and branding requirements for any live site. |
 | Projects | `/roller-door-projects.html` | The archived portfolio informs the proposed project categories. The public preview uses neutral example titles and media placeholders. Confirm publishable project names, photos, and credits during the walkthrough. |
 | Contact and showroom | `/contact-roller-door-repair-and-services.html` and the homepage footer | The archive records contact channels and office details. The proposal adds a showroom panel. Confirm current channels, address, and map destination before enabling live actions. |
-| Testimonials and partner references | Homepage testimonial and partner sections | The old site establishes that these sections previously existed. The public preview uses six neutral review records and 21 logo placeholders. Verify reuse permission, credits, and relationship wording for selected items before publication. |
+| Testimonials and partner references | Homepage testimonial and partner sections | The prototype uses the six original quotes and bylines and 21 marks approved for this preview. Confirm attribution and relationship wording for live adoption. |
 
 ### Asset usage and attribution
 
 | Material | Known status | Public preview treatment |
 | --- | --- | --- |
-| Company logo | Appears in the archived company site. Public reuse terms are unverified. | Use text branding. |
-| Partner marks | The local proposal uses supplied artwork. Reuse terms, required credits, and current relationship wording are unverified. | Use neutral logo placeholders. |
+| Company logo | Appears in the archived company site and was approved for the prototype. Confirm live-site reuse terms during adoption. | Use the original logo in the header and a white rendering of the same image in the footer. |
+| Partner marks | The supplied artwork was approved for the prototype. Confirm live-site reuse terms, credits, and relationship wording during adoption. | Show the 21 approved marks in their previous order. |
 | Project and product imagery | The archive is a source for proposed images. Individual rights holders, usage terms, and attribution are unverified. | Use captioned media placeholders. |
-| Named testimonials | The archive records prior publication. Reuse permission and preferred attribution are unverified. | Use neutral review placeholders. |
+| Named testimonials | The original quotes and bylines were approved for the prototype. Confirm any live-site attribution changes during adoption. | Share the six reviews between the homepage and Testimonials. |
 
 Carry unresolved publication questions into WEB-017. If the company chooses to adopt the prototype, record permitted use and attribution for the selected assets and confirm any facts or wording that need to be refreshed. [WEB-017]
+
+### Restored content and open decisions
+
+The preview uses the archived company profile, Vision and Mission, dated figures with a visible archive label, product and service descriptions, and identifiable project names. The footer and Contact Us use the office details from the earlier footer. The repair hotline is displayed as text in the footer. The Contact form, directions, and dedicated repair call controls remain disabled.
+
+The walkthrough still needs to confirm current figures, the company-name notice, supplier terminology and availability, ratings and safety specifications, warranty terms, additional phone and email destinations, showroom coordinates, and project media permissions. The preview omits unsubstantiated ratings and guarantees. [WEB-017]
 
 ## Baseline tasks for WEB-006
 
