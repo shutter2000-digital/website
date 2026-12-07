@@ -59,13 +59,13 @@ describe("homepage wireframe", () => {
     expect(projects.getByRole("link", { name: /^Commercial installation example 1/ }).getAttribute("href")).toBe("/projects#one-galle-face");
   });
 
-  it("renders six pending testimonials and 22 partner logo slots", () => {
+  it("renders six pending testimonials and 21 partner logo slots", () => {
     render(<HomePage />);
 
     const testimonials = within(screen.getByRole("group", { name: "Testimonial carousel" }));
-    const partners = within(screen.getByRole("group", { name: "Partner logo gallery" }));
+    const partners = within(screen.getByRole("region", { name: "Partner logos" }));
     expect(testimonials.getAllByText("Testimonial pending")).toHaveLength(6);
-    expect(partners.getAllByRole("listitem")).toHaveLength(22);
+    expect(partners.getAllByRole("listitem")).toHaveLength(21);
   });
 
   it("puts testimonial details in the carousel card attribution", () => {

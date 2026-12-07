@@ -33,6 +33,8 @@ The full-width homepage hero pairs a Georgia headline with a red quote action an
 
 Homepage testimonial cards use a translucent blush surface and Space Mono bylines. The manual carousel displays one card below 768 px and two above it, with wrapping arrows, page dots, and reduced-motion support.
 
+The full-width partner strip loops in two minutes and shows one accessible list. With reduced motion it displays a static grid. The public preview uses 21 labeled placeholders pending logo approval.
+
 ## Components and accessibility
 
 - Use [Button and ButtonLink](../../src/components/ui/button.tsx) for working and navigational actions respectively. Use `primary` for the main action and `outline` for a supporting action. Use `size="icon"` for square outlined icon buttons and `gallery` for scroll-gallery controls. Use native `disabled` and `aria-pressed` as appropriate. Preserve native links for fragment jumps.

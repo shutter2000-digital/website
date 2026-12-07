@@ -21,7 +21,6 @@
 
 .section { padding-block: var(--site-section-space); border-bottom: 1px solid var(--border-subtle); }
 .shaded { background: var(--muted); }
-.compact { padding-block: 1rem; }
 .notice { text-align: center; font-size: .88rem; }
 
 .hero {
@@ -136,12 +135,17 @@ a.serviceCard:hover h3 { text-decoration: underline; }
   border-top: 1px solid var(--border-subtle);
 }
 
-.centeredTitle { text-align: center; }
-.centeredTitle,
-.ruledTitle { text-transform: uppercase; }
-.centeredTitle::after,
-.ruledTitle::after { display: block; width: 3rem; height: 2px; margin-block: .65rem 1rem; background: var(--border); content: ""; }
+.centeredTitle { text-align: center; text-transform: uppercase; }
+.centeredTitle::after { display: block; width: 3rem; height: 2px; margin-block: .65rem 1rem; background: var(--border); content: ""; }
 .centeredTitle::after { margin-inline: auto; }
+.partners { padding-block: 1.25rem 5rem; }
+.partnerIntro {
+  margin-bottom: 4rem;
+  color: var(--muted-foreground);
+  font-size: .875rem;
+  text-align: center;
+}
+
 .productCard { min-width: 0; padding: 1rem; border: 1px solid var(--border); }
 .productCard .productMedia { aspect-ratio: 370 / 220; margin-bottom: .75rem; }
 .productCard a { margin-top: .65rem; text-transform: uppercase; }
@@ -178,14 +182,10 @@ a.serviceCard:hover h3 { text-decoration: underline; }
 }
 .testimonialsAction a:hover, .testimonialsAction svg { color: var(--primary-hover); }
 
-.partnersGallery { --gallery-columns: 2; }
-.partnersGallery .partnerMedia { min-height: 3rem; aspect-ratio: 2; }
-.partnerMedia > span { padding-inline: .2rem; font-size: .72rem; }
 .quote { display: grid; justify-items: center; gap: .75rem; text-align: center; }
 
 @media (width >= 36rem) {
   .projectsGallery { --gallery-columns: 2; }
-  .partnersGallery { --gallery-columns: 3; }
 }
 
 @media (width >= 48rem) {
@@ -227,10 +227,8 @@ a.serviceCard:hover h3 { text-decoration: underline; }
   .productsGrid { grid-template-rows: repeat(2, auto); grid-auto-flow: column; column-gap: clamp(1rem, 3vw, 2rem); }
   .repairCallout { flex-direction: row; align-items: center; justify-content: space-between; }
   .projectsGallery { --gallery-columns: 3; }
-  .partnersGallery { --gallery-columns: 4; }
 }
 
 @media (width >= 62rem) {
   .projectsGallery { --gallery-columns: 4; }
-  .partnersGallery { --gallery-columns: 5; }
 }

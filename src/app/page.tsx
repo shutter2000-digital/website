@@ -1,6 +1,7 @@
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { PartnerLogoSlideshow } from "@/components/home/partner-logo-slideshow";
 import { TestimonialCarousel } from "@/components/home/testimonial-carousel";
 import { TestimonialCard } from "@/components/wireframe/testimonial-card";
 import { testimonials } from "@/content/testimonials";
@@ -13,7 +14,6 @@ import {
   hero,
   homeProducts,
   homeServices,
-  partnerLogos,
 } from "@/content/home-content";
 import { featuredProjects } from "@/content/projects";
 import { companyQuote } from "@/content/company-content";
@@ -126,22 +126,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={`${styles.section} ${styles.compact}`} aria-label="Partner logos">
+      <section className={`${styles.section} ${styles.partners}`} aria-labelledby="home-partners-title">
         <div className={styles.container}>
-          <ScrollGallery className={styles.partnersGallery} label="Partner logo gallery">
-            {partnerLogos.map(({ id, placeholder, image }) => (
-              <li key={id}>
-                <MediaSlot
-                  image={image}
-                  label={placeholder}
-                  className={styles.partnerMedia}
-                  sizes="(min-width: 62rem) 19vw, (min-width: 48rem) 24vw, (min-width: 36rem) 32vw, 46vw"
-                  fit="contain"
-                />
-              </li>
-            ))}
-          </ScrollGallery>
+          <h2 id="home-partners-title" className={styles.centeredTitle}>Partner logos</h2>
+          <p className={styles.partnerIntro}>Partner logos will appear here once approved.</p>
         </div>
+        <PartnerLogoSlideshow />
       </section>
 
       <section className={`${styles.section} ${styles.shaded}`} aria-labelledby="home-quote-title">

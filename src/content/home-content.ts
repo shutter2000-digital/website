@@ -42,7 +42,7 @@ export const homeProducts = products.map((product) => ({
   ...productDetails[product.id],
 }));
 
-export const partnerLogos: readonly { id: string; placeholder: string; image?: SiteImage }[] = Array.from(
-  { length: 22 },
-  (_, index) => ({ id: `partner-${index + 1}`, placeholder: index === 21 ? "Empty slot" : "Partner logo" }),
+export const partnerLogos: readonly { id: string; image?: SiteImage }[] = Array.from(
+  { length: 21 },
+  (_, index) => ({ id: "partner-" + (index + 1) }),
 );

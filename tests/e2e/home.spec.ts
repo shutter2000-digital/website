@@ -75,52 +75,6 @@ test("scrolls the featured projects by one card and disables controls at the end
   await expect(next).toBeDisabled();
 });
 
-test("updates the partner gallery controls when the tracks scroll", async ({ page }) => {
-  await page.goto("/");
-
-  for (const [label, size] of [["Partner logo gallery", 22]] as const) {
-    const gallery = page.getByRole("group", { name: label, exact: true });
-    const items = gallery.getByRole("list", { name: `${label} items` });
-    const previous = gallery.getByRole("button", { name: /^Previous item/ });
-    const next = gallery.getByRole("button", { name: /^Next item/ });
-    const position = gallery.getByRole("status");
-
-    await expect(position).toHaveText(`1 / ${size}`);
-    await next.click();
-    await expect(position).toHaveText(`2 / ${size}`);
-    await items.evaluate((track) => { track.scrollLeft = track.scrollWidth; });
-    await expect(next).toBeDisabled();
-    await expect(previous).toBeEnabled();
-    await items.evaluate((track) => { track.scrollLeft = 0; });
-    await expect(position).toHaveText(`1 / ${size}`);
-    await expect(previous).toBeDisabled();
-  }
-});
-
-test("matches the responsive wireframe gallery widths without page overflow", async ({ page }) => {
-  await page.goto("/");
-
-  const tracks = page.getByRole("list", { name: /gallery items$/ });
-  for (const [width, columns] of [
-    [320, [1, 2]],
-    [390, [1, 2]],
-    [576, [2, 3]],
-    [767, [2, 3]],
-    [768, [3, 4]],
-    [992, [4, 5]],
-    [1440, [4, 5]],
-  ] as const) {
-    await page.setViewportSize({ width, height: 900 });
-    const visibleItems = await tracks.evaluateAll((lists) => lists.map((list) => {
-      const right = list.getBoundingClientRect().right;
-      return Array.from(list.children).filter((item) => item.getBoundingClientRect().right <= right + 1).length;
-    }));
-    expect(visibleItems, `Gallery columns at ${width}px`).toEqual([...columns]);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(overflow, `Page overflow at ${width}px`).toBe(0);
-  }
-});
-
 test("pages through the landing-page testimonials with wrapping arrows and dots", async ({ page }) => {
   await page.goto("/");
 
@@ -216,5 +170,150 @@ test("snaps touch swipes to a single testimonial and updates the current dot", a
       Math.abs(list.scrollLeft - (list.children[1] as HTMLElement).offsetLeft))).toBeLessThanOrEqual(1);
   } finally {
     await page.close();
+  }
+});
+
+test("loops partner logos from right to left with faded edges", async ({ page }) => {
+  await page.goto("/");
+
+  const partners = page.getByRole("region", { name: "Partner logos" });
+  const logos = partners.getByRole("img");
+  const track = partners.locator("#partner-logo-track");
+  const viewport = track.locator("..");
+  const placeholders = track.locator("[data-placeholder=true]");
+
+  await expect(partners.getByRole("heading", { level: 2 })).toHaveText("Partner logos");
+  await expect(partners.getByRole("paragraph")).toHaveText("Partner logos will appear here once approved.");
+  await expect(partners.getByRole("button")).toHaveCount(0);
+  await expect(partners.getByRole("list")).toHaveCount(1);
+  await expect(viewport).toHaveCSS("mask-image", /^linear-gradient\(to right,/);
+  await expect(logos).toHaveCount(21);
+  await expect(logos.nth(7)).toHaveAccessibleName("Partner logo placeholder 8");
+  await expect(placeholders).toHaveCount(42);
+
+  const trackLeft = () => track.evaluate((element) => element.getBoundingClientRect().left);
+  const start = await trackLeft();
+  await expect.poll(trackLeft).toBeLessThan(start - 1);
+
+  const loop = await track.evaluate((element) => {
+    const [original, repeat] = element.children;
+    const [animation] = element.getAnimations();
+    animation.pause();
+    const timing = animation.effect!.getComputedTiming();
+    const duration = Number(timing.duration);
+    const first = original.children[0];
+    const second = original.children[1];
+    const nextFirst = repeat.children[0];
+    const gap = second.getBoundingClientRect().left - first.getBoundingClientRect().right;
+    const seamGap = nextFirst.getBoundingClientRect().left - original.lastElementChild!.getBoundingClientRect().right;
+    animation.currentTime = duration - 0.1;
+    const beforeWrap = nextFirst.getBoundingClientRect().left;
+    animation.currentTime = duration + 0.1;
+    const afterWrap = first.getBoundingClientRect().left;
+    return { duration, infinite: timing.iterations === Infinity, gap, seamGap, shift: afterWrap - beforeWrap };
+  });
+  expect(loop.duration).toBe(120_000);
+  expect(loop.infinite).toBe(true);
+  expect(loop.seamGap).toBeCloseTo(loop.gap, 1);
+  expect(Math.abs(loop.shift)).toBeLessThan(0.5);
+});
+
+test("shows a static grid of all partner logos with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+
+  const partners = page.getByRole("region", { name: "Partner logos" });
+  const logos = partners.getByRole("img");
+  const track = partners.locator("#partner-logo-track");
+  await expect(logos).toHaveCount(21);
+  await expect(partners.getByRole("button")).toHaveCount(0);
+  await expect(track).toHaveCSS("animation-name", "none");
+  await expect(track.locator("..")).toHaveCSS("mask-image", "none");
+  await expect(logos.last()).toBeVisible();
+  expect((await logos.last().boundingBox())!.y).toBeGreaterThan((await logos.first().boundingBox())!.y);
+});
+
+test("fits the homepage project gallery, testimonial cards, and logo slideshow without page overflow", async ({ page }) => {
+  await page.goto("/");
+
+  const projects = page.getByRole("list", { name: "Featured projects gallery items" });
+  const testimonialSection = page.getByRole("region", { name: "What customers say" });
+  const testimonials = testimonialSection.getByRole("list", { name: "Customer testimonials" });
+  const title = testimonialSection.getByRole("heading", { name: "What customers say" });
+  const more = testimonialSection.getByRole("link", { name: "View more testimonials" });
+  const firstTestimonial = testimonials.getByRole("listitem").first().locator("figure");
+  const author = firstTestimonial.locator("figcaption");
+  const partnerTrack = page.locator("#partner-logo-track");
+  await expect(title).toHaveCSS("text-align", "center");
+  await expect(title).toHaveCSS("font-family", /^Georgia,/);
+  await expect(testimonialSection).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(testimonialSection).toHaveCSS("background-image", "none");
+  await expect(firstTestimonial).toHaveCSS("text-align", "center");
+  await expect(firstTestimonial).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(firstTestimonial).toHaveCSS("background-image", "linear-gradient(145deg, rgba(245, 236, 237, 0.74) 8%, rgba(239, 229, 230, 0.85))");
+  await expect(firstTestimonial).toHaveCSS("backdrop-filter", "blur(12px)");
+  await expect(firstTestimonial).toHaveCSS("box-shadow", /inset/);
+  await expect(firstTestimonial).toHaveCSS("border-top-color", "rgb(216, 216, 216)");
+  await expect(firstTestimonial).toHaveCSS("border-top-left-radius", "0px");
+  await expect(author).toHaveCSS("font-family", /^"Space Mono",/);
+  await expect(author).toHaveCSS("text-transform", "uppercase");
+  expect(await author.evaluate((element) => getComputedStyle(element, "::before").backgroundColor)).toBe("rgb(220, 26, 34)");
+
+  for (const [width, projectColumns, logoColumns] of [
+    [320, 1, 2],
+    [390, 1, 2],
+    [576, 2, 3],
+    [767, 2, 3],
+    [768, 3, 4],
+    [992, 4, 5],
+    [1440, 4, 6],
+    [1920, 4, 8],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    const visibleItems = await projects.evaluate((list) => {
+      const right = list.getBoundingClientRect().right;
+      return Array.from(list.children).filter((item) => item.getBoundingClientRect().right <= right + 1).length;
+    });
+    expect(visibleItems, `Project columns at ${width}px`).toBe(projectColumns);
+
+    const { cardsInView, nameTops } = await testimonials.evaluate((list) => {
+      const viewport = list.getBoundingClientRect();
+      const items = Array.from(list.children);
+      const cardsInView = items.filter((item) => {
+        const card = item.getBoundingClientRect();
+        return card.left >= viewport.left - 1 && card.right <= viewport.right + 1;
+      }).length;
+      const nameTops = items.map((item) => item.querySelector("figcaption strong")!.getBoundingClientRect().top);
+      return { cardsInView, nameTops };
+    });
+    expect(cardsInView, `Testimonial cards per page at ${width}px`).toBe(width >= 768 ? 2 : 1);
+    expect(Math.max(...nameTops) - Math.min(...nameTops), `Reviewer name alignment at ${width}px`).toBeLessThanOrEqual(1);
+    if (width === 320) {
+      const placeholdersFit = await testimonials.locator("figure").evaluateAll((figures) =>
+        figures.every((figure) => {
+          const review = figure.querySelector("[aria-hidden=true]")!;
+          const byline = figure.querySelector("figcaption")!;
+          return review.scrollWidth <= review.clientWidth
+            && review.getBoundingClientRect().bottom <= byline.getBoundingClientRect().top
+            && byline.getBoundingClientRect().bottom <= figure.getBoundingClientRect().bottom;
+        }),
+      );
+      expect(placeholdersFit).toBe(true);
+    }
+    const action = (await more.boundingBox())!;
+    expect(action.x + action.width / 2).toBeCloseTo(width / 2, 0);
+
+    const partnerLayout = await partnerTrack.evaluate((track) => {
+      const firstRow = track.firstElementChild!;
+      const viewport = track.parentElement!.getBoundingClientRect();
+      const right = firstRow.getBoundingClientRect().left + viewport.width;
+      const slots = Array.from(firstRow.children).filter((item) => item.getBoundingClientRect().right <= right + 1);
+      return { left: viewport.left, right: viewport.right, logosAcross: slots.length };
+    });
+    expect(partnerLayout.left, `Left edge at ${width}px`).toBe(0);
+    expect(partnerLayout.right, `Right edge at ${width}px`).toBe(width);
+    expect(partnerLayout.logosAcross, `Logo slots at ${width}px`).toBe(logoColumns);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `Page overflow at ${width}px`).toBe(0);
   }
 });
