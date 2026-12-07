@@ -18,6 +18,8 @@ The preview uses a light public theme and a distinct review shell. The design sy
 
 Filled primary actions use `#dc1a22` with white labels. Hover uses `#b9141b`.
 
+The shared footer has an inverted palette, local Inter and Space Mono fonts, and an animated link underline that respects reduced motion. The public preview uses a text home link and shows pending company contact details.
+
 ## Typography, spacing, and motion
 
 - Public pages use Arial with a shared fluid heading scale. The review shell uses Tailwind's system sans stack. Use semantic headings and keep heading roles independent of visual size.

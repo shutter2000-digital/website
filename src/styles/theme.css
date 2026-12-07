@@ -1,10 +1,11 @@
+@import "../components/layout/site-footer.css";
+
 @layer theme {
   :root {
     --palette-white: #fff;
     --palette-paper: #fcfbf7;
     --palette-gray-50: #f4f4f4;
     --palette-gray-100: #eaeaea;
-    --palette-footer-placeholder: #ededed;
     --palette-gray-200: #d8d8d8;
     --palette-gray-300: #b9b9b9;
     --palette-gray-400: #b0b0b0;
@@ -47,7 +48,6 @@
 
     --header-background: var(--palette-white);
     --header-foreground: var(--palette-gray-900);
-    --footer-background: var(--palette-footer-placeholder);
     --popover: var(--palette-white);
     --popover-foreground: var(--palette-gray-900);
     --masthead: var(--palette-gray-50);

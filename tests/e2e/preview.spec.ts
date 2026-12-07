@@ -61,6 +61,68 @@ test("opens the site disclosures and restores focus with Escape", async ({ page 
   }
 });
 
+test("groups footer links and details in the catalogue, company, and contact columns", async ({ page }) => {
+  await page.goto("/contact");
+
+  const footer = page.getByRole("contentinfo");
+  const logo = footer.getByRole("link", { name: "Shutter 2000 Plus home" });
+  const credits = footer.getByRole("navigation", { name: "Footer navigation" });
+  const company = footer.getByRole("navigation", { name: "Company", exact: true });
+  const about = company.getByRole("link", { name: "About Us" });
+  const contact = footer.getByRole("region", { name: "Contact", exact: true });
+
+  await expect(footer).toHaveCSS("background-color", "rgb(8, 7, 23)");
+  await expect(footer).toHaveCSS("color", "rgb(185, 175, 184)");
+  await expect(footer).toHaveCSS("font-family", /^Inter,/);
+  await expect(footer).toHaveCSS("font-weight", "300");
+  await expect(footer).toHaveCSS("font-size", (page.viewportSize()?.width ?? 0) <= 560 ? "14px" : "12px");
+  await expect(credits).toHaveCSS("font-family", /Space Mono/);
+  await expect(logo).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(about).toBeVisible();
+  await expect(company.getByRole("link", { name: "Contact Us" })).toBeVisible();
+  await expect(footer.getByRole("link", { name: "Preview guide" })).toBeVisible();
+  await expect(footer.getByRole("navigation", { name: "Products & Services" }).getByRole("link")).toHaveCount(9);
+  await expect(contact.getByText("Contact details are pending.")).toBeVisible();
+  await expect(contact.getByRole("link")).toHaveCount(0);
+
+  for (const [width, columns] of [[320, 1], [560, 1], [561, 2], [1024, 2], [1025, 4], [1440, 4]]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await footer.locator(".s2f-columns").evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(" ").length)).toBe(columns);
+    expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBe(width);
+  }
+
+  const underline = () => about.evaluate((link) => {
+    const style = getComputedStyle(link, "::after");
+    return { width: Number.parseFloat(style.inlineSize), color: style.backgroundColor };
+  });
+  expect(await underline()).toEqual({ width: 0, color: "rgb(127, 72, 155)" });
+  await about.hover();
+  await expect.poll(async () => (await underline()).width).toBeGreaterThan(0);
+  await expect(about).toHaveCSS("translate", "none");
+  await expect(about).toHaveCSS("text-decoration-line", "none");
+  await expect(about).toHaveCSS("color", "rgb(232, 221, 209)");
+  const projects = company.getByRole("link", { name: "Projects" });
+  await projects.focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect(about).toBeFocused();
+  await expect(about).toHaveCSS("outline-style", "solid");
+  await expect.poll(async () => (await underline()).width).toBeGreaterThan(0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.keyboard.press("Tab");
+  await expect(projects).toBeFocused();
+  expect((await underline()).width).toBe(0);
+  await page.keyboard.press("Shift+Tab");
+  await expect(about).toBeFocused();
+  expect((await underline()).width).toBeGreaterThan(0);
+  expect(await about.evaluate((link) => getComputedStyle(link, "::after").transitionDuration)).toBe("0s");
+
+  await about.click();
+  await expect(page).toHaveURL("/about");
+  await logo.click();
+  await expect(page).toHaveURL("/");
+});
+
 test("focuses the skip link first and moves keyboard focus to the main content", async ({ page }) => {
   await page.goto("/");
 
