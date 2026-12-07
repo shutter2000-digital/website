@@ -24,7 +24,6 @@
 }
 
 .logo img { object-fit: contain; }
-.logo[data-placeholder="true"] { background: var(--muted); }
 .logos[aria-hidden="true"] { display: none; }
 
 @media (width >= 36rem) {

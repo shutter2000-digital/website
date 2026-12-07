@@ -21,7 +21,7 @@ The preview uses a light public theme and a distinct review shell. The design sy
 
 Filled primary actions use `#dc1a22` with white labels. Hover uses `#b9141b`.
 
-The theme imports the [shared footer stylesheet](../../src/components/layout/site-footer.css) for its inverted palette, local Inter and Space Mono fonts, and hover and focus transitions. The link underline appears immediately with reduced motion. The public preview uses a text home link and marks company contact details as pending.
+The theme imports the [shared footer stylesheet](../../src/components/layout/site-footer.css) for its inverted palette, local Inter and Space Mono fonts, and hover and focus transitions. The link underline appears immediately with reduced motion. The footer's transparent company logo links to Home. Company contact details are marked as pending.
 
 ## Typography, spacing, and motion
 
@@ -30,13 +30,13 @@ The theme imports the [shared footer stylesheet](../../src/components/layout/sit
 - Public controls and panels use square edges and flat surfaces. The preview guide and skip link use Tailwind radii. Use the existing radius and shadow scales when a reviewed design needs them.
 - Keep transitions short and local to the interaction. The project preview honors reduced motion and hover capability in its existing client logic.
 
-The sticky header uses a text home link and Inter navigation. It uses a 30% white surface at the top and solid white after scrolling or while the mobile menu is open. Desktop disclosures and the mobile menu use a 60% white tint. The header height sets the in-page scroll offset. The top-level links, **Menu**, and **Contact Us** use `.6rem` labels, while disclosure links use `.875rem`. A 1 px underline tracks hover, focus, and current or expanded state. Desktop panels align with their triggers and support hover, click, and keyboard activation. Mobile disclosures support tap and keyboard activation.
+The sticky header uses a transparent company logo linking to Home and Inter navigation. It uses a 30% white surface at the top and solid white after scrolling or while the mobile menu is open. Desktop disclosures and the mobile menu use a 60% white tint. The header height sets the in-page scroll offset. The top-level links, **Menu**, and **Contact Us** use `.6rem` labels, while disclosure links use `.875rem`. A 1 px underline tracks hover, focus, and current or expanded state. Desktop panels align with their triggers and support hover, click, and keyboard activation. Mobile disclosures support tap and keyboard activation.
 
 The full-width homepage hero pairs a Georgia headline with a red quote action and a project text link. It uses the Norfolk home photograph approved for the prototype, with the image extending behind the header and fading into the copy area.
 
-Homepage testimonial cards use a translucent blush surface and Space Mono bylines. The manual carousel displays one card below 768 px and two from 768 px. Wrapping arrows and page dots share the position with touch, trackpad, and keyboard scrolling. Reduced motion switches pages instantly.
+Homepage testimonial cards use a translucent blush surface and Space Mono bylines. The manual carousel and testimonials page share the six original quotes and bylines. The carousel displays one card below 768 px and two from 768 px. Wrapping arrows and page dots share the position with touch, trackpad, and keyboard scrolling. Reduced motion switches pages instantly.
 
-The full-width partner strip loops right to left in two minutes with faded edges and exposes one list to assistive technology. With reduced motion it displays a static grid. The public preview uses 21 labeled placeholders pending logo approval.
+The full-width strip displays the 21 approved partner marks from the earlier prototype. It loops right to left in two minutes with faded edges and exposes one list to assistive technology. With reduced motion it displays a static grid.
 
 The closing quote banner uses a decorative synthetic image, a scrim, a white outline for keyboard focus, and a red primary action with an uppercase Space Mono label and Lucide arrow. The action opens Contact Us.
 

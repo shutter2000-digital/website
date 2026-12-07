@@ -66,8 +66,8 @@ test("opens Testimonials from the homepage and Company footer and lays out the r
   await expect(breadcrumb.getByText("Testimonials")).toHaveAttribute("aria-current", "page");
   await expect(reviews.getByRole("listitem")).toHaveCount(6);
   await expect(reviews.locator("img, svg")).toHaveCount(0);
-  await expect(reviews.getByText("Testimonial pending")).toHaveCount(6);
-  await expect(main.getByText("Verified testimonials will appear here once approved.")).toBeVisible();
+  await expect(reviews.locator("blockquote")).toHaveCount(6);
+  await expect(reviews.getByText("Thimira Nirasha", { exact: true })).toBeVisible();
 
   for (const [width, columns] of [[320, 1], [575, 1], [576, 2], [767, 2], [768, 3], [1440, 3]]) {
     await page.setViewportSize({ width, height: 900 });

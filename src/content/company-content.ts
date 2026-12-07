@@ -1,3 +1,10 @@
+export const companyLogo = {
+  src: "/brand/shutter-2000-plus.png",
+  alt: "Shutter 2000 Plus",
+  width: 300,
+  height: 68,
+};
+
 export const companyStatistics: readonly { label: string; value?: string }[] = [
   { label: "Projects completed" },
   { label: "Years of experience" },

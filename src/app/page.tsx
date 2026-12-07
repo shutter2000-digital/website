@@ -129,8 +129,11 @@ export default function HomePage() {
 
       <section className={`${styles.section} ${styles.partners}`} aria-labelledby="home-partners-title">
         <div className={styles.container}>
-          <h2 id="home-partners-title" className={styles.centeredTitle}>Partner logos</h2>
-          <p className={styles.partnerIntro}>Partner logos will appear here once approved.</p>
+          <h2 id="home-partners-title" className={styles.centeredTitle}>Partners we’ve worked with</h2>
+          <p className={styles.partnerIntro}>
+            From shops and hotels to public spaces,<br />
+            we supply doors, shutters, and gates.
+          </p>
         </div>
         <PartnerLogoSlideshow />
       </section>

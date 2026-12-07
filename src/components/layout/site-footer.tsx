@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { companyLogo } from "@/content/company-content";
 import { products, services } from "@/content/site-navigation";
 
 export function SiteFooter() {
@@ -7,7 +9,9 @@ export function SiteFooter() {
       <div className="s2f-inner">
         <div className="s2f-columns">
           <section aria-label="Company information">
-            <Link className="s2f-logo" href="/" aria-label="Shutter 2000 Plus home">Shutter 2000 Plus</Link>
+            <Link className="s2f-logo" href="/" aria-label="Shutter 2000 Plus home">
+              <Image {...companyLogo} unoptimized />
+            </Link>
             <p className="s2f-description">Prototype for internal review</p>
           </section>
           <nav aria-labelledby="footer-catalogue">

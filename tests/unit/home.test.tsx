@@ -17,7 +17,7 @@ describe("homepage wireframe", () => {
       "What we offer",
       "Featured Projects",
       "What customers say",
-      "Partner logos",
+      "Partners we’ve worked with",
       "Get a quote",
     ]);
   });
@@ -59,13 +59,14 @@ describe("homepage wireframe", () => {
     expect(projects.getByRole("link", { name: /^Commercial installation example 1/ }).getAttribute("href")).toBe("/projects#one-galle-face");
   });
 
-  it("renders six pending testimonials and 21 partner logo slots", () => {
+  it("renders the original six testimonials and 21 partner logos", () => {
     render(<HomePage />);
 
     const testimonials = within(screen.getByRole("group", { name: "Testimonial carousel" }));
-    const partners = within(screen.getByRole("region", { name: "Partner logos" }));
-    expect(testimonials.getAllByText("Testimonial pending")).toHaveLength(6);
-    expect(partners.getAllByRole("listitem")).toHaveLength(21);
+    const partners = within(screen.getByRole("region", { name: "Partners we’ve worked with" }));
+    expect(testimonials.getAllByRole("blockquote")).toHaveLength(6);
+    expect(testimonials.getByText("Thimira Nirasha", { exact: true })).toBeDefined();
+    expect(partners.getAllByRole("img")).toHaveLength(21);
   });
 
   it("puts testimonial details in the carousel card attribution", () => {
