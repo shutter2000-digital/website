@@ -2,7 +2,7 @@ name: Website foundation CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [dev, main]
   push:
     branches: [main]
 
