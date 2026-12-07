@@ -54,8 +54,37 @@ test("renders the Contact layout and its disabled preview controls", async ({ pa
   }
 });
 
+test("opens Testimonials from the homepage and Company footer and lays out the review cards", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "View more testimonials" }).press("Enter");
+  await expect(page).toHaveURL("/testimonials");
+
+  const main = page.getByRole("main");
+  const breadcrumb = main.getByRole("navigation", { name: "Breadcrumb" });
+  const reviews = main.getByRole("list", { name: "Customer reviews" });
+  await expect(main.getByRole("heading", { level: 1, name: "Testimonials" })).toBeVisible();
+  await expect(breadcrumb.getByText("Testimonials")).toHaveAttribute("aria-current", "page");
+  await expect(reviews.getByRole("listitem")).toHaveCount(6);
+  await expect(reviews.locator("img, svg")).toHaveCount(0);
+  await expect(reviews.getByText("Testimonial pending")).toHaveCount(6);
+  await expect(main.getByText("Verified testimonials will appear here once approved.")).toBeVisible();
+
+  for (const [width, columns] of [[320, 1], [575, 1], [576, 2], [767, 2], [768, 3], [1440, 3]]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await reviews.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length)).toBe(columns);
+    expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBe(width);
+  }
+
+  await main.getByRole("link", { name: "Get a quote" }).click();
+  await expect(page).toHaveURL("/contact");
+  await page.getByRole("navigation", { name: "Company", exact: true }).getByRole("link", { name: "Testimonials" }).click();
+  await expect(page).toHaveURL("/testimonials");
+  await breadcrumb.getByRole("link", { name: "Home" }).click();
+  await expect(page).toHaveURL("/");
+});
+
 test("opens Contact Us from the supported quote prompts", async ({ page }) => {
-  for (const [path, label] of [["/", "Get a quote"], ["/about", "Contact us"], ["/projects", "Get a quote"]]) {
+  for (const [path, label] of [["/", "Get a Quote"], ["/about", "Contact us"], ["/projects", "Get a quote"]]) {
     await page.goto(path);
     await page.getByRole("main").getByRole("link", { name: label, exact: true }).click();
     await expect(page).toHaveURL("/contact");

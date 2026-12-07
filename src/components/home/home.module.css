@@ -152,11 +152,32 @@ a.serviceCard:hover h3 { text-decoration: underline; }
 .projectLink { display: block; }
 .projectLink:hover strong { text-decoration: underline; }
 .projectLink:focus-visible { outline-offset: -3px; }
-.testimonialsGallery { --gallery-columns: 1; }
-.testimonialCard { height: 100%; min-height: 10rem; padding: 1rem; border: 1px solid var(--border); }
-.testimonialCard .portraitMedia { width: 4rem; aspect-ratio: 1; margin-bottom: .7rem; }
-.portraitMedia > span { padding-inline: .25rem; font-size: .64rem; }
-.testimonialCard blockquote { margin-bottom: .5rem; color: var(--muted-foreground); }
+.testimonials { background: var(--background); }
+.home .testimonialsTitle {
+  margin-block-end: clamp(1.5rem, 4vw, 3rem);
+  font-family: var(--type-hero-display);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.testimonialsAction { margin-block-start: .75rem; text-align: center; }
+.testimonialsAction a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-block-size: var(--control-height);
+  font-family: var(--type-mono);
+  font-size: .6875rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: .35em;
+}
+.testimonialsAction a:hover, .testimonialsAction svg { color: var(--primary-hover); }
+
 .partnersGallery { --gallery-columns: 2; }
 .partnersGallery .partnerMedia { min-height: 3rem; aspect-ratio: 2; }
 .partnerMedia > span { padding-inline: .2rem; font-size: .72rem; }
@@ -211,6 +232,5 @@ a.serviceCard:hover h3 { text-decoration: underline; }
 
 @media (width >= 62rem) {
   .projectsGallery { --gallery-columns: 4; }
-  .testimonialsGallery { --gallery-columns: 3; }
   .partnersGallery { --gallery-columns: 5; }
 }

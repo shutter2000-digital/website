@@ -1,6 +1,9 @@
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { TestimonialCarousel } from "@/components/home/testimonial-carousel";
+import { TestimonialCard } from "@/components/wireframe/testimonial-card";
+import { testimonials } from "@/content/testimonials";
 import { ScrollGallery } from "@/components/wireframe/scroll-gallery";
 import { MediaSlot } from "@/components/wireframe/media-slot";
 import styles from "@/components/home/home.module.css";
@@ -11,7 +14,6 @@ import {
   homeProducts,
   homeServices,
   partnerLogos,
-  testimonials,
 } from "@/content/home-content";
 import { featuredProjects } from "@/content/projects";
 import { companyQuote } from "@/content/company-content";
@@ -108,20 +110,19 @@ export default function HomePage() {
         </ScrollGallery>
       </section>
 
-      <section className={styles.section} aria-labelledby="home-testimonials-title">
+      <section className={`${styles.section} ${styles.testimonials}`} aria-labelledby="home-testimonials-title">
         <div className={styles.container}>
-          <h2 id="home-testimonials-title" className={styles.ruledTitle}>What customers say</h2>
-          <ScrollGallery className={styles.testimonialsGallery} label="Testimonial gallery">
-            {testimonials.map(({ id, name, quote, image }) => (
-              <li key={id}>
-                <figure className={styles.testimonialCard}>
-                  <MediaSlot image={image} label="Portrait" className={styles.portraitMedia} sizes="4rem" />
-                  {quote && <blockquote>{quote}</blockquote>}
-                  <figcaption><strong>{name ?? "Testimonial pending"}</strong></figcaption>
-                </figure>
-              </li>
+          <h2 id="home-testimonials-title" className={styles.testimonialsTitle}>What customers <em>say</em></h2>
+          <TestimonialCarousel>
+            {testimonials.map((testimonial) => (
+              <li key={testimonial.id}><TestimonialCard {...testimonial} variant="carousel" /></li>
             ))}
-          </ScrollGallery>
+          </TestimonialCarousel>
+          <div className={styles.testimonialsAction}>
+            <Link href="/testimonials">
+              View more testimonials <ArrowRight size={16} aria-hidden="true" focusable="false" />
+            </Link>
+          </div>
         </div>
       </section>
 

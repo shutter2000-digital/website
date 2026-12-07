@@ -41,6 +41,7 @@ Use Lucide (`lucide-react`) for UI icons in menus, galleries, and links. Accessi
 | `/services/[slug]` | Smart access, repair and routine servicing, and door branding details | View service details or open Contact Us |
 | `/projects` | Filterable project portfolio with a paginated grid and an image dialog | Browse projects and open an installation gallery |
 | `/about` | Company profile and shared statistics | Open Contact Us |
+| `/testimonials` | Review grid with placeholders pending content approval | Browse reviews or open Contact Us |
 | `/contact` | Contact and showroom preview with disabled enquiry controls | Review the enquiry layout |
 | `/preview` | Preview status and approval context | Return to the homepage |
 | `/quote` (planned under WEB-011) | Simulated quotation request | Preview a validated synthetic request |

@@ -42,11 +42,6 @@ export const homeProducts = products.map((product) => ({
   ...productDetails[product.id],
 }));
 
-export const testimonials: readonly { id: string; name?: string; quote?: string; image?: SiteImage }[] = Array.from(
-  { length: 6 },
-  (_, index) => ({ id: `testimonial-${index + 1}` }),
-);
-
 export const partnerLogos: readonly { id: string; placeholder: string; image?: SiteImage }[] = Array.from(
   { length: 22 },
   (_, index) => ({ id: `partner-${index + 1}`, placeholder: index === 21 ? "Empty slot" : "Partner logo" }),

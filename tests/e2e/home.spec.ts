@@ -75,10 +75,10 @@ test("scrolls the featured projects by one card and disables controls at the end
   await expect(next).toBeDisabled();
 });
 
-test("updates the testimonial and partner gallery controls when the tracks scroll", async ({ page }) => {
+test("updates the partner gallery controls when the tracks scroll", async ({ page }) => {
   await page.goto("/");
 
-  for (const [label, size] of [["Testimonial gallery", 6], ["Partner logo gallery", 22]] as const) {
+  for (const [label, size] of [["Partner logo gallery", 22]] as const) {
     const gallery = page.getByRole("group", { name: label, exact: true });
     const items = gallery.getByRole("list", { name: `${label} items` });
     const previous = gallery.getByRole("button", { name: /^Previous item/ });
@@ -102,13 +102,13 @@ test("matches the responsive wireframe gallery widths without page overflow", as
 
   const tracks = page.getByRole("list", { name: /gallery items$/ });
   for (const [width, columns] of [
-    [320, [1, 1, 2]],
-    [390, [1, 1, 2]],
-    [576, [2, 1, 3]],
-    [767, [2, 1, 3]],
-    [768, [3, 1, 4]],
-    [992, [4, 3, 5]],
-    [1440, [4, 3, 5]],
+    [320, [1, 2]],
+    [390, [1, 2]],
+    [576, [2, 3]],
+    [767, [2, 3]],
+    [768, [3, 4]],
+    [992, [4, 5]],
+    [1440, [4, 5]],
   ] as const) {
     await page.setViewportSize({ width, height: 900 });
     const visibleItems = await tracks.evaluateAll((lists) => lists.map((list) => {
@@ -118,5 +118,103 @@ test("matches the responsive wireframe gallery widths without page overflow", as
     expect(visibleItems, `Gallery columns at ${width}px`).toEqual([...columns]);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, `Page overflow at ${width}px`).toBe(0);
+  }
+});
+
+test("pages through the landing-page testimonials with wrapping arrows and dots", async ({ page }) => {
+  await page.goto("/");
+
+  const carousel = page.getByRole("group", { name: "Testimonial carousel" });
+  const track = carousel.getByRole("list", { name: "Customer testimonials" });
+  const dots = carousel.getByRole("button", { name: /^Show testimonial page/ });
+  const previous = carousel.getByRole("button", { name: "Previous testimonials" });
+  const next = carousel.getByRole("button", { name: "Next testimonials" });
+  const columns = page.viewportSize()!.width >= 768 ? 2 : 1;
+  const pageCount = 6 / columns;
+  const distanceFrom = (index: number) => track.evaluate((list, i) =>
+    Math.abs(list.scrollLeft - (list.children[i] as HTMLElement).offsetLeft), index);
+
+  await expect(carousel.getByRole("list")).toHaveCount(1);
+  await expect(track.getByRole("listitem")).toHaveCount(6);
+  await expect(track).toHaveCSS("animation-name", "none");
+  await expect(dots).toHaveCount(pageCount);
+  await expect(dots.first()).toHaveAttribute("aria-current", "true");
+
+  await previous.click();
+  await expect(dots.last()).toHaveAttribute("aria-current", "true");
+  await expect.poll(() => distanceFrom(6 - columns)).toBeLessThanOrEqual(1);
+  await next.click();
+  await expect(dots.first()).toHaveAttribute("aria-current", "true");
+  await expect.poll(() => distanceFrom(0)).toBeLessThanOrEqual(1);
+
+  await dots.nth(1).press("Enter");
+  await expect(dots.nth(1)).toBeFocused();
+  await expect(dots.nth(1)).toHaveAttribute("aria-current", "true");
+  await expect.poll(() => distanceFrom(columns)).toBeLessThanOrEqual(1);
+  await next.click();
+  await expect(dots.nth(2)).toHaveAttribute("aria-current", "true");
+  await expect.poll(() => distanceFrom(columns * 2)).toBeLessThanOrEqual(1);
+});
+
+test("preserves the current review across the breakpoint and honors reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 767, height: 900 });
+  await page.goto("/");
+
+  const section = page.getByRole("region", { name: "What customers say" });
+  const carousel = section.getByRole("group", { name: "Testimonial carousel" });
+  const track = carousel.getByRole("list", { name: "Customer testimonials" });
+  const dots = carousel.getByRole("button", { name: /^Show testimonial page/ });
+  const distanceFrom = (index: number) => track.evaluate((list, i) =>
+    Math.abs(list.scrollLeft - (list.children[i] as HTMLElement).offsetLeft), index);
+
+  await expect(track).toHaveCSS("scroll-behavior", "auto");
+  await dots.nth(2).click();
+  await track.press("ArrowRight");
+  await expect(track).toBeFocused();
+  await expect(dots.nth(3)).toHaveAttribute("aria-current", "true");
+  await expect.poll(() => distanceFrom(3)).toBeLessThanOrEqual(1);
+
+  await page.setViewportSize({ width: 768, height: 900 });
+  await expect(dots).toHaveCount(3);
+  await expect(dots.nth(1)).toHaveAttribute("aria-current", "true");
+  await expect.poll(() => distanceFrom(2)).toBeLessThanOrEqual(1);
+  await page.setViewportSize({ width: 767, height: 900 });
+  await expect(dots).toHaveCount(6);
+  await expect(dots.nth(2)).toHaveAttribute("aria-current", "true");
+  await expect.poll(() => distanceFrom(2)).toBeLessThanOrEqual(1);
+
+  await section.getByRole("link", { name: "View more testimonials" }).press("Enter");
+  await expect(page).toHaveURL("/testimonials");
+});
+
+test("snaps touch swipes to a single testimonial and updates the current dot", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, hasTouch: true, viewport: { width: 390, height: 844 } });
+  try {
+    await page.goto("/");
+    const carousel = page.getByRole("group", { name: "Testimonial carousel" });
+    const track = carousel.getByRole("list", { name: "Customer testimonials" });
+    const dots = carousel.getByRole("button", { name: /^Show testimonial page/ });
+    await expect(dots).toHaveCount(6);
+    await track.scrollIntoViewIfNeeded();
+
+    const bounds = (await track.boundingBox())!;
+    const x = Math.round(bounds.x + bounds.width * .9);
+    const y = Math.round(bounds.y + bounds.height / 2);
+    const distance = bounds.width * .72;
+    const session = await page.context().newCDPSession(page);
+    await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+    for (let step = 1; step <= 16; step++) {
+      await session.send("Input.dispatchTouchEvent", {
+        type: "touchMove", touchPoints: [{ x: x - distance * step / 16, y }],
+      });
+      await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => done())));
+    }
+    await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await expect(dots.nth(1)).toHaveAttribute("aria-current", "true");
+    await expect.poll(() => track.evaluate((list) =>
+      Math.abs(list.scrollLeft - (list.children[1] as HTMLElement).offsetLeft))).toBeLessThanOrEqual(1);
+  } finally {
+    await page.close();
   }
 });

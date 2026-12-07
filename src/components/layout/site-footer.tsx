@@ -21,6 +21,7 @@ export function SiteFooter() {
             <ul className="s2f-links">
               <li><Link href="/about">About Us</Link></li>
               <li><Link href="/projects">Projects</Link></li>
+              <li><Link href="/testimonials">Testimonials</Link></li>
               <li><Link href="/contact">Contact Us</Link></li>
             </ul>
           </nav>

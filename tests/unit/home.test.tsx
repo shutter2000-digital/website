@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import HomePage from "@/app/page";
+import { TestimonialCard } from "@/components/wireframe/testimonial-card";
 
 describe("homepage wireframe", () => {
   it("renders the discovery sections in wireframe order", () => {
@@ -61,9 +62,25 @@ describe("homepage wireframe", () => {
   it("renders six pending testimonials and 22 partner logo slots", () => {
     render(<HomePage />);
 
-    const testimonials = within(screen.getByRole("group", { name: "Testimonial gallery" }));
+    const testimonials = within(screen.getByRole("group", { name: "Testimonial carousel" }));
     const partners = within(screen.getByRole("group", { name: "Partner logo gallery" }));
     expect(testimonials.getAllByText("Testimonial pending")).toHaveLength(6);
     expect(partners.getAllByRole("listitem")).toHaveLength(22);
+  });
+
+  it("puts testimonial details in the carousel card attribution", () => {
+    render(<TestimonialCard
+      id="fixture"
+      variant="carousel"
+      quote="Example quote"
+      name="Example author"
+      location="Example location"
+      project="Example project"
+    />);
+
+    expect(screen.getByText("“Example quote”").tagName).toBe("BLOCKQUOTE");
+    const attribution = within(screen.getByText("Example author").closest("figcaption")!);
+    expect(attribution.getByText("Example location")).toBeDefined();
+    expect(attribution.getByText("Example project")).toBeDefined();
   });
 });
