@@ -22,11 +22,6 @@ export const hero: {
   },
 };
 
-export const companyNotice = {
-  text: "Sinhala company-name notice pending",
-  language: "en",
-};
-
 export const directoryIntroductions = {
   services: "Explore smart access for your door or gate, arrange repairs and servicing, or use your shop shutter to display your branding.",
   products: "Browse custom roller doors and shutters, automatic and retractable gates, and the hardware used to operate and secure them.",
