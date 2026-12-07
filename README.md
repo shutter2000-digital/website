@@ -4,7 +4,7 @@ Independent Next.js + TypeScript website modernization prototype for Shutter 200
 
 ## Status
 
-The development preview includes the Final Wireframe homepage, About Us, Projects, Contact Us, three service detail pages, and six product detail pages. The homepage's **What we do** and **What we offer** sections serve as directories. The Contact Us form, showroom directions, and repair dialing stay disabled in the preview. Approved wording, imagery, company details, and publication remain pending under WEB-001 and the adoption gates.
+The development preview includes the Final Wireframe homepage, About Us, Projects, Testimonials, Contact Us, three service detail pages, and six product detail pages. The homepage's **What we do** and **What we offer** sections serve as directories. The Contact Us form, showroom directions, and repair dialing stay disabled in the preview. Approved wording, imagery, company details, and publication remain pending under WEB-001 and the adoption gates.
 
 ## Structure
 
@@ -38,6 +38,8 @@ Open <http://127.0.0.1:3000>. The foundation needs no local credentials or envir
 Place approved images under `public/` and add an `image` with a root-relative `src` and suitable `alt` to the corresponding record in `src/content/`. The homepage, projects, services, and product files hold media references and display copy. The first photo in a project record supplies the cover on Projects and Featured Projects. For a decorative image, use an empty alternative when nearby text conveys the same information. Edit semantic styling through [the design system](docs/design/design-system.md). Open `/design-system` under `pnpm dev` to review tokens and controls.
 
 Import UI icons by name from `lucide-react`. Give each icon-only control an accessible name and hide decorative SVGs from assistive technology.
+
+The homepage carousel and `/testimonials` share six review placeholders. The preview uses a text home link, a neutral hero placeholder, and empty partner logo slots while supporting material awaits approval. The closing quote banner uses a decorative synthetic image.
 
 ## Verify a checkout
 
