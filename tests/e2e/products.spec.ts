@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectPhotoHeading } from "./expect-photo-heading";
 
 const categories = [
   ["roller-doors", "Roller Doors", ["Coloured roller doors", "Wood-finished roller doors", "Polycarbonate doors", "High-speed doors"]],
@@ -14,6 +15,8 @@ test("renders product categories with ordered, responsive option rows", async ({
     await page.goto(`/products/${slug}`);
     const main = page.getByRole("main");
     await expect(main.getByRole("heading", { level: 1 })).toHaveText(title);
+    const headingPhoto = slug === "door-accessories" ? "door-accessories-hardware" : slug;
+    await expectPhotoHeading(main.getByRole("region", { name: title, exact: true }), headingPhoto);
     await expect(main.getByRole("heading", { level: 3 })).toHaveText(optionTitles);
     await expect(main.getByRole("heading", { name: optionTitles.length > 1 ? "Available options" : "Product details" })).toBeVisible();
     await expect(main.getByRole("link", { name: "Contact us", exact: true })).toHaveAttribute("href", "/contact");

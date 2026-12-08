@@ -93,35 +93,157 @@
   text-decoration: underline;
 }
 
-.repairButton:disabled { --button-disabled-background: var(--control-border); --button-disabled-foreground: var(--primary-foreground); }
+.services {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  background: var(--services-background);
+  color: var(--services-foreground);
+}
 
-.servicesGrid { display: grid; gap: 1rem; margin-block: 1rem; }
+.home .services h2 {
+  font-family: var(--type-hero-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 400;
+}
+
+.servicesIntro {
+  margin-top: .65rem;
+  color: var(--services-muted-foreground);
+}
+
+.servicesGrid {
+  display: grid;
+  gap: 1rem clamp(1rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
 
 .serviceCard {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: start;
-  gap: .65rem;
-  min-width: 0;
-  padding: .85rem;
-  border: 1px solid var(--border);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  gap: .65rem .75rem;
   height: 100%;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-block-start: 1px solid var(--services-divider);
 }
 
-a.serviceCard:hover { background: var(--accent); color: var(--accent-foreground); }
-a.serviceCard:hover h3 { text-decoration: underline; }
-.servicesGrid > li { min-width: 0; }
-.serviceCard .serviceMedia { width: 2rem; aspect-ratio: 1; }
-.serviceCard p { margin-top: .4rem; color: var(--muted-foreground); font-size: .9rem; }
+.serviceIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: clamp(3.5rem, 6vw, 4rem);
+  aspect-ratio: 1;
+  color: var(--primary-hover);
+}
+
+.serviceIcon > svg {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.serviceIcon > .repairSpanner {
+  inline-size: 50%;
+  block-size: 50%;
+}
+
+.shutterSlat {
+  position: absolute;
+  inset-block-start: 26%;
+  inset-inline: 12.5%;
+  border-block-start: 2px solid currentColor;
+}
+
+.serviceIcon > .shutterBrush {
+  inline-size: 36%;
+  block-size: 36%;
+  transform: translateY(35%);
+}
+
+.home .serviceCard h3 {
+  grid-column: 1 / -1;
+  font-family: var(--type-hero-display);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 400;
+}
+
+.serviceCard p {
+  grid-column: 1 / -1;
+  color: var(--services-muted-foreground);
+}
+
+.serviceCard:is(:hover, :focus-visible) { background: var(--services-hover); }
+.serviceCard:is(:hover, :focus-visible) h3 { text-decoration: underline; text-underline-offset: .16em; }
+.serviceCard:focus-visible { outline: 3px solid var(--ring); }
+
 
 .repairCallout {
-  display: flex;
-  flex-direction: column;
-  gap: .55rem;
-  margin-top: clamp(1rem, 3vw, 1.5rem);
-  padding-top: .75rem;
-  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-block-start: clamp(1.75rem, 4vw, 3rem);
+  padding-block-start: clamp(1.5rem, 4vw, 3rem);
+  border-block-start: 1px solid var(--border-subtle);
+  background: var(--background);
+  color: var(--foreground);
 }
+
+.repairCopy {
+  padding-inline-start: clamp(.875rem, 2vw, 1.5rem);
+  border-inline-start: .25rem solid var(--primary);
+}
+
+.repairCopy h3 {
+  max-inline-size: 16ch;
+  font-family: var(--type-hero-display);
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  letter-spacing: -.035em;
+  line-height: 1.05;
+  text-wrap: wrap;
+}
+
+.repairCopy p {
+  margin-block-start: .75rem;
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+}
+
+.repairActions {
+  display: grid;
+  justify-items: center;
+  gap: .375rem;
+  text-align: center;
+}
+
+.repairActions p {
+  color: var(--muted-foreground);
+  font-size: .875rem;
+}
+
+.repairButton {
+  width: 100%;
+  min-height: 3.25rem;
+  gap: .625rem;
+  padding-inline: 1.25rem;
+  font-size: 1.0625rem;
+}
+
+.repairButton:disabled {
+  --button-disabled-background: color-mix(in srgb, var(--primary) 68%, var(--muted-foreground));
+  --button-disabled-foreground: var(--primary-foreground);
+  border-color: var(--button-disabled-background);
+}
+
+.repairLink {
+  display: inline-grid;
+  place-items: center;
+  min-height: var(--control-height);
+  padding-inline: .25rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.repairLink:is(:hover, :focus-visible) { color: var(--primary-hover); }
 
 .centeredTitle { text-align: center; text-transform: uppercase; }
 .centeredTitle::after { display: block; width: 3rem; height: 2px; margin-block: .65rem 1rem; background: var(--border); content: ""; }
@@ -169,60 +291,6 @@ a.serviceCard:hover h3 { text-decoration: underline; }
 }
 .testimonialsAction a:hover, .testimonialsAction svg { color: var(--primary-hover); }
 
-.quoteSection {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  min-block-size: clamp(22rem, 38vw, 34rem);
-  padding-block: clamp(3.5rem, 7vw, 7rem);
-  background: var(--quote-background);
-  color: var(--quote-foreground);
-  text-align: center;
-}
-
-.quoteMedia { position: absolute; z-index: -1; inset: 0; }
-.quoteMedia img { object-fit: cover; object-position: 82% center; }
-.quoteMedia::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    color-mix(in srgb, var(--quote-scrim) 38%, transparent),
-    var(--quote-scrim) 47%,
-    color-mix(in srgb, var(--quote-scrim) 75%, transparent)
-  );
-}
-
-.quoteCopy { display: grid; justify-items: center; gap: 1rem; }
-.home .quoteTitle {
-  font-family: var(--type-hero-display);
-  font-size: clamp(3rem, 6vw, 5.5rem);
-  font-weight: 400;
-  line-height: 1.03;
-  letter-spacing: -.035em;
-}
-
-.quoteCopy p {
-  max-inline-size: 42ch;
-  font-size: clamp(1rem, 1.35vw, 1.125rem);
-  text-wrap: balance;
-}
-
-.quoteAction {
-  gap: .8rem;
-  min-block-size: 3.125rem;
-  margin-block-start: .75rem;
-  padding-inline: 1.4rem;
-  font-family: var(--type-mono);
-  font-size: .75rem;
-  font-weight: 400;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
-.quoteAction:focus-visible { outline-color: var(--quote-foreground); }
-
 @media (width >= 36rem) {
   .projectsGallery { --gallery-columns: 2; }
 }
@@ -262,9 +330,8 @@ a.serviceCard:hover h3 { text-decoration: underline; }
 
 
   .servicesGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .repairCallout { flex-direction: row; align-items: center; justify-content: space-between; }
+  .repairCallout { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .projectsGallery { --gallery-columns: 3; }
-  .quoteMedia img { object-position: center; }
 }
 
 @media (width >= 62rem) {

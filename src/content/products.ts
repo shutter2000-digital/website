@@ -10,6 +10,7 @@ type ProductOption = {
 
 type ProductDetail = {
   summary: string;
+  headingImage?: string;
   options: readonly [ProductOption, ...ProductOption[]];
 };
 
@@ -107,6 +108,7 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
   },
   "door-accessories": {
     summary: "Door and window hardware in a range of materials and finishes. The archived catalogue describes locally manufactured fittings and products distributed through Shanthi Plastic (Pvt) Ltd.",
+    headingImage: "/images/headings/door-accessories-hardware.webp",
     options: [
       {
         title: "Locks and latches",

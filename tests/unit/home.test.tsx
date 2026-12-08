@@ -17,7 +17,7 @@ describe("homepage wireframe", () => {
       "Featured Projects",
       "What customers say",
       "Partners we’ve worked with",
-      "Get a quote",
+      "Let’s bring your plans to life together.",
     ]);
     expect(screen.queryByText("Sinhala company-name notice pending")).toBeNull();
   });
@@ -34,17 +34,21 @@ describe("homepage wireframe", () => {
     expect(services.getAllByRole("listitem")).toHaveLength(3);
     expect(products.getAllByRole("listitem")).toHaveLength(6);
     expect(services.queryByText("View all services")).toBeNull();
-    expect(services.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+    expect(within(services.getByRole("list")).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
       "/services/smart-mobile-access", "/services/door-repair-and-services", "/services/door-branding",
     ]);
     expect(products.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
       "/products/roller-doors", "/products/roller-shutters", "/products/gates", "/products/fire-resistant-shutters",
       "/products/retractable-gates", "/products/door-accessories",
     ]);
-    expect(services.getByRole<HTMLButtonElement>("button", { name: "Call for repairs" }).disabled).toBe(true);
+    const repair = within(services.getByRole("group", { name: "Need a repair or service?" }));
+    expect(repair.getByRole("heading", { level: 3, name: "Need a repair or service?" })).toBeDefined();
+    expect(repair.getByRole<HTMLButtonElement>("button", { name: "Call for repairs" }).disabled).toBe(true);
+    expect(repair.getByRole("link", { name: "See repair services" }).getAttribute("href")).toBe("/services/door-repair-and-services");
     const hero = within(screen.getByRole("region", { name: "The ultimate roller door experts." }));
     expect(hero.getByRole("link", { name: "Get a Quote" }).getAttribute("href")).toBe("/contact");
-    expect(within(screen.getByRole("region", { name: "Get a quote" })).getByRole("link", { name: "Contact us" }).getAttribute("href")).toBe("/contact");
+    const quote = within(screen.getByRole("region", { name: "Let’s bring your plans to life together." }));
+    expect(quote.getByRole("link", { name: "Contact us" }).getAttribute("href")).toBe("/contact");
     expect(hero.getByRole("link", { name: "Our Projects" }).getAttribute("href")).toBe("/projects");
   });
 

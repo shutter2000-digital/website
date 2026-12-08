@@ -1,18 +1,41 @@
 import { expect, test } from "@playwright/test";
+import { expectPhotoHeading } from "./expect-photo-heading";
 
 test("filters the responsive portfolio and uses accessible photo galleries", async ({ page }) => {
   await page.goto("/projects");
   const grid = page.locator("#project-grid");
   const filters = page.getByRole("group", { name: "Filter projects" });
+  const heading = page.getByRole("heading", { level: 1, name: "Projects" });
+  const intro = page.getByText("Selected roller door, shutter, and gate work for homes and businesses.");
   await expect(grid.getByRole("listitem")).toHaveCount(6);
+  await expectPhotoHeading(page.getByRole("region", { name: "Projects", exact: true }), "projects");
+  await expect(heading).toHaveCSS("font-family", /Georgia/);
+  await expect(page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
 
   for (const width of [320, 390, 767, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
+    const desktop = width >= 768;
     expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBe(width);
     expect(await grid.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length))
-      .toBe(width < 768 ? 1 : 2);
-    expect(await grid.locator("li:nth-child(2) [data-placeholder]").evaluate((element) => getComputedStyle(element).aspectRatio))
-      .toBe(width < 768 ? "4 / 3" : "1 / 1");
+      .toBe(desktop ? 2 : 1);
+    expect(await grid.locator("li [data-placeholder]").evaluateAll((covers) =>
+      covers.map((cover) => getComputedStyle(cover).aspectRatio))).toEqual(
+      desktop ? ["4 / 3", "1 / 1", "1 / 1", "4 / 3", "4 / 3", "1 / 1"] : Array(6).fill("4 / 3"),
+    );
+
+    const titleBox = (await heading.boundingBox())!;
+    const introBox = (await intro.boundingBox())!;
+    expect(introBox.y).toBeGreaterThanOrEqual(titleBox.y + titleBox.height);
+    const firstCard = (await grid.locator("li").nth(0).boundingBox())!;
+    const secondCard = (await grid.locator("li").nth(1).boundingBox())!;
+    if (desktop) {
+      expect(secondCard.x).toBeGreaterThan(firstCard.x);
+      expect(secondCard.y).toBeGreaterThan(firstCard.y);
+      expect(secondCard.y).toBeLessThan(firstCard.y + firstCard.height);
+    } else {
+      expect(secondCard.x).toBe(firstCard.x);
+      expect(secondCard.y).toBeGreaterThan(firstCard.y + firstCard.height);
+    }
   }
 
   await filters.getByRole("button", { name: "Residential" }).click();
@@ -30,9 +53,19 @@ test("filters the responsive portfolio and uses accessible photo galleries", asy
 
   await filters.getByRole("button", { name: "Repairs" }).click();
   await expect(grid.getByRole("listitem")).toHaveCount(1);
-  await expect(grid.getByRole("button", { name: /Shutter repair example/ })).toBeVisible();
+  const repair = grid.getByRole("button", { name: "Pitakotte shutter repair" });
+  await expect(repair).toHaveAccessibleDescription("Roller shutter repair and repainting");
+  await repair.press("Enter");
+  await expect(dialog.getByText("Completed", { exact: true })).toBeVisible();
+  await dialog.getByRole("button", { name: "Next image" }).click();
+  await expect(dialog.getByText("During repair", { exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(repair).toBeFocused();
+
   await filters.getByRole("button", { name: "Commercial" }).click();
   await expect(grid.getByRole("listitem")).toHaveCount(4);
+  await expect(grid.getByRole("button", { name: "New Manning Market" })).toHaveAccessibleDescription("Roller shutter door · Peliyagoda");
+  await expect(grid.getByRole("button", { name: "Softlogic" })).toHaveAccessibleDescription("Retractable gate");
   const project = grid.getByRole("button", { name: /One Galle Face/ });
   await project.click();
   await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
@@ -49,6 +82,7 @@ test("filters the responsive portfolio and uses accessible photo galleries", asy
 test("opens project and category hashes from the homepage and direct visits", async ({ page }) => {
   await page.goto("/");
   const featured = page.getByRole("group", { name: "Featured projects gallery" });
+  await expect(featured.getByRole("link", { name: /Softlogic/ })).toContainText("Retractable gate");
   await featured.getByRole("link", { name: /One Galle Face/ }).click();
   await expect(page).toHaveURL("/projects#one-galle-face");
   const dialog = page.getByRole("dialog", { name: "One Galle Face" });

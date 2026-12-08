@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectPhotoHeading } from "./expect-photo-heading";
 
 test("opens services from the shared menu and homepage cards", async ({ page }) => {
   await page.goto("/");
@@ -12,6 +13,7 @@ test("opens services from the shared menu and homepage cards", async ({ page }) 
   await smartLink.press("Enter");
   await expect(page).toHaveURL("/services/smart-mobile-access");
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Easy Access with Smart Mobile App");
+  await expectPhotoHeading(main.getByRole("region", { name: "Easy Access with Smart Mobile App", exact: true }), "smart-mobile-access-phone");
 
   if (await menu.isVisible()) await menu.press("Enter");
   await servicesMenu.press("Enter");
@@ -19,21 +21,27 @@ test("opens services from the shared menu and homepage cards", async ({ page }) 
   await page.keyboard.press("Escape");
   if (await menu.isVisible()) await page.keyboard.press("Escape");
 
-  const photo = main.getByRole("button", { name: /^Enlarge photo 1 of 1/ });
-  await photo.press("Enter");
-  const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("status")).toHaveText("1 / 1");
-  await expect(dialog.getByRole("button", { name: "Previous image" })).toHaveCount(0);
-  await page.keyboard.press("Escape");
-  await expect(photo).toBeFocused();
-  await expect(main.getByRole("link", { name: "Ask about compatibility" })).toHaveAttribute("href", "/contact");
-  await expect(main.getByRole("link", { name: "Get a smart access quote" })).toHaveAttribute("href", "/contact");
+  const photo = main.getByRole("img", { name: /a phone on a stand shows door controls/i });
+  await expect(photo).toBeVisible();
+  await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(main.getByText("Illustrative smart access setup")).toBeVisible();
+  await expect(main.getByRole("button", { name: /enlarge photo/i })).toHaveCount(0);
+  await photo.click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  const compatibility = main.getByRole("link", { name: "Ask about compatibility" });
+  const quote = main.getByRole("link", { name: "Get a smart access quote" });
+  await expect(compatibility).toHaveAttribute("href", "/contact");
+  await expect(quote).toHaveAttribute("href", "/contact");
+  await compatibility.press("Tab");
+  await expect(quote).toBeFocused();
   await main.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Services" }).click();
   await expect(page).toHaveURL("/#services");
   await expect(page.locator("#services")).toBeInViewport();
 
   await page.locator("#services").getByRole("link", { name: /Door Repair and Services/ }).click();
   await expect(page).toHaveURL("/services/door-repair-and-services");
+  await expectPhotoHeading(main.getByRole("region", { name: "Door Repair and Services", exact: true }), "door-repair-and-services-tools");
   await expect(main.getByRole("heading", { level: 3 })).toHaveText(["Door repair", "Routine servicing", "After-sales support"]);
   await expect(main.getByRole("button", { name: "Call for repairs" })).toBeDisabled();
   await expect(main.locator('a[href^="tel:"]')).toHaveCount(0);
@@ -45,6 +53,7 @@ test("jumps to branding samples and restores inline position and focus after enl
   await page.goto("/");
   await page.locator("#services").getByRole("link", { name: /Door Branding/ }).click();
   await expect(page).toHaveURL("/services/door-branding");
+  await expectPhotoHeading(page.getByRole("region", { name: "Door Branding", exact: true }), "door-branding");
   await page.getByRole("link", { name: "View branding samples" }).press("Enter");
   await expect(page).toHaveURL("/services/door-branding#branding-samples");
   const heading = page.getByRole("heading", { name: "Door branding samples" });

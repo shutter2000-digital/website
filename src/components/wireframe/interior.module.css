@@ -47,4 +47,3 @@
 }
 
 .page :is(button, [tabindex]):focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
-.quote { display: grid; justify-items: center; gap: .75rem; text-align: center; }

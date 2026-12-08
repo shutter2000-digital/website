@@ -54,7 +54,7 @@ test("shows the full-bleed hero photograph and keeps its actions keyboard access
 test("shows the closing quote banner and opens Contact Us by keyboard", async ({ page }) => {
   await page.goto("/");
 
-  const banner = page.getByRole("region", { name: "Get a quote", exact: true });
+  const banner = page.getByRole("region", { name: "Let’s bring your plans to life together.", exact: true });
   const photo = banner.locator("img");
   const contact = banner.getByRole("link", { name: "Contact us", exact: true });
 
@@ -67,7 +67,18 @@ test("shows the closing quote banner and opens Contact Us by keyboard", async ({
   expect(section.width).toBe(page.viewportSize()!.width);
   expect(await photo.boundingBox()).toEqual(section);
 
-  await expect(banner.getByRole("paragraph")).toHaveText("Tell us what you need for your roller door, shutter, or gate project.");
+  const eyebrow = banner.getByText("Begin your project", { exact: true });
+  const description = banner.getByText("Tell us about your home, commercial build, or development. We’ll walk you through the roller door, shutter, and gate options, help you choose what suits your space, and provide a clear quote.");
+  const heading = banner.getByRole("heading", { level: 2 });
+  await expect(eyebrow).toHaveCSS("text-transform", "uppercase");
+  await expect(heading.locator("em")).toHaveText("together.");
+  await expect(heading.locator("em")).toHaveCSS("font-style", "italic");
+  await expect(heading.locator("em")).toHaveCSS("display", "block");
+  await expect(heading).toHaveCSS("font-family", /Cormorant Garamond/);
+  await expect(heading).toHaveCSS("font-weight", "300");
+  expect(await heading.evaluate(async () => (await document.fonts.load('300 1rem "Cormorant Garamond"')).length)).toBe(1);
+  await expect(description).toHaveCSS("font-family", /Inter/);
+  await expect(contact).toHaveCSS("font-family", /Space Mono/);
   await expect(contact).toHaveAttribute("href", "/contact");
   await contact.focus();
   await expect(contact).toBeFocused();

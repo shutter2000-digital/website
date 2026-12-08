@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "About Us", description: aboutCompany
 export default function AboutPage() {
   return (
     <div className={layout.page}>
-      <PageMasthead title="About Us" description={aboutCompany.summary} />
+      <PageMasthead title="About Us" description={aboutCompany.summary} image="/images/headings/about-workshop.webp" focus="52%" />
       <section className={layout.panel} aria-labelledby="about-intro">
         <div className={`${layout.container} ${styles.introduction}`}>
           <div>

@@ -3,19 +3,19 @@ export const services = [
     id: "smart-mobile-access",
     title: "Easy Access with Smart Mobile App",
     href: "/services/smart-mobile-access",
-    summary: "Open, close, and check a compatible roller door or gate from your phone.",
+    summary: "Open, close, and check the status of a compatible roller door or motorised gate from your phone.",
   },
   {
     id: "door-repair-and-services",
     title: "Door Repair and Services",
     href: "/services/door-repair-and-services",
-    summary: "Get help with a faulty roller door or arrange routine servicing.",
+    summary: "Arrange routine servicing or get help with a roller door that isn’t working properly.",
   },
   {
     id: "door-branding",
     title: "Door Branding",
     href: "/services/door-branding",
-    summary: "Show your business name, logo, or promotional graphics on your roller shutter.",
+    summary: "Display custom graphics or promotions on your shop’s roller shutter, even while it’s closed.",
   },
 ] as const;
 

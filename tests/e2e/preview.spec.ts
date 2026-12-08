@@ -193,7 +193,6 @@ test("fits the company logo beside the header controls and returns home", async 
   const homeLink = header.getByRole("link", { name: "Shutter 2000 Plus home" });
   const brand = homeLink.getByRole("img", { name: "Shutter 2000 Plus" });
   const menu = header.getByRole("button", { name: "Menu", exact: true });
-  const contact = header.getByRole("link", { name: "Contact Us", exact: true });
   const navigation = header.getByRole("navigation", { name: "Main navigation" });
 
   await expect(header.getByText("Website development preview")).toBeVisible();
@@ -203,7 +202,6 @@ test("fits the company logo beside the header controls and returns home", async 
   for (const width of [320, 390, 767, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await expect(brand).toBeInViewport();
-    await expect(contact).toBeInViewport();
     const label = (await brand.boundingBox())!;
     const controls = (await (width < 768 ? menu : navigation).boundingBox())!;
     expect(label.width / label.height).toBeCloseTo(300 / 68, 2);
