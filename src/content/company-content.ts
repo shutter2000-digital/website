@@ -18,6 +18,7 @@ export const aboutCompany = {
     "Shutter 2000 Plus makes roller doors and shutters for residential, commercial, and industrial openings, from home garages to warehouses. Its catalogue includes different sizes, styles, and materials.",
     "The archived company profile identifies Shanthi Plastic (Pvt) Ltd, established in 1982, as its parent company.",
   ],
+  archivedNameNotice: "අප ව්‍යාපාර කටයුතු සිදු කරනු ලබන්නේ ශටර් 2000 ප්ලස් (පුද්ගලික ) සමාගම - SHUTTER 2000 PLUS (PVT) LTD යන නාමයෙන් පමණක් බවත්, සමාන නාමයන්ගෙන් පවත්වාගෙන යන අනෙකුත් ව්‍යාපාර සමග අපගේ කිසිදු නෛතික සම්බන්ධතාවයක් නොමැති අතර අප වගකියනු ලබන්නේ SHUTTER 2000 PLUS (PVT) LTD  යන නාමය යටතේ සිදු කරනු ලබන ව්‍යාපාර කටයුතු සදහා පමණක් බව මෙයින් දන්වා සිටිමු.",
   sections: [
     { title: "Vision", text: "To lead in reliable and innovative roller door solutions by prioritising quality, security, and customer satisfaction, and building lasting relationships through integrity and professional service." },
     { title: "Mission", text: "To deliver careful workmanship and use high-quality materials while focusing on customers’ needs." },

@@ -11,12 +11,15 @@ type ProductCard = {
 export const hero: {
   eyebrow: string;
   titleLines: readonly [string, string];
-  description: string;
+  paragraphs: readonly [string, string];
   image: SiteImage;
 } = {
   eyebrow: "Shutter 2000 Plus",
   titleLines: ["The ultimate", "roller door experts."],
-  description: "Shutter 2000 Plus manufactures and supplies roller doors, shutters, gates, and door accessories for homes, businesses, and industrial sites.",
+  paragraphs: [
+    "We manufacture and supply roller doors, roller shutters, automatic and retractable gates, fire-resistant shutters, and door accessories for homes, businesses, and industrial sites in Sri Lanka and abroad.",
+    "We use Australian technology (ATA) in our roller doors and offer smart gate controllers that let you open and close your gate from a mobile app.",
+  ],
   image: {
     src: "/images/norfolk-homepage-hero.png",
     alt: "Modern house at dusk with a lit entrance and a dark roller garage door",
