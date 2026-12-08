@@ -40,6 +40,9 @@
     --foreground: var(--palette-gray-900);
     --card: var(--palette-white);
     --card-foreground: var(--palette-gray-900);
+    --featured-project-tile-background: var(--palette-gray-950);
+    --featured-project-tile-foreground: var(--palette-white);
+    --featured-project-tile-scrim: rgb(0 0 0 / .45);
     --product-card-foreground: var(--palette-white);
     --product-card-background: var(--palette-gray-950);
     --product-card-label-background: var(--palette-brand-red-dark);

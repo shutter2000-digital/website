@@ -52,15 +52,20 @@ describe("homepage wireframe", () => {
     expect(hero.getByRole("link", { name: "Our Projects" }).getAttribute("href")).toBe("/projects");
   });
 
-  it("links all six featured project positions to their project or filter", () => {
+  it("links the three featured tiles to their project galleries", () => {
     render(<HomePage />);
 
-    const projects = within(screen.getByRole("group", { name: "Featured projects gallery" }));
-    expect(projects.getAllByRole("listitem")).toHaveLength(6);
-    expect(projects.getByText("1 / 6")).toBeDefined();
-    expect(projects.getAllByRole("link")).toHaveLength(6);
-    expect(projects.getByRole("link", { name: /^Commercial projects/ }).getAttribute("href")).toBe("/projects#commercial");
-    expect(projects.getByRole("link", { name: /^One Galle Face/ }).getAttribute("href")).toBe("/projects#one-galle-face");
+    const projects = within(screen.getByRole("region", { name: "Featured Projects" }));
+    expect(projects.getByRole("heading", { name: "Featured Projects", level: 2 }).classList.contains("sr-only")).toBe(false);
+    expect(projects.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      "One Galle Face", "New Manning Market", "Cinnamon Life",
+    ]);
+    expect(projects.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      "/projects#one-galle-face", "/projects#new-manning-market", "/projects#cinnamon-life",
+    ]);
+    expect(projects.getAllByText("Illustrative photo")).toHaveLength(3);
+    expect(projects.getByRole("link", { name: "View project New Manning Market" }).getAttribute("aria-describedby"))
+      .toBe(projects.getByText(/Peliyagoda/).id);
   });
 
   it("renders the original six testimonials and 21 partner logos", () => {

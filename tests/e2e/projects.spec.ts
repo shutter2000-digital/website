@@ -80,18 +80,24 @@ test("filters the responsive portfolio and uses accessible photo galleries", asy
 });
 
 test("opens project and category hashes from the homepage and direct visits", async ({ page }) => {
-  await page.goto("/");
-  const featured = page.getByRole("group", { name: "Featured projects gallery" });
-  await expect(featured.getByRole("link", { name: /Softlogic/ })).toContainText("Retractable gate");
-  await featured.getByRole("link", { name: /One Galle Face/ }).click();
-  await expect(page).toHaveURL("/projects#one-galle-face");
-  const dialog = page.getByRole("dialog", { name: "One Galle Face" });
-  await expect(dialog.getByRole("status")).toHaveText("1 / 2");
-  await page.keyboard.press("Escape");
-  await expect(page.locator("#one-galle-face")).toBeFocused();
+  for (const [id, name, position] of [
+    ["one-galle-face", "One Galle Face", "1 / 2"],
+    ["new-manning-market", "New Manning Market", "1 / 1"],
+    ["cinnamon-life", "Cinnamon Life", "1 / 2"],
+  ]) {
+    await page.goto("/");
+    const tile = page.getByRole("region", { name: "Featured Projects" })
+      .getByRole("link", { name: `View project ${name}` });
+    if (id === "one-galle-face") await tile.press("Enter");
+    else await tile.click();
+    await expect(page).toHaveURL(`/projects#${id}`);
+    const dialog = page.getByRole("dialog", { name });
+    await expect(dialog.getByRole("status")).toHaveText(position);
+    await page.keyboard.press("Escape");
+    await expect(page.locator(`#${id}`)).toBeFocused();
+  }
 
-  await page.goBack();
-  await featured.getByRole("link", { name: /Commercial projects/ }).click();
+  await page.goto("/projects#commercial");
   await expect(page).toHaveURL("/projects#commercial");
   const filters = page.getByRole("group", { name: "Filter projects" });
   await expect(filters.getByRole("button", { name: "Commercial" })).toHaveAttribute("aria-pressed", "true");

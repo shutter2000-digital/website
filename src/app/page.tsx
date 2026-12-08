@@ -7,10 +7,9 @@ import { PartnerLogoSlideshow } from "@/components/home/partner-logo-slideshow";
 import { TestimonialCarousel } from "@/components/home/testimonial-carousel";
 import { TestimonialCard } from "@/components/wireframe/testimonial-card";
 import { testimonials } from "@/content/testimonials";
-import { ScrollGallery } from "@/components/wireframe/scroll-gallery";
-import { MediaSlot } from "@/components/wireframe/media-slot";
 import { QuotePrompt } from "@/components/wireframe/quote-prompt";
 import styles from "@/components/home/home.module.css";
+import featuredStyles from "@/components/home/featured-projects.module.css";
 import productStyles from "@/components/home/product-grid.module.css";
 import { CompanyStatistics } from "@/components/wireframe/company-statistics";
 import {
@@ -139,28 +138,58 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className={`${styles.section} ${styles.shaded}`} aria-labelledby="home-projects-title">
+      <section className={`${styles.section} ${featuredStyles.section}`} aria-labelledby="home-projects-title">
         <div className={styles.container}>
           <h2 id="home-projects-title" className={styles.centeredTitle}>Featured Projects</h2>
         </div>
-        <ScrollGallery className={styles.projectsGallery} label="Featured projects gallery">
-          {featuredProjects.map(({ id, title, work, image }) => (
-            <li key={id}>
-              <Link className={styles.projectLink} href={`/projects#${id}`} prefetch={false} scroll={false}>
-                <MediaSlot
-                  image={image}
-                  label="Project photo"
-                  className={styles.projectMedia}
-                  sizes="(min-width: 62rem) 25vw, (min-width: 48rem) 33vw, (min-width: 36rem) 50vw, 100vw"
-                />
-                <div className={styles.projectCaption}>
-                  <strong>{title}</strong>
-                  <p>{work}</p>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ScrollGallery>
+        <ul className={featuredStyles.grid} role="list">
+          {featuredProjects.map(({ id, title, work, location, image, imagePosition, isIllustrative }) => {
+            const titleWords = title.split(" ");
+            const lastWord = titleWords.pop();
+            const headingId = `featured-${id}-title`;
+            const actionId = `featured-${id}-action`;
+            const detailsId = `featured-${id}-details`;
+            // The wide illustrations are scaled by tile height before being cropped.
+            const imageSizes = isIllustrative
+              ? "(min-width: 72rem) 100vw, 1152px"
+              : "(min-width: 48rem) 33vw, 100vw";
+
+            return (
+              <li key={id}>
+                <Link
+                  className={featuredStyles.tile}
+                  href={`/projects#${id}`}
+                  prefetch={false}
+                  scroll={false}
+                  aria-labelledby={`${actionId} ${headingId}`}
+                  aria-describedby={detailsId}
+                >
+                  <Image
+                    className={featuredStyles.image}
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes={imageSizes}
+                    style={{ objectPosition: imagePosition }}
+                  />
+                  <div className={featuredStyles.copy}>
+                    <span className={featuredStyles.label}>Featured Project</span>
+                    <h3 id={headingId} className={featuredStyles.title}>
+                      {titleWords.join(" ")} <em>{lastWord}</em>
+                    </h3>
+                    <p id={detailsId} className={featuredStyles.details}>
+                      {work}{location && <> <span aria-hidden="true">·</span> {location}</>}
+                      {isIllustrative && <span className={featuredStyles.credit}>Illustrative photo</span>}
+                    </p>
+                    <span id={actionId} className={featuredStyles.action}>
+                      View project <ArrowRight size={14} aria-hidden="true" focusable="false" />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <section className={`${styles.section} ${styles.testimonials}`} aria-labelledby="home-testimonials-title">
