@@ -143,17 +143,12 @@ export default function HomePage() {
           <SectionHeading id="home-projects-title" title="Featured Projects" />
         </div>
         <ul className={featuredStyles.grid} role="list">
-          {featuredProjects.map(({ id, title, work, location, image, imagePosition, isIllustrative }) => {
+          {featuredProjects.map(({ id, title, work, location, image }) => {
             const titleWords = title.split(" ");
             const lastWord = titleWords.pop();
             const headingId = `featured-${id}-title`;
             const actionId = `featured-${id}-action`;
             const detailsId = `featured-${id}-details`;
-            // The wide illustrations are scaled by tile height before being cropped.
-            const imageSizes = isIllustrative
-              ? "(min-width: 72rem) 100vw, 1152px"
-              : "(min-width: 48rem) 33vw, 100vw";
-
             return (
               <li key={id}>
                 <Link
@@ -169,17 +164,15 @@ export default function HomePage() {
                     src={image.src}
                     alt={image.alt}
                     fill
-                    sizes={imageSizes}
-                    style={{ objectPosition: imagePosition }}
+                    sizes="(min-width: 48rem) 33vw, 100vw"
                   />
                   <div className={featuredStyles.copy}>
                     <span className={featuredStyles.label}>Featured Project</span>
                     <h3 id={headingId} className={featuredStyles.title}>
-                      {titleWords.join(" ")} <em>{lastWord}</em>
+                      {titleWords.length > 0 && `${titleWords.join(" ")} `}<em>{lastWord}</em>
                     </h3>
                     <p id={detailsId} className={featuredStyles.details}>
                       {work}{location && <> <span aria-hidden="true">·</span> {location}</>}
-                      {isIllustrative && <span className={featuredStyles.credit}>Illustrative photo</span>}
                     </p>
                     <span id={actionId} className={featuredStyles.action}>
                       View project <ArrowRight size={14} aria-hidden="true" focusable="false" />

@@ -6,25 +6,25 @@
 .topics li { border-top: 1px solid var(--border); padding-top: .75rem; }
 .topics p { margin-top: .4rem; color: var(--muted-foreground); font-size: .9rem; }
 
-.smartAccess > section h2 {
+.feature > section h2 {
   font-family: var(--type-hero-display);
   font-size: clamp(1.75rem, 3.5vw, 3rem);
   font-weight: 400;
   line-height: 1.08;
 }
 
-.smartAccess .introPanel { padding-block: clamp(2rem, 6vw, 5.5rem); }
-.smartAccess .intro { gap: clamp(1.5rem, 4vw, 4rem); }
-.smartAccess .copy p { max-width: 42ch; }
-.smartAccess .introRule { border-top: 1px solid var(--primary); margin-block: 1rem 1.25rem; }
-.smartAccess .topicsPanel { background: var(--smart-access-surface); }
-.smartAccess .topics { gap: clamp(1.25rem, 3vw, 2.5rem); margin-top: 1.5rem; }
-.smartAccess .topics li { border-color: var(--border-subtle); }
+.feature .introPanel { padding-block: clamp(2rem, 6vw, 5.5rem); }
+.feature .intro { gap: clamp(1.5rem, 4vw, 4rem); }
+.feature .copy p { max-width: 42ch; }
+.feature .introRule { border-top: 1px solid var(--primary); margin-block: 1rem 1.25rem; }
+.feature .topicsPanel { background: var(--smart-access-surface); }
+.feature .topics { gap: clamp(1.25rem, 3vw, 2.5rem); margin-top: 1.5rem; }
+.feature .topics li { border-color: var(--border-subtle); }
 .staticPhoto { border: 0; }
 .photoCaption { margin-top: .6rem; color: var(--muted-foreground); font-size: .8rem; }
 
 @media (width >= 48rem) {
   .intro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .smartAccess .intro { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
+  .feature .intro { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
   .topics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

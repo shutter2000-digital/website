@@ -10,7 +10,7 @@ const categories = [
   ["door-accessories", "Door Accessories", ["Locks and latches", "Operating hardware", "Springs and fittings"]],
 ] as const;
 
-test("renders product categories with ordered, responsive option rows", async ({ page }) => {
+test("renders product options in alternating rows with cover photos", async ({ page }) => {
   for (const [slug, title, optionTitles] of categories) {
     await page.goto(`/products/${slug}`);
     const main = page.getByRole("main");
@@ -18,6 +18,13 @@ test("renders product categories with ordered, responsive option rows", async ({
     const headingPhoto = slug === "door-accessories" ? "door-accessories-hardware" : slug;
     await expectPhotoHeading(main.getByRole("region", { name: title, exact: true }), headingPhoto);
     await expect(main.getByRole("heading", { level: 3 })).toHaveText(optionTitles);
+    const optionPhotos = main.locator('article [data-placeholder="false"] img');
+    expect(await optionPhotos.count()).toBeGreaterThanOrEqual(optionTitles.length);
+    await expect(main.locator('article [data-placeholder="true"]')).toHaveCount(0);
+    await expect(main.locator("article figcaption")).toHaveCount(0);
+    await expect(main.locator("article svg.lucide-zoom-in").first()).toBeVisible();
+    await optionPhotos.first().scrollIntoViewIfNeeded();
+    await expect.poll(() => optionPhotos.first().evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
     await expect(main.getByRole("heading", { name: optionTitles.length > 1 ? "Available options" : "Product details" })).toBeVisible();
     await expect(main.getByRole("region").last().getByRole("link")).toHaveAttribute("href", "/contact");
     await expect(main.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Products" }))
@@ -26,9 +33,10 @@ test("renders product categories with ordered, responsive option rows", async ({
     for (const width of [320, 390, 767, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBe(width);
-      for (const [index, row] of (await main.locator("article").all()).entries()) {
-        const copy = (await row.getByRole("heading", { level: 3 }).boundingBox())!;
-        const media = (await row.locator("figure").first().boundingBox())!;
+      const cards = await main.locator("article").all();
+      for (const [index, card] of cards.entries()) {
+        const copy = (await card.getByRole("heading", { level: 3 }).boundingBox())!;
+        const media = (await card.locator("figure").first().boundingBox())!;
         if (width < 768) {
           expect(copy.x).toBeCloseTo(media.x, 0);
           expect(copy.y).toBeLessThan(media.y);
@@ -77,17 +85,13 @@ test("returns the existing 404 for an unknown product slug", async ({ page }) =>
   await expect(page.getByRole("heading", { name: "Page not found", level: 1 })).toBeVisible();
 });
 
-test("keeps the active thumbnail in view and preserves the inline position in a long gallery", async ({ page }) => {
+test("shows only a cover inline and keeps the active dialog thumbnail in view", async ({ page }) => {
   await page.goto("/products/gates");
-  const gallery = page.getByRole("group", { name: "Wicket gates photos" });
-  await expect(gallery.getByRole("status")).toHaveText("1 / 24");
-  await gallery.getByRole("button", { name: /^Next item/ }).press("Enter");
-  await expect(gallery.getByRole("status")).toHaveText("2 / 24");
-  const opener = gallery.getByRole("button", { name: /^Enlarge photo 2 of 24/ });
+  await expect(page.getByRole("group", { name: "Wicket gates photos" })).toHaveCount(0);
+  const opener = page.getByRole("button", { name: /^Enlarge photo 1 of 24/ });
   await opener.press("Enter");
   const dialog = page.getByRole("dialog", { name: "Wicket gates photos" });
-  await expect(dialog.getByRole("status")).toHaveText("2 / 24");
-  await page.keyboard.press("ArrowLeft");
+  await expect(dialog.getByRole("status")).toHaveText("1 / 24");
   await page.keyboard.press("ArrowLeft");
   await expect(dialog.getByRole("status")).toHaveText("24 / 24");
   const last = dialog.getByRole("button", { name: /^Image 24:/ });
@@ -104,7 +108,6 @@ test("keeps the active thumbnail in view and preserves the inline position in a 
   await expect(first).toHaveAttribute("aria-current", "true");
   await page.keyboard.press("Escape");
   await expect(opener).toBeFocused();
-  await expect(gallery.getByRole("status")).toHaveText("2 / 24");
 
   const barrier = page.getByRole("button", { name: /^Enlarge photo 1 of 1.*Vehicle barrier gate/ });
   await barrier.click();
@@ -115,30 +118,15 @@ test("keeps the active thumbnail in view and preserves the inline position in a 
   await expect(barrier).toBeFocused();
 });
 
-test("changes product photos with a native touch swipe", async ({ browser, baseURL }) => {
+test("opens the product gallery and changes photos by touch", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, hasTouch: true, viewport: { width: 390, height: 844 } });
   try {
     await page.goto("/products/fire-resistant-shutters");
-    const gallery = page.getByRole("group", { name: "Fire-resistant shutters photos" });
-    const track = gallery.getByRole("list");
-    await track.scrollIntoViewIfNeeded();
-    const bounds = (await track.boundingBox())!;
-    const session = await page.context().newCDPSession(page);
-    const x = Math.round(bounds.x + bounds.width * .9);
-    const y = Math.round(bounds.y + bounds.height / 2);
-    const distance = Math.round(bounds.width * .85);
-    await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
-    for (let step = 1; step <= 12; step++) {
-      await session.send("Input.dispatchTouchEvent", {
-        type: "touchMove", touchPoints: [{ x: x - distance * step / 12, y }],
-      });
-      await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => done())));
-    }
-    await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-    await expect(gallery.getByRole("status")).toHaveText("2 / 2");
-    const opener = gallery.getByRole("button", { name: /Installed fire-resistant shutter/ });
+    const opener = page.getByRole("button", { name: /Shutter installation in progress/ });
     await opener.tap();
     const dialog = page.getByRole("dialog");
+    await expect(dialog.getByRole("status")).toHaveText("1 / 2");
+    await dialog.getByRole("button", { name: "Next image" }).tap();
     await expect(dialog.getByRole("status")).toHaveText("2 / 2");
     await dialog.getByRole("button", { name: "Close" }).tap();
     await expect(opener).toBeFocused();

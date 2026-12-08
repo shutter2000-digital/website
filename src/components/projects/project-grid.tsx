@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Expand } from "lucide-react";
+import { ZoomIn } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { projectCategories, type Project, type ProjectFilter } from "@/content/projects";
 import { MediaSlot } from "@/components/wireframe/media-slot";
@@ -49,7 +49,7 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
         resetPreview();
         setActive(undefined);
         setCardRequest(undefined);
-        setView({ filter: category, limit: pageSize });
+        setView({ filter: filterProjects(projects, category).length ? category : "all", limit: pageSize });
         filterGroup.current?.scrollIntoView?.({ block: "nearest" });
         return;
       }
@@ -105,7 +105,7 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
     <section className={`${layout.panel} ${styles.index}`} aria-label="Project portfolio">
       <div className={layout.container}>
         <div ref={filterGroup} className={styles.filters} role="group" aria-label="Filter projects">
-          {filters.map((category) => (
+          {filters.filter((category) => category === "all" || projects.some((project) => project.category === category)).map((category) => (
             <Button
               key={category}
               aria-pressed={filter === category}
@@ -143,12 +143,14 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
                     setActive({ project, opener: event.currentTarget, index: startIndex });
                   }}
                 >
-                  <MediaSlot
-                    image={photo.image}
-                    label={`Photo placeholder · ${photo.caption}`}
-                    className={styles.cover}
-                    sizes="(min-width: 70rem) 31rem, (min-width: 48rem) 45vw, 92vw"
-                  />
+                  <span className={styles.photo}>
+                    <MediaSlot
+                      image={photo.image}
+                      className={styles.cover}
+                      sizes="(min-width: 70rem) 31rem, (min-width: 48rem) 45vw, 92vw"
+                    />
+                    <ZoomIn className={styles.view} size={22} aria-hidden="true" focusable="false" />
+                  </span>
                   <span className={styles.details}>
                     <span className={styles.caption}>
                       <strong id={`${project.id}-title`}>{project.title}</strong>
@@ -156,7 +158,6 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
                         {project.work}{project.location && ` · ${project.location}`}
                       </span>
                     </span>
-                    <span className={styles.view}><Expand size={16} aria-hidden="true" focusable="false" /></span>
                   </span>
                 </button>
               </li>

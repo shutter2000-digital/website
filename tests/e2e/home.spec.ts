@@ -101,13 +101,14 @@ test("shows the featured projects heading and three dark photo tiles on a white 
   await expect(heading).toBeVisible();
   expect((await heading.boundingBox())!.height).toBeGreaterThan(16);
   await expect(featured).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(titles).toHaveText(["One Galle Face", "New Manning Market", "Cinnamon Life"]);
+  await expect(titles).toHaveText(["Cinnamon Life", "One Galle Face", "Softlogic"]);
   await expect(tiles).toHaveCount(3);
   await expect(featured.getByRole("button")).toHaveCount(0);
   await expect(featured.getByRole("status")).toHaveCount(0);
-  await expect(featured.getByText("Illustrative photo")).toHaveCount(3);
-  await expect(featured.getByText("Roller shutter door", { exact: false })).toHaveCount(3);
-  await expect(featured.getByText(/Peliyagoda/)).toBeVisible();
+  await expect(featured.getByText("Illustrative photo")).toHaveCount(0);
+  await expect(featured.getByText("Roller shutter door", { exact: true })).toHaveCount(2);
+  await expect(featured.getByText("Retractable gate", { exact: true })).toBeVisible();
+  await expect(tiles.first().locator("img")).toHaveAttribute("src", /cinnamon-life-shutter\.webp/);
   await expect(titles.first()).toHaveCSS("font-family", /Cormorant Garamond/);
   await expect(titles.first()).toHaveCSS("color", "rgb(255, 255, 255)");
   await expect(titles.first().locator("em")).toHaveCSS("font-style", "italic");
@@ -115,6 +116,7 @@ test("shows the featured projects heading and three dark photo tiles on a white 
     await tile.scrollIntoViewIfNeeded();
     await expect(tile).toHaveCSS("background-color", "rgb(17, 17, 17)");
     const image = tile.locator("img");
+    await expect(image).toHaveAttribute("src", /%2Fimages%2Fprojects%2F/);
     await expect.poll(() => image.evaluate((photo: HTMLImageElement) => photo.complete && photo.naturalWidth > 0)).toBe(true);
     await expect(image).toHaveCSS("object-fit", "cover");
     await expect(image).toHaveCSS("transition-duration", "0s");

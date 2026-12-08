@@ -27,9 +27,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   const { id, title, summary, heading, description, action, media, topics, enquiry } = service;
   const samples = action.type === "samples" ? action.heading : undefined;
+  const hasFeatureLayout = id === "smart-mobile-access" || action.type === "repair";
 
   return (
-    <div className={id === "smart-mobile-access" ? `${layout.page} ${styles.smartAccess}` : layout.page}>
+    <div className={hasFeatureLayout ? `${layout.page} ${styles.feature}` : layout.page}>
       <PageMasthead
         title={title}
         description={summary}

@@ -14,7 +14,7 @@ const projects = Object.entries(categories).flatMap(([category, count]) =>
     title: `${category} example ${index + 1}`,
     category: category as Project["category"],
     work: "Synthetic installation",
-    photos: [{ caption: "Installation overview" }],
+    photos: [{ caption: "Installation overview", image: { src: "/synthetic-project.webp", alt: "Synthetic fixture" } }],
   })),
 );
 
