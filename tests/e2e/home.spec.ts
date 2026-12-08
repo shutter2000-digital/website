@@ -291,19 +291,45 @@ test("shows a static grid of all partner logos with reduced motion", async ({ pa
   expect((await logos.last().boundingBox())!.y).toBeGreaterThan((await logos.first().boundingBox())!.y);
 });
 
+test("uses the same centered style for the five homepage section headings", async ({ page }) => {
+  await page.goto("/");
+
+  const main = page.getByRole("main");
+  const headingNames = [
+    "What we do",
+    "What we offer",
+    "Featured Projects",
+    "What customers say",
+    "Partners we’ve worked with",
+  ];
+  const reference = main.getByRole("heading", { level: 2, name: "What we offer", exact: true });
+  await expect(reference).toHaveCSS("font-family", /^Georgia,/);
+  await expect(reference).toHaveCSS("font-weight", "400");
+  const font = await reference.evaluate((element) => getComputedStyle(element).font);
+
+  for (const name of headingNames) {
+    const heading = main.getByRole("heading", { level: 2, name, exact: true });
+    await expect(heading).toBeVisible();
+    await expect(heading).toHaveCSS("text-align", "center");
+    await expect(heading).toHaveCSS("text-transform", "none");
+    await expect(heading).toHaveCSS("font", font);
+    const emphasis = heading.locator("em");
+    await expect(emphasis).toHaveText(name.split(" ").at(-1)!);
+    await expect(emphasis).toHaveCSS("font-style", "italic");
+    expect(await heading.evaluate((element) => getComputedStyle(element, "::after").height)).toBe("2px");
+  }
+});
+
 test("fits the featured project tiles, testimonial cards, and logo slideshow without page overflow", async ({ page }) => {
   await page.goto("/");
 
   const projects = page.getByRole("region", { name: "Featured Projects" }).getByRole("list");
   const testimonialSection = page.getByRole("region", { name: "What customers say" });
   const testimonials = testimonialSection.getByRole("list", { name: "Customer testimonials" });
-  const title = testimonialSection.getByRole("heading", { name: "What customers say" });
   const more = testimonialSection.getByRole("link", { name: "View more testimonials" });
   const firstTestimonial = testimonials.getByRole("listitem").first().locator("figure");
   const author = firstTestimonial.locator("figcaption");
   const partnerTrack = page.locator("#partner-logo-track");
-  await expect(title).toHaveCSS("text-align", "center");
-  await expect(title).toHaveCSS("font-family", /^Georgia,/);
   await expect(testimonialSection).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await expect(testimonialSection).toHaveCSS("background-image", "none");
   await expect(firstTestimonial).toHaveCSS("text-align", "center");
