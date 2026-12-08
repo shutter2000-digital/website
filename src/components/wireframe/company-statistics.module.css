@@ -1,6 +1,8 @@
 .section {
-  padding-block: clamp(1.75rem, 4vw, 3.5rem);
+  --interior-width: 64rem;
+  padding-block: clamp(.875rem, 2vw, 1.75rem);
   border-block-end: 1px solid var(--border-subtle);
+  background: var(--statistics-background);
   color: var(--foreground);
   font-family: Inter, Arial, sans-serif;
   text-align: center;
@@ -16,7 +18,7 @@
   flex-direction: column-reverse;
   justify-content: flex-end;
   gap: .5rem;
-  padding: .875rem .5rem;
+  padding: .625rem .5rem;
 }
 
 .statistic dt {
@@ -31,18 +33,11 @@
 
 .statistic dd {
   font-family: var(--type-hero-display);
-  font-size: clamp(2.375rem, 5vw, 4.25rem);
+  font-size: clamp(2.375rem, 5vw, 3.75rem);
   font-weight: 400;
   font-variant-numeric: lining-nums tabular-nums;
   line-height: 1;
   letter-spacing: -.035em;
-}
-
-.source {
-  margin-block-start: 1rem;
-  color: var(--muted-foreground);
-  font-size: .8125rem;
-  line-height: 1.5;
 }
 
 @media (width < 48rem) {

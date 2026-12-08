@@ -96,6 +96,7 @@
     --breadcrumb-photo-background: rgb(0 0 0 / .32);
     --breadcrumb-photo-foreground: var(--palette-gray-200);
     --smart-access-surface: var(--palette-paper);
+    --statistics-background: color-mix(in srgb, var(--palette-brand-red) 4%, var(--palette-paper));
     --control-border: var(--palette-gray-700);
     --control-disabled: var(--palette-gray-50);
     --control-disabled-foreground: var(--palette-gray-700);
