@@ -53,7 +53,7 @@ export default function HomePage() {
         <div className={styles.heroCopy}>
           <p className={styles.heroEyebrow}>{hero.eyebrow}</p>
           <h1 id="hero-title">{hero.titleLines[0]} <span>{hero.titleLines[1]}</span></h1>
-          <p>{hero.description}</p>
+          {hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <div className={styles.heroActions}>
             <ButtonLink variant="primary" href="/contact">Get a Quote</ButtonLink>
             <Link className={styles.heroProjectsLink} href="/projects">

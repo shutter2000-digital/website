@@ -10,7 +10,8 @@ test("shows the full-bleed hero photograph and keeps its actions keyboard access
 
   await expect(hero.getByRole("paragraph")).toHaveText([
     "Shutter 2000 Plus",
-    "Shutter 2000 Plus manufactures and supplies roller doors, shutters, gates, and door accessories for homes, businesses, and industrial sites.",
+    "We manufacture and supply roller doors, roller shutters, automatic and retractable gates, fire-resistant shutters, and door accessories for homes, businesses, and industrial sites in Sri Lanka and abroad.",
+    "We use Australian technology (ATA) in our roller doors and offer smart gate controllers that let you open and close your gate from a mobile app.",
   ]);
   await expect(image).toHaveAttribute("src", /norfolk-homepage-hero\.png/);
   await image.evaluate((element: HTMLImageElement) => element.decode());
