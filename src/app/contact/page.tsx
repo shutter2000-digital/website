@@ -1,63 +1,69 @@
-import { Button } from "@/components/ui/button";
-import { FieldLabel, Input, Textarea } from "@/components/ui/field";
+import { ButtonLink } from "@/components/ui/button";
 import type { Metadata } from "next";
-import { MediaSlot } from "@/components/wireframe/media-slot";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { PageMasthead } from "@/components/wireframe/page-masthead";
 import layout from "@/components/wireframe/interior.module.css";
-import { contactContent, enquiryFields } from "@/content/contact";
+import { contactContent } from "@/content/contact";
+import { EnquiryPreview } from "./enquiry-preview";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = { title: contactContent.title, description: contactContent.summary };
 
 export default function ContactPage() {
-  const { title, summary, company, address, officePhones, email, formStatus, showroom } = contactContent;
+  const { title, summary, introduction, company, address, officePhones, email, showroom } = contactContent;
 
   return (
     <div className={layout.page}>
       <PageMasthead title={title} description={summary} image="/images/headings/contact.webp" />
-      <div className={layout.panel}>
+      <div className={`${layout.panel} ${styles.contactPanel}`}>
         <div className={`${layout.container} ${layout.row} ${styles.contactRow}`}>
           <section aria-labelledby="contact-details">
-            <h2 id="contact-details">Call us</h2>
+            <h2 id="contact-details">Contact us</h2>
+            <p className={styles.detailsIntro}>{introduction}</p>
             <dl className={styles.details}>
-              <dt>Address</dt>
-              <dd>{[company, ...address].join(", ")}</dd>
-              <dt>Phone</dt>
-              <dd>
-                <ul>
-                  {officePhones.map((phone) => <li key={phone}><a href={`tel:${phone.replaceAll(" ", "")}`}>{phone}</a></li>)}
-                </ul>
-              </dd>
-              <dt>E-mail</dt>
-              <dd><a href={`mailto:${email}`}>{email}</a></dd>
+              <div>
+                <dt><MapPin aria-hidden="true" focusable="false" /> Address</dt>
+                <dd>
+                  <strong>{company}</strong>
+                  <span>{address.join(", ")}</span>
+                </dd>
+              </div>
+              <div>
+                <dt><Phone aria-hidden="true" focusable="false" /> Phone</dt>
+                <dd>
+                  <ul>
+                    {officePhones.map((phone) => <li key={phone}><a href={`tel:${phone.replaceAll(" ", "")}`}>{phone}</a></li>)}
+                  </ul>
+                </dd>
+              </div>
+              <div className={styles.emailDetail}>
+                <dt><Mail aria-hidden="true" focusable="false" /> E-mail</dt>
+                <dd><a href={`mailto:${email}`}>{email}</a></dd>
+              </div>
             </dl>
           </section>
-          <section id="contact-form" aria-labelledby="contact-enquiry" tabIndex={-1}>
+          <section id="contact-form" className={styles.enquiry} aria-labelledby="contact-enquiry" tabIndex={-1}>
             <h2 id="contact-enquiry">Get in touch with us</h2>
-            <div className={styles.enquiry}>
-              <p>{formStatus}</p>
-              <div className={styles.fields} role="group" aria-label="Enquiry fields">
-                {enquiryFields.map(({ id, label, type, required }) => (
-                  <FieldLabel key={id} className={type === "textarea" ? styles.wide : undefined}>
-                    <span>{label}{required && <span aria-hidden="true"> *</span>}</span>
-                    {type === "textarea" ? <Textarea disabled />
-                      : <Input type={type} disabled />}
-                  </FieldLabel>
-                ))}
-              </div>
-              <Button disabled>Send message</Button>
-            </div>
+            <EnquiryPreview />
           </section>
         </div>
       </div>
-      <section className={`${layout.panel} ${layout.shaded}`} aria-labelledby="showroom-title">
+      <section className={`${layout.panel} ${styles.showroomPanel}`} aria-labelledby="showroom-title">
         <div className={`${layout.container} ${layout.row} ${styles.showroom}`}>
           <div className={styles.location}>
             <h2 id="showroom-title">{showroom.title}</h2>
             <p>{showroom.address}</p>
-            <Button disabled>Open in Google Maps</Button>
+            <ButtonLink href={showroom.mapsUrl} target="_blank" rel="noopener" variant="primary" className={styles.action}>
+              Open in Google Maps <ArrowRight aria-hidden="true" focusable="false" size={16} />
+            </ButtonLink>
           </div>
-          <MediaSlot label={showroom.map} sizes="(min-width: 80rem) 41rem, (min-width: 48rem) 54vw, 92vw" exposePlaceholder />
+          <iframe
+            className={styles.map}
+            title="Shutter 2000 Plus showroom map"
+            src={showroom.mapEmbedUrl}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+          />
         </div>
       </section>
     </div>

@@ -68,9 +68,13 @@ The Smart Access detail uses Georgia display headings, the `smart-access-surface
 ## Components and accessibility
 
 - Use [Button and ButtonLink](../../src/components/ui/button.tsx) for working and navigational actions respectively. Use `primary` for the main action and `outline` for a supporting action. Use `size="icon"` for square outlined icon buttons and `gallery` for scroll-gallery controls. Use native `disabled` and `aria-pressed` as appropriate. Preserve native links for fragment jumps.
-- Use [Input, Textarea, FieldLabel, FieldHint, and FieldError](../../src/components/ui/field.tsx) for fields. Associate labels through nesting or `htmlFor` and an ID. Set `aria-invalid` when validation fails and associate hints and errors with `aria-describedby`. Contact remains a disabled, non-submitting preview.
+- Use [Input, Textarea, FieldLabel, FieldHint, and FieldError](../../src/components/ui/field.tsx) for fields. Associate labels through nesting or `htmlFor` and an ID. Set `aria-invalid` when validation fails and associate hints and errors with `aria-describedby`. Contact accepts sample values in a non-submitting preview.
 - Pair status colors with text. Keep keyboard focus visible on each surface, preserve focus when closing the viewer or navigation, and use named Lucide imports with inherited color. Decorative SVGs use `aria-hidden="true"` and `focusable="false"`. Icon-only controls need accessible names.
 - Keep native disclosures, the photo viewer, and scroll galleries in their current components. Shadcn token names make future adoption possible. Review one component and its dependencies when a specific interaction warrants it.
+
+### Contact Us
+
+Keep the photo masthead, contact details and enquiry columns, showroom, and footer in that order. Use Cormorant Garamond for section headings, Space Mono for contact detail labels and actions, and Inter for detail values, form labels, and the preview notice. Keep contact information unboxed. Follow the introduction with ruled address and phone groups that sit side by side when space allows, then a full-width email group. Place the enquiry heading, preview notice, fields, and action inside one square muted panel with white fields. Send message uses pale brand red while required details are missing or invalid and solid primary red when ready. The preview never submits data. The contact information uses a short, paraphrased service introduction from the [existing Contact Us page](https://www.shutter2000.com/contact-roller-door-repair-and-services). Keep the active Google Maps link in the shared square primary style. The dark showroom pairs the address and directions link with a titled, lazy-loaded Google map. The directions link opens in a new tab and remains available if the embed cannot load. The contact and showroom columns stack below `48rem`, and the enquiry fields use one column below `36rem`.
 
 ## Change and verify the theme
 

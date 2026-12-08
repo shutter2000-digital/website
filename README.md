@@ -4,7 +4,7 @@ Independent Next.js + TypeScript website modernization prototype for Shutter 200
 
 ## Status
 
-The development preview includes the Final Wireframe homepage, About Us, Projects, Testimonials, Contact Us, three service detail pages, and six product detail pages. The homepage's **What we do** and **What we offer** sections serve as directories. The footer and Contact Us use the archived office details. The Contact Us form, showroom directions, and dedicated repair call controls stay disabled in the preview. Confirm current claims, remaining media, and live publication through the adoption review.
+The development preview includes the Final Wireframe homepage, About Us, Projects, Testimonials, Contact Us, three service detail pages, and six product detail pages. The homepage's **What we do** and **What we offer** sections serve as directories. The footer and Contact Us use the archived office details. The Contact Us form is a local-only demo that does not send or save messages. Dedicated repair call controls stay disabled in the preview. The showroom displays a Google map and directions link. Confirm current claims, remaining media, and live publication through the adoption review.
 
 ## Structure
 

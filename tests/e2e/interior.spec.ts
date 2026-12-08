@@ -40,27 +40,60 @@ test("renders About Us in order with shared statistics and a working breadcrumb"
   await expect(page).toHaveURL("/");
 });
 
-test("renders the Contact layout and its disabled preview controls", async ({ page }) => {
+test("renders the Contact layout and updates the local enquiry action", async ({ page }) => {
+  await page.route("https://www.google.com/maps?**", (route) => route.fulfill({ body: "Map preview" }));
   await page.goto("/contact");
   const main = page.getByRole("main");
   const fields = main.getByRole("group", { name: "Enquiry fields" });
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Contact Us");
-  await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Call us", "Get in touch with us", "Visit our showroom"]);
+  await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Contact us", "Get in touch with us", "Visit our showroom"]);
+  await expect(main.getByRole("heading", { level: 2, name: "Get in touch with us" })).toHaveCSS("font-family", /Cormorant Garamond/);
   await expect(main.locator("section").last()).toHaveAccessibleName("Visit our showroom");
   await expect(main.locator("dt")).toHaveText(["Address", "Phone", "E-mail"]);
-  const detailsSection = main.getByRole("region", { name: "Call us" });
+  const detailsHeading = page.getByRole("heading", { level: 2, name: "Contact us", exact: true });
+  const detailsSection = main.getByRole("region", { name: "Contact us", exact: true }).filter({ has: detailsHeading });
   await expect(detailsSection.getByText(/No\. 12, Kawdana Broadway/)).toBeVisible();
   await expect(detailsSection.locator('a[href^="tel:"]')).toHaveCount(4);
   await expect(detailsSection.getByRole("link", { name: "customercare@shutter2000plus.com" }))
     .toHaveAttribute("href", "mailto:customercare@shutter2000plus.com");
   await expect(fields.getByRole("textbox")).toHaveCount(5);
+  await expect(fields.getByText("Phone Number", { exact: true })).toHaveCSS("font-family", /Inter/);
   for (const [index, label] of ["Name", "E-mail", "Phone Number", "Subject", "Message"].entries()) {
     const field = fields.getByRole("textbox").nth(index);
     await expect(field).toHaveAccessibleName(label);
-    await expect(field).toBeDisabled();
+    await expect(field).toBeEditable();
   }
-  await expect(main.getByRole("button", { name: "Send message" })).toBeDisabled();
-  await expect(main.getByRole("button", { name: "Open in Google Maps" })).toBeDisabled();
+  const send = main.getByRole("button", { name: "Send message" });
+  const name = fields.getByRole("textbox", { name: "Name", exact: true });
+  const email = fields.getByRole("textbox", { name: "E-mail" });
+  const subject = fields.getByRole("textbox", { name: "Subject" });
+  await expect(send).toBeDisabled();
+  await expect(send).toHaveCSS("background-color", "rgb(252, 236, 237)");
+  await name.fill("Preview Visitor");
+  await email.fill("not-an-email");
+  await subject.fill("Sample enquiry");
+  await expect(send).toBeDisabled();
+  await email.fill("visitor@example.com");
+  await expect(send).toBeEnabled();
+  await expect(send).toHaveCSS("background-color", "rgb(220, 26, 34)");
+  await send.click();
+  await expect(main.getByRole("status")).toHaveText("Preview complete. No message was sent.");
+  await expect(page).toHaveURL("/contact");
+  await subject.fill("   ");
+  await expect(send).toBeDisabled();
+  const directions = main.getByRole("link", { name: "Open in Google Maps" });
+  await expect(directions).toHaveCSS("background-color", "rgb(220, 26, 34)");
+  const map = main.getByTitle("Shutter 2000 Plus showroom map");
+  await expect(directions).toHaveAttribute("href", /!3d6\.8435863!4d79\.8737727/);
+  await expect(directions).toHaveAttribute("target", "_blank");
+  await expect(directions).toHaveAttribute("rel", "noopener");
+  await page.context().route("https://www.google.com/maps/place/**", (route) => route.fulfill({ body: "Directions preview" }));
+  const [directionsTab] = await Promise.all([page.waitForEvent("popup"), directions.click()]);
+  await expect(directionsTab).toHaveURL(/!3d6\.8435863!4d79\.8737727/);
+  await expect(page).toHaveURL("/contact");
+  await directionsTab.close();
+  await expect(map).toHaveAttribute("src", /q=6\.8435863%2C79\.8737727/);
+  await expect(map).toHaveAttribute("loading", "lazy");
   await expect(main.locator("form")).toHaveCount(0);
 
   for (const width of [320, 390, 575, 576, 767, 768, 1440]) {
@@ -68,13 +101,20 @@ test("renders the Contact layout and its disabled preview controls", async ({ pa
     expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBe(width);
     expect(await fields.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length))
       .toBe(width < 576 ? 1 : 2);
-    const details = await main.getByRole("heading", { name: "Call us" }).boundingBox();
-    const enquiry = await main.getByRole("heading", { name: "Get in touch with us" }).boundingBox();
+    const details = await detailsHeading.boundingBox();
+    const enquiry = await main.getByRole("region", { name: "Get in touch with us" }).boundingBox();
     const showroom = await main.getByRole("heading", { name: "Visit our showroom" }).boundingBox();
-    const map = await main.getByRole("img", { name: "Showroom map placeholder" }).boundingBox();
+    const mapBox = await map.boundingBox();
     expect(enquiry!.x > details!.x).toBe(width >= 768);
-    expect(map!.x > showroom!.x).toBe(width >= 768);
+    expect(mapBox!.x > showroom!.x).toBe(width >= 768);
   }
+
+  const address = detailsSection.getByText("Address", { exact: true });
+  const phone = detailsSection.getByText("Phone", { exact: true });
+  expect((await phone.boundingBox())!.x).toBeGreaterThan((await address.boundingBox())!.x);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect((await phone.boundingBox())!.y).toBeGreaterThan((await address.boundingBox())!.y);
+  expect((await phone.boundingBox())!.x).toBe((await address.boundingBox())!.x);
 });
 
 test("opens Testimonials from the homepage and Company footer and lays out the review cards", async ({ page }) => {

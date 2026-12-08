@@ -5,7 +5,7 @@ Shutter 2000 Plus agreed that the team could prepare a website proposal based on
 ## Prototype scope
 
 - Demonstrate responsive navigation, company information, six product categories, three services, and a project gallery. Evaluate how people find a product, reach repair guidance, and start a quote.
-- Design the quote journey for synthetic input. The current preview has disabled Contact submission, showroom directions, and repair dialing. WEB-011 covers the simulated submission and validation. [WEB-011]
+- Design the quote journey for synthetic input. The current preview demonstrates Contact button readiness locally without submission. Repair dialing remains disabled. WEB-011 covers the simulated submission and validation. [WEB-011]
 - Keep live enquiries, storage and delivery, search indexing, deployment, and domain changes outside the proposal scope. Keep the preview’s `noindex` and `nofollow` controls and crawler disallow rule. [Website design baseline]
 
 ## Evidence from the previous site
@@ -34,7 +34,7 @@ Carry unresolved publication questions into WEB-017. If the company chooses to a
 
 ### Restored content and open decisions
 
-The preview uses the archived company profile, Vision and Mission, dated figures with a visible archive label, product and service descriptions, and identifiable project names. The footer and Contact Us use the office details from the earlier footer. The repair hotline is displayed as text in the footer. The Contact form, directions, and dedicated repair call controls remain disabled.
+The preview uses the archived company profile, Vision and Mission, dated figures with a visible archive label, product and service descriptions, and identifiable project names. The footer and Contact Us use the office details from the earlier footer. The repair hotline is displayed as text in the footer. The Contact form is a local demo and dedicated repair call controls remain disabled. The showroom uses the supplied Google Maps location.
 
 The walkthrough still needs to confirm current figures, the company-name notice, supplier terminology and availability, ratings and safety specifications, warranty terms, additional phone and email destinations, showroom coordinates, and project media permissions. The preview omits unsubstantiated ratings and guarantees. [WEB-017]
 
