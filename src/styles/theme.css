@@ -1,5 +1,12 @@
 @import "../components/layout/site-footer.css";
 
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond-latin.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
 @layer theme {
   :root {
     --palette-white: #fff;
@@ -33,7 +40,10 @@
     --foreground: var(--palette-gray-900);
     --card: var(--palette-white);
     --card-foreground: var(--palette-gray-900);
-    --product-card-foreground: var(--palette-gray-950);
+    --product-card-foreground: var(--palette-white);
+    --product-card-background: var(--palette-gray-950);
+    --product-card-label-background: var(--palette-brand-red-dark);
+    --product-card-scrim: rgb(0 0 0 / .45);
     --testimonial-card-background: rgb(239 229 230 / .85);
     --testimonial-card-highlight: rgb(245 236 237 / .74);
     --services-background: var(--background);
@@ -111,6 +121,7 @@
     --type-site: Arial, sans-serif;
     --type-header-nav: Inter, Arial, sans-serif;
     --type-hero-display: Georgia, serif;
+    --type-editorial-display: "Cormorant Garamond", Georgia, serif;
     --type-mono: "Space Mono", "Courier New", monospace;
     --type-heading-1: clamp(1.85rem, 4.4vw, 3rem);
     --type-heading-2: clamp(1.25rem, 2.9vw, 1.8rem);
