@@ -19,7 +19,8 @@ The preview uses a light public theme and a distinct review shell. The design sy
 | `services-background`, `services-foreground`, `services-muted-foreground`, `services-divider`, `services-hover` | White homepage service directory, dark headings, muted copy, subtle dividers, and light gray card highlight |
 | `quote-background`, `quote-foreground`, `quote-scrim` | Quote banner fallback surface, text and focus outline, and contrast over the image |
 | `featured-project-tile-background`, `featured-project-tile-foreground`, `featured-project-tile-scrim` | Featured project tile fallback, white copy and focus outline, and dark photo overlay |
-| `photo-heading-background`, `photo-heading-foreground`, `photo-heading-scrim` | Photo heading fallback surface, white text and focus rings, and the dark gradient |
+| `photo-heading-background`, `photo-heading-foreground`, `photo-heading-scrim` | Photo heading fallback surface, white text, and the dark gradient |
+| `breadcrumb-photo-background`, `breadcrumb-photo-foreground` | Translucent black breadcrumb strip and muted light links over the masthead photo |
 | Header, masthead, popover, preview, skip-link, media, viewer, and footer roles | Surfaces and content with independent visual requirements |
 | `success`, `warning`, `info`, `destructive` and their foregrounds | Labeled feedback states |
 
@@ -42,7 +43,9 @@ Home and About Us share a statistics strip on the muted surface. Use the Georgia
 
 The figures count up together once over 900 ms when the grid first enters the viewport. Show the final values immediately with reduced motion or JavaScript disabled. Assistive technology always gets the final values.
 
-Page photo headings use Georgia over a full-width decorative image with a dark gradient. Keep the heading, summary, and breadcrumb as HTML. The masthead preloads its image and uses an `h1`. The two homepage directories use text headings.
+Page photo headings use Georgia over a full-width decorative image with a dark gradient. The masthead preloads its image and uses an `h1`. The two homepage directories use text headings.
+
+Place the breadcrumb directly below the summary in a thin, full-width strip using 32% black over the bottom edge of the masthead photo. Leave `0.25rem` of padding beneath the trail inside the strip for its keyboard focus outline. On the text-only Testimonials page, the trail shares the plain masthead surface. Align the heading, summary, and first breadcrumb link at a shared left inset of `clamp(var(--site-gutter), 12.5vw - 3rem, 6rem)`. Use uppercase Space Mono, subdued slash separators, and a `1.75rem` minimum link height. Let long trails wrap with their separators. Use an ordered list in a named navigation landmark and mark the final item as the current page. Use white for the current page and keyboard focus outline over the photo and the main text color on the plain masthead.
 
 The Projects portfolio uses the shared photo masthead and Georgia card titles. The gallery shifts to staggered columns with landscape and square covers at `48rem`. Card captions use the standard border, brand red for hover and keyboard focus, and the shared focus outline.
 
@@ -58,7 +61,7 @@ Homepage testimonial cards use a translucent blush surface and Space Mono byline
 
 The full-width strip displays the 21 approved partner marks from the earlier prototype. It loops right to left in two minutes with faded edges and exposes one list to assistive technology. With reduced motion it displays a static grid.
 
-Public pages other than Contact Us close with the shared full-width quote banner. Use a decorative roller-door image and a scrim with a light Cormorant Garamond heading and Inter supporting copy where supplied. On Home, About Us, and the product pages, introduce **Let’s bring your plans to life together.** with the uppercase Space Mono label **Begin your project**. Set *together.* on its own italic line and place a thin rule below it before the supporting copy. Use a red primary action with an uppercase Space Mono label, a Lucide arrow, and a white keyboard focus outline. Keep the existing project, testimonial, and service enquiry labels. The action opens Contact Us, where the showroom section leads directly into the footer. [Cormorant Garamond font license](../../public/fonts/OFL-cormorant-garamond.txt)
+Public pages other than Contact Us close with the shared full-width quote banner. Use a decorative roller-door image and scrim, an uppercase Space Mono label above a light Cormorant Garamond heading, and a short Inter paragraph. Set the last phrase of the heading on its own italic line and place a thin rule below it. Home and About Us share **Begin your project** and **Let’s bring your plans to life together.** Product details, service details, Projects, and Testimonials each use copy and an action label specific to the page. Use a red primary action with an uppercase Space Mono label, a Lucide arrow, and a white keyboard focus outline. Every action opens Contact Us, where the showroom section leads directly into the footer. [Cormorant Garamond font license](../../public/fonts/OFL-cormorant-garamond.txt)
 
 The Smart Access detail uses Georgia display headings, the `smart-access-surface` paper background for the feature topics, and the primary red compatibility action. Its illustrative `16:10` introduction photo uses a static figure with a caption. From 768 px, the image sits to the right of the introduction in the wider column. On narrower screens the introduction and action come first.
 

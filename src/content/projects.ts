@@ -70,5 +70,11 @@ export const featuredProjects = featuredProjectIllustrations.map(({ id, src, pos
 export const projectPortfolio = {
   title: "Projects",
   summary: "Selected roller door, shutter, and gate work for homes and businesses.",
-  quote: { title: "Planning a similar project?", label: "Get a quote" },
+  quote: {
+    eyebrow: "Project enquiries",
+    title: "Planning a",
+    titleEmphasis: "similar project?",
+    description: "Tell us which installation caught your eye and what you’d like to use from it. Share how your space will be used and any differences in the opening or access.",
+    label: "Discuss your project",
+  },
 };

@@ -93,6 +93,8 @@
     --photo-heading-background: var(--palette-gray-900);
     --photo-heading-foreground: var(--palette-white);
     --photo-heading-scrim: rgb(0 0 0 / .76);
+    --breadcrumb-photo-background: rgb(0 0 0 / .32);
+    --breadcrumb-photo-foreground: var(--palette-gray-200);
     --smart-access-surface: var(--palette-paper);
     --control-border: var(--palette-gray-700);
     --control-disabled: var(--palette-gray-50);

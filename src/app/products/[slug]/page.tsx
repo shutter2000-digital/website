@@ -4,7 +4,6 @@ import { CaptionedGallery } from "@/components/wireframe/captioned-gallery";
 import { PageMasthead } from "@/components/wireframe/page-masthead";
 import { QuotePrompt } from "@/components/wireframe/quote-prompt";
 import layout from "@/components/wireframe/interior.module.css";
-import { companyQuote } from "@/content/company-content";
 import { findProduct, productPreviewNote } from "@/content/products";
 import { products } from "@/content/site-navigation";
 import styles from "./product.module.css";
@@ -55,7 +54,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           ))}
         </div>
       </section>
-      <QuotePrompt {...companyQuote} href="/contact" />
+      <QuotePrompt {...product.quote} href="/contact" />
     </div>
   );
 }
