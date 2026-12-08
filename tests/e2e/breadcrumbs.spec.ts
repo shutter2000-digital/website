@@ -15,7 +15,6 @@ const viewports = [[320, 16], [390, 16], [768, 48], [1024, 80], [1440, 96]] as c
 for (const interiorPage of interiorPages) {
   const { href, title } = interiorPage;
   const directory = "directory" in interiorPage ? interiorPage.directory : undefined;
-  const hasPhoto = href !== "/testimonials";
 
   test(`${href} keeps a compact breadcrumb at the foot of the masthead`, async ({ page }) => {
     await page.goto(href);
@@ -38,7 +37,7 @@ for (const interiorPage of interiorPages) {
     await expect(current).toHaveAttribute("aria-current", "page");
     await expect(trail.getByRole("link", { name: title, exact: true })).toHaveCount(0);
     await expect(trail.locator('[aria-hidden="true"]')).toHaveCount(directory ? 2 : 1);
-    await expect(breadcrumb).toHaveCSS("background-color", hasPhoto ? "rgba(0, 0, 0, 0.32)" : "rgba(0, 0, 0, 0)");
+    await expect(breadcrumb).toHaveCSS("background-color", "rgba(0, 0, 0, 0.32)");
     await expect(breadcrumb).toHaveCSS("text-transform", "uppercase");
 
     for (const [width, inset] of viewports) {
@@ -50,12 +49,10 @@ for (const interiorPage of interiorPages) {
       expect(spacing).toBeGreaterThanOrEqual(0);
       expect(spacing).toBeLessThanOrEqual(14);
       if (width >= 768) expect(breadcrumbBox!.height).toBeLessThanOrEqual(32);
-      if (hasPhoto) {
-        const bottomInset = mastheadBox!.y + mastheadBox!.height - breadcrumbBox!.y - breadcrumbBox!.height;
-        expect(bottomInset).toBeCloseTo(0, 0);
-        expect(breadcrumbBox!.x).toBe(0);
-        expect(breadcrumbBox!.width).toBe(width);
-      }
+      const bottomInset = mastheadBox!.y + mastheadBox!.height - breadcrumbBox!.y - breadcrumbBox!.height;
+      expect(bottomInset).toBeCloseTo(0, 0);
+      expect(breadcrumbBox!.x).toBe(0);
+      expect(breadcrumbBox!.width).toBe(width);
       expect(homeBox!.height).toBeGreaterThanOrEqual(28);
       expect(homeBox!.x).toBeCloseTo(inset, 0);
       expect(headingBox!.x).toBeCloseTo(homeBox!.x, 0);
@@ -83,6 +80,6 @@ test("shows keyboard focus and opens the homepage directory from the breadcrumb"
   await page.goto("/testimonials");
   const homeLink = breadcrumb.getByRole("link", { name: "Home" });
   await homeLink.focus();
-  await expect(homeLink).toHaveCSS("outline-color", "rgb(36, 36, 36)");
+  await expect(homeLink).toHaveCSS("outline-color", "rgb(255, 255, 255)");
   await expect(homeLink).toHaveCSS("outline-style", "solid");
 });
