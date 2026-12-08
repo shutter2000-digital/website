@@ -1,4 +1,4 @@
-import type { GalleryPhotos, SiteImage } from "./media";
+import type { GalleryPhotos } from "./media";
 
 export const projectCategories = {
   all: "All",
@@ -49,17 +49,23 @@ const projectRecords = {
 
 export const projects: readonly Project[] = Object.entries(projectRecords).map(([id, project]) => ({ id, ...project }));
 
-const featuredOrder = [
-  "one-galle-face", "new-manning-market", "cinnamon-life", "commercial", "residential-roller-door", "softlogic",
+const featuredProjectIllustrations = [
+  { id: "one-galle-face", src: "/images/headings/projects.webp", position: "56% center" },
+  { id: "new-manning-market", src: "/images/headings/roller-shutters.webp", position: "64% center" },
+  { id: "cinnamon-life", src: "/images/headings/contact.webp", position: "70% center" },
 ] as const;
 
-export const featuredProjects: readonly { id: string; title: string; work: string; image?: SiteImage }[] =
-  featuredOrder.map((id) => {
-    if (id === "commercial") return { id, title: "Commercial projects", work: "Roller shutters" };
+export const featuredProjects = featuredProjectIllustrations.map(({ id, src, position }) => {
+  const { title, work, location, photos }: Omit<Project, "id"> = projectRecords[id];
+  const cover = photos[0].image;
 
-    const { title, work, photos }: Omit<Project, "id"> = projectRecords[id];
-    return { id, title, work, image: photos[0].image };
-  });
+  return {
+    id, title, work, location,
+    image: cover ?? { src, alt: "" },
+    imagePosition: cover ? undefined : position,
+    isIllustrative: !cover,
+  };
+});
 
 export const projectPortfolio = {
   title: "Projects",

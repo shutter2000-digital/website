@@ -20,7 +20,6 @@
 }
 
 .section { padding-block: var(--site-section-space); border-bottom: 1px solid var(--border-subtle); }
-.shaded { background: var(--muted); }
 
 .hero {
   display: grid;
@@ -259,13 +258,6 @@
   text-align: center;
 }
 
-.projectsGallery { --gallery-columns: 1; }
-.projectMedia { aspect-ratio: 16 / 10; }
-.projectCaption { margin-top: .55rem; }
-.projectCaption p { color: var(--muted-foreground); font-size: .84rem; }
-.projectLink { display: block; }
-.projectLink:hover strong { text-decoration: underline; }
-.projectLink:focus-visible { outline-offset: -3px; }
 .testimonials { background: var(--background); }
 .home .testimonialsTitle {
   margin-block-end: clamp(1.5rem, 4vw, 3rem);
@@ -291,10 +283,6 @@
   text-underline-offset: .35em;
 }
 .testimonialsAction a:hover, .testimonialsAction svg { color: var(--primary-hover); }
-
-@media (width >= 36rem) {
-  .projectsGallery { --gallery-columns: 2; }
-}
 
 @media (width >= 48rem) {
   .hero {
@@ -332,9 +320,4 @@
 
   .servicesGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .repairCallout { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-  .projectsGallery { --gallery-columns: 3; }
-}
-
-@media (width >= 62rem) {
-  .projectsGallery { --gallery-columns: 4; }
 }

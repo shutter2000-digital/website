@@ -90,32 +90,49 @@ test("shows the closing quote banner and opens Contact Us by keyboard", async ({
   await expect(page.getByRole("heading", { name: "Contact Us", exact: true })).toBeVisible();
 });
 
-test("scrolls the featured projects by one card and disables controls at the ends", async ({ page }) => {
+test("shows the featured projects heading and three dark photo tiles on a white section", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
-  const gallery = page.getByRole("group", { name: "Featured projects gallery", exact: true });
-  const previous = gallery.getByRole("button", { name: /^Previous item/ });
-  const next = gallery.getByRole("button", { name: /^Next item/ });
-  const previousIcon = previous.locator("svg.lucide-chevron-left");
-  await expect(previousIcon).toBeVisible();
-  await expect(next.locator("svg.lucide-chevron-right")).toBeVisible();
-  const position = gallery.getByRole("status");
-  await expect(previous).toBeDisabled();
-  await expect(position).toHaveText("1 / 6");
-
-  await next.press("Enter");
-  await expect(position).toHaveText("2 / 6");
-  await expect(previous).toBeEnabled();
-  await previousIcon.click();
-  await expect(position).toHaveText("1 / 6");
-  await expect(previous).toBeDisabled();
-
-  const lastFirstVisible = (page.viewportSize()?.width ?? 0) >= 992 ? 3 : 6;
-  for (let index = 2; index <= lastFirstVisible; index++) {
-    await next.click();
-    await expect(position).toHaveText(`${index} / 6`);
+  const featured = page.getByRole("region", { name: "Featured Projects" });
+  const heading = featured.getByRole("heading", { name: "Featured Projects", level: 2 });
+  const titles = featured.getByRole("heading", { level: 3 });
+  const tiles = featured.getByRole("link");
+  await expect(heading).toBeVisible();
+  expect((await heading.boundingBox())!.height).toBeGreaterThan(16);
+  await expect(featured).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(titles).toHaveText(["One Galle Face", "New Manning Market", "Cinnamon Life"]);
+  await expect(tiles).toHaveCount(3);
+  await expect(featured.getByRole("button")).toHaveCount(0);
+  await expect(featured.getByRole("status")).toHaveCount(0);
+  await expect(featured.getByText("Illustrative photo")).toHaveCount(3);
+  await expect(featured.getByText("Roller shutter door", { exact: false })).toHaveCount(3);
+  await expect(featured.getByText(/Peliyagoda/)).toBeVisible();
+  await expect(titles.first()).toHaveCSS("font-family", /Cormorant Garamond/);
+  await expect(titles.first()).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(titles.first().locator("em")).toHaveCSS("font-style", "italic");
+  for (const tile of await tiles.all()) {
+    await tile.scrollIntoViewIfNeeded();
+    await expect(tile).toHaveCSS("background-color", "rgb(17, 17, 17)");
+    const image = tile.locator("img");
+    await expect.poll(() => image.evaluate((photo: HTMLImageElement) => photo.complete && photo.naturalWidth > 0)).toBe(true);
+    await expect(image).toHaveCSS("object-fit", "cover");
+    await expect(image).toHaveCSS("transition-duration", "0s");
+    await expect(tile.locator("svg.lucide-arrow-right")).toBeVisible();
   }
-  await expect(next).toBeDisabled();
+
+  const first = tiles.first();
+  await first.focus();
+  await expect(first).toHaveCSS("outline-style", "solid");
+  await expect(first).toHaveCSS("outline-color", "rgb(255, 255, 255)");
+  await page.keyboard.press("Tab");
+  await expect(tiles.nth(1)).toBeFocused();
+
+  const firstImage = first.locator("img");
+  await first.hover();
+  await expect(firstImage).toHaveCSS("transform", "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(firstImage).toHaveCSS("transform", "matrix(1.03, 0, 0, 1.03, 0, 0)");
 });
 
 test("pages through the landing-page testimonials with wrapping arrows and dots", async ({ page }) => {
@@ -274,10 +291,10 @@ test("shows a static grid of all partner logos with reduced motion", async ({ pa
   expect((await logos.last().boundingBox())!.y).toBeGreaterThan((await logos.first().boundingBox())!.y);
 });
 
-test("fits the homepage project gallery, testimonial cards, and logo slideshow without page overflow", async ({ page }) => {
+test("fits the featured project tiles, testimonial cards, and logo slideshow without page overflow", async ({ page }) => {
   await page.goto("/");
 
-  const projects = page.getByRole("list", { name: "Featured projects gallery items" });
+  const projects = page.getByRole("region", { name: "Featured Projects" }).getByRole("list");
   const testimonialSection = page.getByRole("region", { name: "What customers say" });
   const testimonials = testimonialSection.getByRole("list", { name: "Customer testimonials" });
   const title = testimonialSection.getByRole("heading", { name: "What customers say" });
@@ -303,19 +320,25 @@ test("fits the homepage project gallery, testimonial cards, and logo slideshow w
   for (const [width, projectColumns, logoColumns] of [
     [320, 1, 2],
     [390, 1, 2],
-    [576, 2, 3],
-    [767, 2, 3],
+    [576, 1, 3],
+    [767, 1, 3],
     [768, 3, 4],
-    [992, 4, 5],
-    [1440, 4, 6],
-    [1920, 4, 8],
+    [992, 3, 5],
+    [1440, 3, 6],
+    [1920, 3, 8],
   ] as const) {
     await page.setViewportSize({ width, height: 900 });
-    const visibleItems = await projects.evaluate((list) => {
-      const right = list.getBoundingClientRect().right;
-      return Array.from(list.children).filter((item) => item.getBoundingClientRect().right <= right + 1).length;
+    const projectLayout = await projects.evaluate((list) => {
+      const tiles = Array.from(list.children, (item) => item.getBoundingClientRect());
+      return {
+        columns: tiles.filter((tile) => tile.top === tiles[0].top).length,
+        widths: tiles.map((tile) => tile.width),
+        overflow: list.scrollWidth - list.clientWidth,
+      };
     });
-    expect(visibleItems, `Project columns at ${width}px`).toBe(projectColumns);
+    expect(projectLayout.columns, `Project columns at ${width}px`).toBe(projectColumns);
+    expect(Math.max(...projectLayout.widths) - Math.min(...projectLayout.widths)).toBeLessThanOrEqual(1);
+    expect(projectLayout.overflow).toBe(0);
 
     const { cardsInView, nameTops } = await testimonials.evaluate((list) => {
       const viewport = list.getBoundingClientRect();
