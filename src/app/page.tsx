@@ -197,7 +197,7 @@ export default function HomePage() {
           <h2 id="home-testimonials-title" className={styles.testimonialsTitle}>What customers <em>say</em></h2>
           <TestimonialCarousel>
             {testimonials.map((testimonial) => (
-              <li key={testimonial.id}><TestimonialCard {...testimonial} variant="carousel" /></li>
+              <li key={testimonial.id}><TestimonialCard {...testimonial} /></li>
             ))}
           </TestimonialCarousel>
           <div className={styles.testimonialsAction}>
