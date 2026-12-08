@@ -1,3 +1,4 @@
+import type { QuoteBannerCopy } from "./company-content";
 import type { GalleryPhotos } from "./media";
 import { products, type ProductSlug } from "./site-navigation";
 
@@ -11,6 +12,7 @@ type ProductOption = {
 type ProductDetail = {
   summary: string;
   headingImage?: string;
+  quote: QuoteBannerCopy;
   options: readonly [ProductOption, ...ProductOption[]];
 };
 
@@ -20,6 +22,13 @@ function photoPlaceholders(caption: string, count: number): GalleryPhotos {
 
 const productDetails: Record<ProductSlug, ProductDetail> = {
   "roller-doors": {
+    quote: {
+      eyebrow: "Roller door enquiries",
+      title: "Find a roller door",
+      titleEmphasis: "for your opening",
+      description: "Share the approximate width and height of the opening and how often you use it. Tell us if you have a finish in mind or would prefer manual or remote operation.",
+      label: "Get a roller door quote",
+    },
     summary: "Roller doors made to fit residential, commercial, and industrial openings. The catalogue includes coloured and wood finishes, see-through polycarbonate, and high-speed doors.",
     options: [
       {
@@ -46,6 +55,13 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
     ],
   },
   "roller-shutters": {
+    quote: {
+      eyebrow: "Roller shutter enquiries",
+      title: "Choose a shutter",
+      titleEmphasis: "for your premises",
+      description: "Tell us what the shutter will cover and whether you need visibility when it’s closed. Approximate opening dimensions help us discuss solid steel and see-through options.",
+      label: "Get a shutter quote",
+    },
     summary: "Solid steel and see-through polycarbonate roller shutters for shopfronts, storage units, warehouses, and residential properties.",
     options: [
       {
@@ -62,6 +78,13 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
     ],
   },
   gates: {
+    quote: {
+      eyebrow: "Gate enquiries",
+      title: "Plan a gate",
+      titleEmphasis: "for your entrance",
+      description: "Tell us who uses the entrance, how wide it is, and how much room the gate has to open. Those details help us discuss pedestrian, barrier, swing, or sliding options.",
+      label: "Get a gate quote",
+    },
     summary: "Custom gates for residential, commercial, industrial, and government properties. The range includes pedestrian wicket gates, vehicle barriers, and swing and sliding gates.",
     options: [
       {
@@ -87,6 +110,13 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
     ],
   },
   "fire-resistant-shutters": {
+    quote: {
+      eyebrow: "Fire-resistant shutter enquiries",
+      title: "Discuss your",
+      titleEmphasis: "shutter requirements",
+      description: "Share the opening dimensions, the building type, and any fire-safety specifications from your project team so we can discuss what needs to be confirmed before quoting.",
+      label: "Ask about fire shutters",
+    },
     summary: "The archived catalogue lists fire-resistant shutter options for openings in shopping malls, warehouses, factories, and hospitals.",
     options: [
       {
@@ -97,6 +127,13 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
     ],
   },
   "retractable-gates": {
+    quote: {
+      eyebrow: "Retractable gate enquiries",
+      title: "Make room for",
+      titleEmphasis: "a retractable gate",
+      description: "Tell us the width of the opening and how much space is available to the side when the gate folds back. Let us know if it needs to clear a doorway or display.",
+      label: "Get a retractable gate quote",
+    },
     summary: "Space-saving folding metal grilles for offices, shopping malls, and other commercial properties.",
     options: [
       {
@@ -107,6 +144,13 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
     ],
   },
   "door-accessories": {
+    quote: {
+      eyebrow: "Door hardware enquiries",
+      title: "Find a fitting",
+      titleEmphasis: "for your door",
+      description: "Let us know whether you need a lock, latch, handle, spring, or another fitting. If you’re replacing a part, have the door model or a photo of the existing fitting handy.",
+      label: "Ask about door hardware",
+    },
     summary: "Door and window hardware in a range of materials and finishes. The archived catalogue describes locally manufactured fittings and products distributed through Shanthi Plastic (Pvt) Ltd.",
     headingImage: "/images/headings/door-accessories-hardware.webp",
     options: [

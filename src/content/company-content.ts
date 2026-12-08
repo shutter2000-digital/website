@@ -27,7 +27,15 @@ export const aboutCompany = {
   ],
 } as const;
 
-export const companyQuote = {
+export type QuoteBannerCopy = {
+  eyebrow: string;
+  title: string;
+  titleEmphasis: string;
+  description: string;
+  label: string;
+};
+
+export const companyQuote: QuoteBannerCopy = {
   eyebrow: "Begin your project",
   title: "Let’s bring your plans to life",
   titleEmphasis: "together.",

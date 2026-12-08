@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { products } from "../../src/content/site-navigation";
 import { expectPhotoHeading } from "./expect-photo-heading";
 
 const projectQuoteTitle = "Let’s bring your plans to life together.";
@@ -99,7 +98,7 @@ test("opens Testimonials from the homepage and Company footer and lays out the r
     expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBe(width);
   }
 
-  await main.getByRole("link", { name: "Get a quote" }).click();
+  await main.getByRole("link", { name: "Get a project quote" }).click();
   await expect(page).toHaveURL("/contact");
   await page.getByRole("navigation", { name: "Company", exact: true }).getByRole("link", { name: "Testimonials" }).click();
   await expect(page).toHaveURL("/testimonials");
@@ -108,33 +107,46 @@ test("opens Testimonials from the homepage and Company footer and lays out the r
 });
 
 const quotePages = [
-  { path: "/about", title: projectQuoteTitle },
-  { path: "/projects", title: "Planning a similar project?" },
-  { path: "/testimonials", title: "Planning your own project?" },
-  { path: "/services/smart-mobile-access", title: "Ready to add smart access?" },
-  { path: "/services/door-repair-and-services", title: "Need a repair or service?" },
-  { path: "/services/door-branding", title: "Planning your door branding?" },
-  ...products.map(({ href }) => ({ path: href, title: projectQuoteTitle })),
+  ["/about", projectQuoteTitle, "Begin your project", "Contact us"],
+  ["/products/roller-doors", "Find a roller door for your opening", "Roller door enquiries", "Get a roller door quote"],
+  ["/products/roller-shutters", "Choose a shutter for your premises", "Roller shutter enquiries", "Get a shutter quote"],
+  ["/products/gates", "Plan a gate for your entrance", "Gate enquiries", "Get a gate quote"],
+  ["/products/fire-resistant-shutters", "Discuss your shutter requirements", "Fire-resistant shutter enquiries", "Ask about fire shutters"],
+  ["/products/retractable-gates", "Make room for a retractable gate", "Retractable gate enquiries", "Get a retractable gate quote"],
+  ["/products/door-accessories", "Find a fitting for your door", "Door hardware enquiries", "Ask about door hardware"],
+  ["/services/smart-mobile-access", "Ready to add smart access?", "Smart access enquiries", "Get a smart access quote"],
+  ["/services/door-repair-and-services", "Need a repair or service?", "Repairs and servicing", "Contact the service team"],
+  ["/services/door-branding", "Planning your door branding?", "Door branding enquiries", "Get a branding quote"],
+  ["/projects", "Planning a similar project?", "Project enquiries", "Discuss your project"],
+  ["/testimonials", "Planning your own project?", "New project enquiries", "Get a project quote"],
 ];
 
-for (const { path, title } of quotePages) {
+for (const [path, title, eyebrow, label] of quotePages) {
   test(`shows the closing quote banner on ${path}`, async ({ page }) => {
     await page.goto(path);
 
     const main = page.getByRole("main");
     const banner = main.getByRole("region", { name: title, exact: true });
     const heading = banner.getByRole("heading", { level: 2 });
-    const contact = banner.getByRole("link");
+    const contact = banner.getByRole("link", { name: label, exact: true });
     const photo = banner.locator("img");
 
     await expect(main.locator("section").last()).toHaveAttribute("aria-labelledby", "quote-title");
     await expect(photo).toHaveAttribute("src", /home-quote-roller-door\.webp/);
     await expect(photo).toHaveAttribute("alt", "");
     await expect(heading).toHaveCSS("font-family", /Cormorant Garamond/);
-    await expect(banner.getByText("Begin your project", { exact: true })).toHaveCount(title === projectQuoteTitle ? 1 : 0);
+    await expect(banner.getByText(eyebrow, { exact: true })).toBeVisible();
+    await expect(heading.locator("em")).toBeVisible();
+    await expect(banner.locator("p").last()).toHaveText(/\S.*\S/);
+    await expect(banner.locator("p")).toHaveCount(2);
     await expect(contact).toHaveCSS("font-family", /Space Mono/);
     await expect(contact).toHaveAttribute("href", "/contact");
     expect((await banner.boundingBox())?.width).toBe(page.viewportSize()?.width);
+
+    await page.setViewportSize({ width: 320, height: 900 });
+    await banner.scrollIntoViewIfNeeded();
+    await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    expect(await banner.evaluate((section) => section.scrollWidth)).toBe(320);
 
     await contact.press("Enter");
     await expect(page).toHaveURL("/contact");

@@ -19,7 +19,7 @@ test("renders product categories with ordered, responsive option rows", async ({
     await expectPhotoHeading(main.getByRole("region", { name: title, exact: true }), headingPhoto);
     await expect(main.getByRole("heading", { level: 3 })).toHaveText(optionTitles);
     await expect(main.getByRole("heading", { name: optionTitles.length > 1 ? "Available options" : "Product details" })).toBeVisible();
-    await expect(main.getByRole("link", { name: "Contact us", exact: true })).toHaveAttribute("href", "/contact");
+    await expect(main.getByRole("region").last().getByRole("link")).toHaveAttribute("href", "/contact");
     await expect(main.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Products" }))
       .toHaveAttribute("href", "/#products");
 
@@ -67,7 +67,7 @@ test("connects the Products menu, homepage cards, breadcrumb, and enquiry path",
   await expect(page.locator("#products")).toBeInViewport();
   await main.getByRole("link", { name: "Explore product Roller Shutter Door", exact: true }).click();
   await expect(page).toHaveURL("/products/roller-shutters");
-  await main.getByRole("link", { name: "Contact us", exact: true }).click();
+  await main.getByRole("link", { name: "Get a shutter quote", exact: true }).click();
   await expect(page).toHaveURL("/contact");
 });
 
