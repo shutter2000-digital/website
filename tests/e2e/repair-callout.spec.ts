@@ -10,7 +10,7 @@ test("keeps the repair callout readable and links to the service page", async ({
   const details = callout.getByRole("link", { name: "See repair services" });
 
   await expect(callout).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(heading).toHaveCSS("font-family", /Georgia/);
+  await expect(heading).toHaveCSS("font-family", /Arial/);
   await expect(callout.getByText("Roller door repairs and routine servicing.")).toBeVisible();
   await expect(phone).toBeDisabled();
   await expect(phone).toHaveAccessibleDescription("Calls are unavailable in this preview.");

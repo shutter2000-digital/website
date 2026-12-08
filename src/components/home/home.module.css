@@ -195,11 +195,12 @@
 
 .repairCopy h3 {
   max-inline-size: 16ch;
-  font-family: var(--type-hero-display);
+  font-family: var(--type-site);
   font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 600;
   letter-spacing: -.035em;
   line-height: 1.05;
-  text-wrap: wrap;
+  text-wrap: balance;
 }
 
 .repairCopy p {
