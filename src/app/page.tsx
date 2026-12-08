@@ -1,4 +1,5 @@
 import { Button, ButtonLink } from "@/components/ui/button";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { ArrowRight, Paintbrush, PanelTop, Phone, Smartphone, Square, Wrench } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -66,7 +67,7 @@ export default function HomePage() {
 
       <section id="services" className={styles.services} aria-labelledby="home-services-title">
         <div className={styles.container}>
-          <h2 id="home-services-title">What we <em>do</em></h2>
+          <SectionHeading id="home-services-title" title="What we do" />
           <p className={styles.servicesIntro}>{directoryIntroductions.services}</p>
           <ul className={styles.servicesGrid} role="list">
             {services.map(({ id, title, summary, href }) => (
@@ -99,7 +100,7 @@ export default function HomePage() {
 
       <section id="products" className={styles.section} aria-labelledby="home-products-title">
         <div className={styles.container}>
-          <h2 id="home-products-title" className={styles.centeredTitle}>What we offer</h2>
+          <SectionHeading id="home-products-title" title="What we offer" />
           <p className={styles.directoryIntro}>{directoryIntroductions.products}</p>
         </div>
         <ul className={productStyles.grid} role="list">
@@ -140,7 +141,7 @@ export default function HomePage() {
 
       <section className={`${styles.section} ${featuredStyles.section}`} aria-labelledby="home-projects-title">
         <div className={styles.container}>
-          <h2 id="home-projects-title" className={styles.centeredTitle}>Featured Projects</h2>
+          <SectionHeading id="home-projects-title" title="Featured Projects" />
         </div>
         <ul className={featuredStyles.grid} role="list">
           {featuredProjects.map(({ id, title, work, location, image, imagePosition, isIllustrative }) => {
@@ -194,7 +195,7 @@ export default function HomePage() {
 
       <section className={`${styles.section} ${styles.testimonials}`} aria-labelledby="home-testimonials-title">
         <div className={styles.container}>
-          <h2 id="home-testimonials-title" className={styles.testimonialsTitle}>What customers <em>say</em></h2>
+          <SectionHeading id="home-testimonials-title" className={styles.testimonialsTitle} title="What customers say" />
           <TestimonialCarousel>
             {testimonials.map((testimonial) => (
               <li key={testimonial.id}><TestimonialCard {...testimonial} /></li>
@@ -210,7 +211,7 @@ export default function HomePage() {
 
       <section className={`${styles.section} ${styles.partners}`} aria-labelledby="home-partners-title">
         <div className={styles.container}>
-          <h2 id="home-partners-title" className={styles.centeredTitle}>Partners we’ve worked with</h2>
+          <SectionHeading id="home-partners-title" title="Partners we’ve worked with" />
           <p className={styles.partnerIntro}>
             From shops and hotels to public spaces,<br />
             we supply doors, shutters, and gates.

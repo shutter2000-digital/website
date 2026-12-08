@@ -8,12 +8,37 @@ test("renders About Us in order with shared statistics and a working breadcrumb"
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("About Us");
   const masthead = page.getByRole("region", { name: "About Us", exact: true });
   await expectPhotoHeading(masthead, "about-workshop");
-  await expect(page.locator("main h2")).toHaveText([
-    "Who We Are", "Vision", "Mission", "Australian Technology", "What sets us apart?", projectQuoteTitle,
-  ]);
-  const notice = page.getByRole("region", { name: "Who We Are" }).locator("figure").last();
-  await expect(notice.locator("figcaption")).toHaveText("Company-name notice from the archived website");
-  const noticeText = notice.locator('blockquote[lang="si"]');
+  const sectionTitles = ["Who We Are", "Vision", "Mission", "What sets us apart?", "Australian Technology"];
+  await expect(page.locator("main h2")).toHaveText([...sectionTitles, projectQuoteTitle]);
+  for (const name of sectionTitles) {
+    const heading = page.getByRole("heading", { level: 2, name, exact: true });
+    await expect(heading).toHaveCSS("font-family", /^Georgia,/);
+    await expect(heading).toHaveCSS("font-weight", "400");
+    await expect(heading).toHaveCSS("text-align", "center");
+    expect(await heading.evaluate((element) => getComputedStyle(element, "::after").height)).toBe("2px");
+  }
+  const intro = page.getByRole("region", { name: "Who We Are" });
+  const introHeading = intro.getByRole("heading", { level: 2 });
+  const introFontSize = await introHeading.evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+  for (const name of sectionTitles.slice(1)) {
+    const heading = page.getByRole("heading", { level: 2, name, exact: true });
+    const fontSize = await heading.evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+    expect(fontSize).toBeLessThan(introFontSize);
+    const description = heading.locator("..").getByRole("paragraph");
+    await expect(description).toHaveCSS("text-align", "center");
+    expect((await description.boundingBox())!.width).toBeLessThan(540);
+  }
+  await expect(introHeading.locator("em")).toHaveText("Are");
+  const paragraphs = intro.getByRole("paragraph");
+  await expect(paragraphs).toHaveCount(2);
+  const profile = paragraphs.first();
+  await expect(profile).toHaveText(/^Shutter 2000 Plus makes.*The archived company profile identifies Shanthi Plastic/);
+  await expect(profile).toHaveCSS("text-align", "center");
+  const notice = intro.locator('blockquote[lang="si"]');
+  await expect(notice).toHaveCSS("border-top-style", "solid");
+  await expect(notice).toHaveCSS("border-radius", "15px");
+  await expect(notice).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  const noticeText = notice.getByRole("paragraph");
   await expect(noticeText).toBeVisible();
   await expect(noticeText).toHaveText(/^අප ව්‍යාපාර.*SHUTTER 2000 PLUS \(PVT\) LTD/);
   const loadedNoticeFonts = await noticeText.evaluate(async (element) => {
@@ -26,9 +51,31 @@ test("renders About Us in order with shared statistics and a working breadcrumb"
   await expect(statistics.locator("dd > .sr-only")).toHaveText(["13,691", "25", "3,725", "63"]);
   await expect(page.getByRole("main").getByRole("link", { name: "Contact us", exact: true })).toHaveAttribute("href", "/contact");
 
-  for (const width of [320, 390, 767, 768, 1440]) {
+  for (const width of [320, 390, 767, 768, 1024, 1200, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBe(width);
+    const titleBounds = (await introHeading.boundingBox())!;
+    const paragraphBounds = (await profile.boundingBox())!;
+    expect(titleBounds.x + titleBounds.width / 2).toBeCloseTo(width / 2, 0);
+    expect(titleBounds.y + titleBounds.height).toBeLessThan(paragraphBounds.y);
+    if (width >= 1024) {
+      const lineWidths = await profile.locator("span").evaluateAll((lines) =>
+        lines.flatMap((line) => {
+          const range = document.createRange();
+          range.selectNodeContents(line);
+          return Array.from(range.getClientRects(), (rect) => rect.width);
+        }),
+      );
+      expect(lineWidths).toHaveLength(4);
+      expect(lineWidths).toEqual([...lineWidths].sort((first, second) => second - first));
+    }
+    if (width >= 1200) {
+      const noticeLines = await noticeText.evaluate((element) => {
+        const lineHeight = parseFloat(getComputedStyle(element).lineHeight);
+        return Math.round(element.getBoundingClientRect().height / lineHeight);
+      });
+      expect(noticeLines).toBeLessThanOrEqual(3);
+    }
     expect(await page.locator("dl").evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(" ").length))
       .toBe(width < 768 ? 2 : 4);
     await expect(page.getByRole("link", { name: "Home", exact: true }).last()).toHaveAttribute("href", "/");

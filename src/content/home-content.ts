@@ -27,8 +27,8 @@ export const hero: {
 };
 
 export const directoryIntroductions = {
-  services: "Services for roller doors, shutters, and gates.",
-  products: "Browse custom roller doors and shutters, automatic and retractable gates, and the hardware used to operate and secure them.",
+  services: "Shutter 2000 Plus manufactures and supplies roller doors, shutters, and gates for homes, businesses, and industrial sites. We repair and service roller doors, offer mobile control for compatible doors and gates, and apply custom branding to shutters.",
+  products: "We make and supply roller doors, roller shutters, automatic and retractable gates, fire-resistant shutters, and door and window hardware. Ask us about colours, wood finishes, Australian technology (ATA), and after-sales support.",
 };
 
 const productDetails: Record<ProductSlug, ProductCard> = {
