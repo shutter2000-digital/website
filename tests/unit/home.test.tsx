@@ -4,14 +4,13 @@ import HomePage from "@/app/page";
 import { TestimonialCard } from "@/components/wireframe/testimonial-card";
 
 describe("homepage wireframe", () => {
-  it("renders the discovery sections in wireframe order", () => {
+  it("renders the homepage sections with company statistics immediately after the hero", () => {
     render(<HomePage />);
 
     expect(screen.getAllByRole("region").map((section) =>
       section.getAttribute("aria-label") ?? within(section).getAllByRole("heading")[0].textContent,
     )).toEqual([
       "The ultimate roller door experts.",
-      "Company-name notice",
       "Company statistics",
       "What we do",
       "What we offer",
@@ -20,6 +19,7 @@ describe("homepage wireframe", () => {
       "Partners we’ve worked with",
       "Get a quote",
     ]);
+    expect(screen.queryByText("Sinhala company-name notice pending")).toBeNull();
   });
 
   it("shows each service and product and connects the implemented destinations", () => {

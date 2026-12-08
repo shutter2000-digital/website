@@ -21,7 +21,6 @@
 
 .section { padding-block: var(--site-section-space); border-bottom: 1px solid var(--border-subtle); }
 .shaded { background: var(--muted); }
-.notice { text-align: center; font-size: .88rem; }
 
 .hero {
   display: grid;

@@ -16,12 +16,15 @@ test("shows the full-bleed hero photograph and keeps its actions keyboard access
   await image.evaluate((element: HTMLImageElement) => element.decode());
   await expect(quote).toHaveCSS("background-color", "rgb(220, 26, 34)");
   await expect(quote).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(page.getByText("Sinhala company-name notice pending", { exact: true })).toHaveCount(0);
 
   const viewportWidth = page.viewportSize()!.width;
   const section = (await hero.boundingBox())!;
   const photo = (await image.boundingBox())!;
+  const statistics = (await page.getByRole("region", { name: "Company statistics" }).boundingBox())!;
   expect(section.x).toBe(0);
   expect(section.width).toBe(viewportWidth);
+  expect(statistics.y).toBeCloseTo(section.y + section.height);
   expect(photo.x).toBe(0);
   expect(photo.y).toBe(0);
   expect(photo.width / section.width).toBeCloseTo(1671 / 1390, 2);

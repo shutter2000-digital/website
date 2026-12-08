@@ -12,7 +12,6 @@ import styles from "@/components/home/home.module.css";
 import productStyles from "@/components/home/product-grid.module.css";
 import { CompanyStatistics } from "@/components/wireframe/company-statistics";
 import {
-  companyNotice,
   directoryIntroductions,
   hero,
   homeProducts,
@@ -41,10 +40,6 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-      </section>
-
-      <section className={`${styles.section} ${styles.compact} ${styles.shaded} ${styles.notice}`} aria-label="Company-name notice">
-        <p className={styles.container} lang={companyNotice.language}>{companyNotice.text}</p>
       </section>
 
       <CompanyStatistics />
