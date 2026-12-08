@@ -14,7 +14,7 @@ The preview uses a light public theme and a distinct review shell. The design sy
 | `ring`, `link-ring`, `footer-ring` | Keyboard focus on public controls, links, main content, and the inverted footer |
 | `control-disabled`, `control-selected`, `gallery-control-hover` and their foregrounds | Control states with context-specific treatment |
 | `header-menu-background`, `header-menu-highlight` | Solid white desktop disclosure panels and mobile navigation, with a light red tint on hovered or keyboard-focused dropdown rows |
-| `testimonial-card-highlight`, `testimonial-card-background` | Translucent blush gradient for homepage testimonial cards |
+| `testimonial-card-highlight`, `testimonial-card-background` | Translucent blush gradient for shared testimonial cards |
 | `product-card-background`, `product-card-foreground`, `product-card-scrim`, `product-card-label-background` | Product tile fallback surface, white text and focus outline, photo contrast, and red category label |
 | `services-background`, `services-foreground`, `services-muted-foreground`, `services-divider`, `services-hover` | White homepage service directory, dark headings, muted copy, subtle dividers, and light gray card highlight |
 | `statistics-background` | Warm paper with a subtle brand-red tint for the shared company statistics strip |
@@ -46,7 +46,7 @@ The figures count up together once over 900 ms when the grid first enters the vi
 
 Page photo headings use Georgia over a full-width decorative image with a dark gradient. The masthead preloads its image and uses an `h1`. The two homepage directories use text headings.
 
-Place the breadcrumb directly below the summary in a thin, full-width strip using 32% black over the bottom edge of the masthead photo. Leave `0.25rem` of padding beneath the trail inside the strip for its keyboard focus outline. On the text-only Testimonials page, the trail shares the plain masthead surface. Align the heading, summary, and first breadcrumb link at a shared left inset of `clamp(var(--site-gutter), 12.5vw - 3rem, 6rem)`. Use uppercase Space Mono, subdued slash separators, and a `1.75rem` minimum link height. Let long trails wrap with their separators. Use an ordered list in a named navigation landmark and mark the final item as the current page. Use white for the current page and keyboard focus outline over the photo and the main text color on the plain masthead.
+Place the breadcrumb directly below the summary in a thin, full-width strip using 32% black over the bottom edge of the masthead photo. Leave `0.25rem` of padding beneath the trail inside the strip for its keyboard focus outline. For a text-only masthead, the trail shares the plain surface. Align the heading, summary, and first breadcrumb link at a shared left inset of `clamp(var(--site-gutter), 12.5vw - 3rem, 6rem)`. Use uppercase Space Mono, subdued slash separators, and a `1.75rem` minimum link height. Let long trails wrap with their separators. Use an ordered list in a named navigation landmark and mark the final item as the current page. Use white for the current page and keyboard focus outline over the photo and the main text color on the plain masthead.
 
 The Projects portfolio uses the shared photo masthead and Georgia card titles. The gallery shifts to staggered columns with landscape and square covers at `48rem`. Card captions use the standard border, brand red for hover and keyboard focus, and the shared focus outline.
 
@@ -58,7 +58,9 @@ The homepage product directory uses six full-bleed photo tiles. Place the red ca
 
 The homepage Featured Projects section uses a visible centered heading on white, with white gutters around the photo tiles. The three tiles stack below `48rem` and share a row from `48rem`. Use a dark photo overlay behind the white Cormorant Garamond headings, Space Mono details, and underlined **View project** action with a Lucide arrow. Use a dark red label with white text and an inset white keyboard outline. Zoom the photo on pointer hover when motion is allowed. Label illustrative covers until cleared project photos are supplied.
 
-Homepage testimonial cards use a translucent blush surface and Space Mono bylines. The manual carousel and testimonials page share the six original quotes and bylines. The carousel displays one card below 768 px and two from 768 px. Wrapping arrows and page dots share the position with touch, trackpad, and keyboard scrolling. Reduced motion switches pages instantly.
+The homepage carousel and Testimonials page use the same cards: a translucent blush surface, centered italic Georgia quotes, and uppercase Space Mono bylines beneath a short red rule. Both use the six original quotes and bylines. The carousel displays one card below 768 px and two from 768 px. Wrapping arrows and page dots share the position with touch, trackpad, and keyboard scrolling. Reduced motion switches pages instantly.
+
+The Testimonials page uses the existing illustrative residential gate image in the shared masthead and shows all six cards in a static grid. Use smaller quotes (`1rem` to `1.125rem`) and tighter padding (`1.25rem` to `1.75rem`) in the grid without changing the carousel. Use one column below `36rem`, two from `36rem`, and three from `64rem` so long quotes have room to wrap. Keep ratings and source links out of the cards unless verified separately. The shared quote banner follows the reviews and links to Contact Us.
 
 The full-width strip displays the 21 approved partner marks from the earlier prototype. It loops right to left in two minutes with faded edges and exposes one list to assistive technology. With reduced motion it displays a static grid.
 

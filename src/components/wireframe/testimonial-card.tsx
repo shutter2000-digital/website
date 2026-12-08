@@ -1,21 +1,18 @@
 import type { Testimonial } from "@/content/testimonials";
 import styles from "./testimonial-card.module.css";
 
-export function TestimonialCard({ name, quote, location, project, variant = "grid" }:
-  Testimonial & { variant?: "grid" | "carousel" }) {
-  const carousel = variant === "carousel";
-
+export function TestimonialCard({ name, quote, location, project }: Testimonial) {
   return (
-    <figure className={carousel ? `${styles.card} ${styles.carousel}` : styles.card}>
+    <figure className={styles.card}>
       {quote ? (
-        <blockquote>{carousel ? `“${quote}”` : quote}</blockquote>
+        <blockquote>“{quote}”</blockquote>
       ) : (
         <div className={styles.lines} aria-hidden="true"><span /><span /><span /></div>
       )}
       <figcaption>
         <strong>{name ?? "Testimonial pending"}</strong>
-        {carousel && location && <span>{location}</span>}
-        {carousel && project && <span>{project}</span>}
+        {location && <span>{location}</span>}
+        {project && <span>{project}</span>}
       </figcaption>
     </figure>
   );

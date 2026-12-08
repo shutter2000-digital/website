@@ -14,13 +14,11 @@ export const metadata: Metadata = { title, description };
 export default function TestimonialsPage() {
   return (
     <div className={layout.page}>
-      <PageMasthead title={title} description={description} />
-      <section className={layout.panel} aria-labelledby="customer-reviews">
+      <PageMasthead title={title} description={description} image="/images/headings/gates.webp" />
+      <section className={`${layout.panel} ${styles.reviews}`} aria-labelledby="customer-reviews">
         <div className={layout.container}>
-          <div className={styles.summary}>
-            <h2 id="customer-reviews">Customer reviews</h2>
-            {testimonials.some(({ quote }) => !quote) && <p>Verified testimonials will appear here once approved.</p>}
-          </div>
+          <h2 className={styles.title} id="customer-reviews">Customer reviews</h2>
+          {testimonials.some(({ quote }) => !quote) && <p>Verified testimonials will appear here once approved.</p>}
           <ul className={styles.grid} role="list" aria-labelledby="customer-reviews">
             {testimonials.map((testimonial) => (
               <li key={testimonial.id}><TestimonialCard {...testimonial} /></li>

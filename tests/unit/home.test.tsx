@@ -78,10 +78,9 @@ describe("homepage wireframe", () => {
     expect(partners.getAllByRole("img")).toHaveLength(21);
   });
 
-  it("puts testimonial details in the carousel card attribution", () => {
+  it("puts testimonial details in the shared card attribution", () => {
     render(<TestimonialCard
       id="fixture"
-      variant="carousel"
       quote="Example quote"
       name="Example author"
       location="Example location"

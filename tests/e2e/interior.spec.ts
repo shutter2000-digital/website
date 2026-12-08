@@ -118,6 +118,10 @@ test("renders the Contact layout and updates the local enquiry action", async ({
 
 test("opens Testimonials from the homepage and Company footer and lays out the review cards", async ({ page }) => {
   await page.goto("/");
+  const homeCard = page.getByRole("list", { name: "Customer testimonials" }).locator("figure").first();
+  const homeCardBackground = await homeCard.evaluate((card) => getComputedStyle(card).backgroundImage);
+  const homeQuoteSize = await homeCard.locator("blockquote").evaluate((quote) => parseFloat(getComputedStyle(quote).fontSize));
+  expect(homeCardBackground).toContain("linear-gradient");
   await page.getByRole("link", { name: "View more testimonials" }).press("Enter");
   await expect(page).toHaveURL("/testimonials");
 
@@ -125,13 +129,21 @@ test("opens Testimonials from the homepage and Company footer and lays out the r
   const breadcrumb = main.getByRole("navigation", { name: "Breadcrumb" });
   const reviews = main.getByRole("list", { name: "Customer reviews" });
   await expect(main.getByRole("heading", { level: 1, name: "Testimonials" })).toBeVisible();
+  const mastheadImage = main.getByRole("region", { name: "Testimonials" }).locator("img");
+  await expect(mastheadImage).toHaveAttribute("src", /gates\.webp/);
+  await expect.poll(() => mastheadImage.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await expect(breadcrumb.getByText("Testimonials")).toHaveAttribute("aria-current", "page");
   await expect(reviews.getByRole("listitem")).toHaveCount(6);
   await expect(reviews.locator("img, svg")).toHaveCount(0);
   await expect(reviews.locator("blockquote")).toHaveCount(6);
   await expect(reviews.getByText("Thimira Nirasha", { exact: true })).toBeVisible();
+  await expect(reviews.locator("figure").first()).toHaveCSS("background-image", homeCardBackground);
+  const gridQuote = reviews.locator("blockquote").first();
+  await expect(gridQuote).toHaveCSS("font-style", "italic");
+  expect(await gridQuote.evaluate((quote) => parseFloat(getComputedStyle(quote).fontSize))).toBeLessThan(homeQuoteSize);
+  await expect(reviews.locator("figcaption").first()).toHaveCSS("text-transform", "uppercase");
 
-  for (const [width, columns] of [[320, 1], [575, 1], [576, 2], [767, 2], [768, 3], [1440, 3]]) {
+  for (const [width, columns] of [[320, 1], [575, 1], [576, 2], [1023, 2], [1024, 3], [1440, 3]]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await reviews.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length)).toBe(columns);
     expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBe(width);
