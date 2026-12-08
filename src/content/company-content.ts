@@ -6,10 +6,10 @@ export const companyLogo = {
 };
 
 export const companyStatistics = [
-  { label: "Projects completed", value: "13,691" },
-  { label: "Years of experience", value: "25" },
-  { label: "Satisfied clients", value: "3,725" },
-  { label: "Workers employed", value: "63" },
+  { label: "Projects completed", value: 13691 },
+  { label: "Years of experience", value: 25 },
+  { label: "Satisfied clients", value: 3725 },
+  { label: "Workers employed", value: 63 },
 ] as const;
 
 export const aboutCompany = {
@@ -27,7 +27,9 @@ export const aboutCompany = {
 } as const;
 
 export const companyQuote = {
-  title: "Get a quote",
-  description: "Tell us what you need for your roller door, shutter, or gate project.",
+  eyebrow: "Begin your project",
+  title: "Let’s bring your plans to life",
+  titleEmphasis: "together.",
+  description: "Tell us about your home, commercial build, or development. We’ll walk you through the roller door, shutter, and gate options, help you choose what suits your space, and provide a clear quote.",
   label: "Contact us",
 };

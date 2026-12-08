@@ -3,7 +3,6 @@ import { PageMasthead } from "@/components/wireframe/page-masthead";
 import { QuotePrompt } from "@/components/wireframe/quote-prompt";
 import { TestimonialCard } from "@/components/wireframe/testimonial-card";
 import layout from "@/components/wireframe/interior.module.css";
-import { companyQuote } from "@/content/company-content";
 import { testimonials } from "@/content/testimonials";
 import styles from "./testimonials.module.css";
 
@@ -29,7 +28,12 @@ export default function TestimonialsPage() {
           </ul>
         </div>
       </section>
-      <QuotePrompt {...companyQuote} title="Planning your own project?" label="Get a quote" href="/contact" />
+      <QuotePrompt
+        title="Planning your own project?"
+        description="Tell us what you need for your roller door, shutter, or gate project."
+        label="Get a quote"
+        href="/contact"
+      />
     </div>
   );
 }

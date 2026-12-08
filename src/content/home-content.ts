@@ -1,4 +1,4 @@
-import { products, services, type ProductSlug } from "./site-navigation";
+import { products, type ProductSlug } from "./site-navigation";
 import type { SiteImage } from "./media";
 
 type ProductCard = {
@@ -24,17 +24,9 @@ export const hero: {
 };
 
 export const directoryIntroductions = {
-  services: "Explore smart access for your door or gate, arrange repairs and servicing, or use your shop shutter to display your branding.",
+  services: "Services for roller doors, shutters, and gates.",
   products: "Browse custom roller doors and shutters, automatic and retractable gates, and the hardware used to operate and secure them.",
 };
-
-const serviceImages: Partial<Record<(typeof services)[number]["id"], SiteImage>> = {};
-
-export const homeServices = services.map((service) => ({
-  ...service,
-  description: service.summary,
-  image: serviceImages[service.id],
-}));
 
 const productDetails: Record<ProductSlug, ProductCard> = {
   "roller-doors": {

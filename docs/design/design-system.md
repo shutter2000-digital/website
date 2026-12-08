@@ -1,4 +1,4 @@
-﻿# Website design system
+# Website design system
 
 The preview uses a light public theme and a distinct review shell. The design system builds on the shared tokens and accessible shell from [WEB-003](https://github.com/shutter2000-digital/website/issues/3).
 
@@ -15,7 +15,9 @@ The preview uses a light public theme and a distinct review shell. The design sy
 | `control-disabled`, `control-selected`, `gallery-control-hover` and their foregrounds | Control states with context-specific treatment |
 | `header-menu-background`, `header-menu-highlight` | Solid white desktop disclosure panels and mobile navigation, with a light red tint on hovered or keyboard-focused dropdown rows |
 | `testimonial-card-highlight`, `testimonial-card-background` | Translucent blush gradient for homepage testimonial cards |
+| `services-background`, `services-foreground`, `services-muted-foreground`, `services-divider`, `services-hover` | White homepage service directory, dark headings, muted copy, subtle dividers, and light gray card highlight |
 | `quote-background`, `quote-foreground`, `quote-scrim` | Quote banner fallback surface, text and focus outline, and contrast over the image |
+| `photo-heading-background`, `photo-heading-foreground`, `photo-heading-scrim` | Photo heading fallback surface, white text and focus rings, and the dark gradient |
 | Header, masthead, popover, preview, skip-link, media, viewer, and footer roles | Surfaces and content with independent visual requirements |
 | `success`, `warning`, `info`, `destructive` and their foregrounds | Labeled feedback states |
 
@@ -30,9 +32,21 @@ The theme imports the [shared footer stylesheet](../../src/components/layout/sit
 - Public controls and panels use square edges and flat surfaces. The preview guide and skip link use Tailwind radii. Use the existing radius and shadow scales when a reviewed design needs them.
 - Keep transitions short and local to the interaction. The project preview honors reduced motion and hover capability in its existing client logic.
 
-The sticky header uses a transparent company logo linking to Home and Inter navigation. It uses a 30% white surface at the top and solid white after scrolling or while the mobile menu is open. Desktop disclosures and the mobile menu use solid white. Dropdown rows use a light red background on hover and keyboard focus. The header height sets the in-page scroll offset. The top-level links, **Menu**, and **Contact Us** use `0.8rem` labels. Disclosure links use `.875rem`. A 1 px underline tracks hover, focus, and current or expanded state. Desktop panels align with their triggers and support hover, click, and keyboard activation. Mobile disclosures support tap and keyboard activation.
+The sticky header uses a transparent company logo linking to Home and Inter navigation. It uses a 30% white surface at the top and solid white after scrolling or while the mobile menu is open. Desktop disclosures and the mobile menu use solid white. Dropdown rows use a light red background on hover and keyboard focus. The header height sets the in-page scroll offset. The top-level links, **Menu**, and **Contact Us** use `0.8rem` labels, while disclosure links use `.875rem`. A 1 px underline tracks hover, focus, and current or expanded state. Desktop panels align with their triggers and support hover, click, and keyboard activation. Mobile disclosures support tap and keyboard activation.
 
 The full-width homepage hero pairs a Georgia headline with a red quote action and a project text link. It uses the Norfolk home photograph approved for the prototype, with the image extending behind the header and fading into the copy area.
+
+Home and About Us share a statistics strip on the muted surface. Use the Georgia display stack for lining, tabular numerals and local Inter for uppercase labels with moderate letter spacing. Use four columns from `48rem` and a two-by-two grid below, with thin dividers between figures. Set the archive attribution below the grid in Inter.
+
+The figures count up together once over 900 ms when the grid first enters the viewport. Show the final values immediately with reduced motion or JavaScript disabled. Assistive technology always gets the final values.
+
+Page photo headings use Georgia over a full-width decorative image with a dark gradient. Keep the heading, summary, and breadcrumb as HTML. The masthead preloads its image and uses an `h1`. The two homepage directories use text headings.
+
+The Projects portfolio uses the shared photo masthead and Georgia card titles. The gallery shifts to staggered columns with landscape and square covers at `48rem`. Card captions use the standard border, brand red for hover and keyboard focus, and the shared focus outline.
+
+The homepage service directory pairs dark serif headings and muted descriptions with a white surface. Brand-red Lucide icons use a 56–64 px square footprint. Smart access uses a smartphone, repair uses a spanner inside a square, and branding uses a paintbrush inside a shutter outline with horizontal slats. Three full-card links sit in columns from `48rem` and stack at narrower widths. A thin top rule and arrow mark each card. Hover and keyboard focus tint the card light gray and underline its title. The shared dark outline marks keyboard focus.
+
+Below the homepage service cards, the white repair callout uses a large Georgia heading, a vertical brand-red rule, and a short explanation. The copy and actions stack below `48rem` and sit side by side from `48rem`. Use the square primary button with a decorative Lucide Phone icon and a muted red preview state. Explain why calls are unavailable and keep **See repair services** underlined and keyboard accessible.
 
 The homepage product directory uses tall, full-bleed photo cards. A translucent white gradient starts below the midpoint. The stronger white shade and soft blur on the Retractable Door card feather into the lattice below the midpoint and build gradually behind the copy. The product copy sits low on the photo in near-black, with the Georgia title and description both left-aligned. Use compact type so **Roller Shutter Door** fits on one line. The **Explore product** action and Lucide arrow are vertically centered in a row inset from the bottom and right edges. Hovering anywhere on the card brightens the photo, reveals a 1 px red frame inside the edge, and draws an underline from left to right beneath the action label. These effects appear immediately with reduced motion. The whole card is one link with a visible keyboard focus outline. Center the grid within a `76rem` maximum width and leave visible gutters between cards. Show one column below `40rem`, two from `40rem`, and three from `62rem`.
 
@@ -40,11 +54,13 @@ Homepage testimonial cards use a translucent blush surface and Space Mono byline
 
 The full-width strip displays the 21 approved partner marks from the earlier prototype. It loops right to left in two minutes with faded edges and exposes one list to assistive technology. With reduced motion it displays a static grid.
 
-The closing quote banner uses a decorative synthetic image, a scrim, a white outline for keyboard focus, and a red primary action with an uppercase Space Mono label and Lucide arrow. The action opens Contact Us.
+All 14 public pages close with the shared full-width quote banner. Use a decorative roller-door image and a scrim with a light Cormorant Garamond heading and Inter supporting copy where supplied. On Home, About Us, Contact Us, and the product pages, introduce **Let’s bring your plans to life together.** with the uppercase Space Mono label **Begin your project**. Set *together.* on its own italic line and place a thin rule below it before the supporting copy. Use a red primary action with an uppercase Space Mono label, a Lucide arrow, and a white keyboard focus outline. Keep the existing project, testimonial, and service enquiry labels. The action opens Contact Us, where **Go to enquiry form** jumps to the enquiry preview. [Cormorant Garamond font license](../../public/fonts/OFL-cormorant-garamond.txt)
+
+The Smart Access detail uses Georgia display headings, the `smart-access-surface` paper background for the feature topics, and the primary red compatibility action. Its illustrative `16:10` introduction photo uses a static figure with a caption. From 768 px, the image sits to the right of the introduction in the wider column. On narrower screens the introduction and action come first.
 
 ## Components and accessibility
 
-- Use [Button and ButtonLink](../../src/components/ui/button.tsx) for working and navigational actions respectively. Use `primary` for the main action and `outline` for a supporting action. Use `size="icon"` for square outlined icon buttons and `gallery` for scroll-gallery controls. Use native `disabled` and `aria-pressed` as appropriate. Preserve native links for fragment jumps. Homepage service cards use the accent surface and foreground on hover, with an underlined title.
+- Use [Button and ButtonLink](../../src/components/ui/button.tsx) for working and navigational actions respectively. Use `primary` for the main action and `outline` for a supporting action. Use `size="icon"` for square outlined icon buttons and `gallery` for scroll-gallery controls. Use native `disabled` and `aria-pressed` as appropriate. Preserve native links for fragment jumps.
 - Use [Input, Textarea, FieldLabel, FieldHint, and FieldError](../../src/components/ui/field.tsx) for fields. Associate labels through nesting or `htmlFor` and an ID. Set `aria-invalid` when validation fails and associate hints and errors with `aria-describedby`. Contact remains a disabled, non-submitting preview.
 - Pair status colors with text. Keep keyboard focus visible on each surface, preserve focus when closing the viewer or navigation, and use named Lucide imports with inherited color. Decorative SVGs use `aria-hidden="true"` and `focusable="false"`. Icon-only controls need accessible names.
 - Keep native disclosures, the photo viewer, and scroll galleries in their current components. Shadcn token names make future adoption possible. Review one component and its dependencies when a specific interaction warrants it.

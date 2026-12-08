@@ -3,7 +3,9 @@ import { FieldLabel, Input, Textarea } from "@/components/ui/field";
 import type { Metadata } from "next";
 import { MediaSlot } from "@/components/wireframe/media-slot";
 import { PageMasthead } from "@/components/wireframe/page-masthead";
+import { QuotePrompt } from "@/components/wireframe/quote-prompt";
 import layout from "@/components/wireframe/interior.module.css";
+import { companyQuote } from "@/content/company-content";
 import { contactContent, enquiryFields } from "@/content/contact";
 import styles from "./contact.module.css";
 
@@ -14,7 +16,7 @@ export default function ContactPage() {
 
   return (
     <div className={layout.page}>
-      <PageMasthead title={title} description={summary} />
+      <PageMasthead title={title} description={summary} image="/images/headings/contact.webp" />
       <div className={layout.panel}>
         <div className={`${layout.container} ${layout.row} ${styles.contactRow}`}>
           <section aria-labelledby="contact-details">
@@ -32,9 +34,9 @@ export default function ContactPage() {
               <dd><a href={`mailto:${email}`}>{email}</a></dd>
             </dl>
           </section>
-          <section aria-labelledby="contact-enquiry">
+          <section id="contact-form" aria-labelledby="contact-enquiry" tabIndex={-1}>
             <h2 id="contact-enquiry">Get in touch with us</h2>
-            <div id="contact-form" className={styles.enquiry}>
+            <div className={styles.enquiry}>
               <p>{formStatus}</p>
               <div className={styles.fields} role="group" aria-label="Enquiry fields">
                 {enquiryFields.map(({ id, label, type, required }) => (
@@ -60,6 +62,7 @@ export default function ContactPage() {
           <MediaSlot label={showroom.map} sizes="(min-width: 80rem) 41rem, (min-width: 48rem) 54vw, 92vw" exposePlaceholder />
         </div>
       </section>
+      <QuotePrompt {...companyQuote} label="Go to enquiry form" href="#contact-form" />
     </div>
   );
 }

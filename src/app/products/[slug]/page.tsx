@@ -28,7 +28,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <div className={layout.page}>
-      <PageMasthead title={product.title} description={product.summary} parent={{ label: "Products", href: "/#products" }} />
+      <PageMasthead
+        title={product.title}
+        description={product.summary}
+        parent={{ label: "Products", href: "/#products" }}
+        image={product.headingImage ?? `/images/headings/${product.id}.webp`}
+      />
       <section className={layout.panel} aria-labelledby="product-options-title">
         <div className={layout.container}>
           <h2 id="product-options-title">{product.options.length > 1 ? "Available options" : "Product details"}</h2>

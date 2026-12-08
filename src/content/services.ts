@@ -1,11 +1,12 @@
-import type { GalleryPhotos } from "./media";
+import type { GalleryPhotos, SiteImage } from "./media";
 import { services, type ServiceSlug } from "./site-navigation";
 
 type ServiceDetail = {
   heading: string;
+  headingImage: string;
   description: string;
   action: { type: "contact" | "repair"; label: string } | { type: "samples"; label: string; heading: string };
-  photos: GalleryPhotos;
+  media: { type: "image"; image: SiteImage; caption: string } | { type: "gallery"; photos: GalleryPhotos };
   topics?: { title: string; items: readonly { title: string; description: string }[] };
   enquiry: { title: string; label: string };
 };
@@ -13,9 +14,17 @@ type ServiceDetail = {
 const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   "smart-mobile-access": {
     heading: "Control your door from your phone",
+    headingImage: "/images/headings/smart-mobile-access-phone.webp",
     description: "Use a phone to operate or monitor a compatible garage door or motorised gate at a home, office, factory, or warehouse. Have your door type and opener model ready when asking about compatibility.",
     action: { type: "contact", label: "Ask about compatibility" },
-    photos: [{ caption: "Smart access app and controller" }],
+    media: {
+      type: "image",
+      image: {
+        src: "/images/smart-mobile-access-control.webp",
+        alt: "A phone on a stand shows door controls beside a partially open steel roller door",
+      },
+      caption: "Illustrative smart access setup",
+    },
     topics: {
       title: "What you can do with the app",
       items: [
@@ -28,9 +37,10 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   },
   "door-repair-and-services": {
     heading: "Get your roller door working again",
+    headingImage: "/images/headings/door-repair-and-services-tools.webp",
     description: "Request servicing or repairs for a garage door. Tell the service team the type of door, its location, and what happens when you try to open or close it.",
     action: { type: "repair", label: "Call for repairs" },
-    photos: [{ caption: "Shutter 2000 service van" }],
+    media: { type: "gallery", photos: [{ caption: "Shutter 2000 service van" }] },
     topics: {
       title: "How we can help",
       items: [
@@ -43,9 +53,13 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   },
   "door-branding": {
     heading: "Put your brand on your shutter",
+    headingImage: "/images/headings/door-branding.webp",
     description: "Add graphics for your business, products, or services to a shop or office shutter so they remain visible when it is closed. Share the shutter’s approximate size, a photo, and the artwork or wording you want to display.",
     action: { type: "samples", label: "View branding samples", heading: "Door branding samples" },
-    photos: [{ caption: "Promotional storefront graphics" }, { caption: "Multi-brand shutter graphics" }],
+    media: {
+      type: "gallery",
+      photos: [{ caption: "Promotional storefront graphics" }, { caption: "Multi-brand shutter graphics" }],
+    },
     enquiry: { title: "Planning your door branding?", label: "Get a branding quote" },
   },
 };

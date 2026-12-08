@@ -149,11 +149,15 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
                     className={styles.cover}
                     sizes="(min-width: 70rem) 31rem, (min-width: 48rem) 45vw, 92vw"
                   />
-                  <span className={styles.caption}>
-                    <strong id={`${project.id}-title`}>{project.title}</strong>
-                    <span id={`${project.id}-work`}>{project.work}</span>
+                  <span className={styles.details}>
+                    <span className={styles.caption}>
+                      <strong id={`${project.id}-title`}>{project.title}</strong>
+                      <span id={`${project.id}-work`}>
+                        {project.work}{project.location && ` · ${project.location}`}
+                      </span>
+                    </span>
+                    <span className={styles.view}><Expand size={16} aria-hidden="true" focusable="false" /></span>
                   </span>
-                  <span className={styles.view}><Expand size={16} aria-hidden="true" focusable="false" /></span>
                 </button>
               </li>
             );

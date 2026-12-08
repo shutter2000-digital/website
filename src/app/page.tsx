@@ -1,13 +1,15 @@
 import { Button, ButtonLink } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Paintbrush, PanelTop, Phone, Smartphone, Square, Wrench } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { PartnerLogoSlideshow } from "@/components/home/partner-logo-slideshow";
 import { TestimonialCarousel } from "@/components/home/testimonial-carousel";
 import { TestimonialCard } from "@/components/wireframe/testimonial-card";
 import { testimonials } from "@/content/testimonials";
 import { ScrollGallery } from "@/components/wireframe/scroll-gallery";
 import { MediaSlot } from "@/components/wireframe/media-slot";
+import { QuotePrompt } from "@/components/wireframe/quote-prompt";
 import styles from "@/components/home/home.module.css";
 import productStyles from "@/components/home/product-grid.module.css";
 import { CompanyStatistics } from "@/components/wireframe/company-statistics";
@@ -15,10 +17,29 @@ import {
   directoryIntroductions,
   hero,
   homeProducts,
-  homeServices,
 } from "@/content/home-content";
 import { featuredProjects } from "@/content/projects";
 import { companyQuote } from "@/content/company-content";
+import { services, type ServiceSlug } from "@/content/site-navigation";
+
+const serviceIconProps = { strokeWidth: 1.5, "aria-hidden": true, focusable: "false" } as const;
+
+const serviceIcons = {
+  "smart-mobile-access": <Smartphone {...serviceIconProps} />,
+  "door-repair-and-services": (
+    <>
+      <Square {...serviceIconProps} />
+      <Wrench className={styles.repairSpanner} {...serviceIconProps} />
+    </>
+  ),
+  "door-branding": (
+    <>
+      <PanelTop {...serviceIconProps} />
+      <span className={styles.shutterSlat} />
+      <Paintbrush className={styles.shutterBrush} {...serviceIconProps} />
+    </>
+  ),
+} satisfies Record<ServiceSlug, ReactNode>;
 
 export default function HomePage() {
   return (
@@ -44,27 +65,35 @@ export default function HomePage() {
 
       <CompanyStatistics />
 
-      <section id="services" className={styles.section} aria-labelledby="home-services-title">
+      <section id="services" className={styles.services} aria-labelledby="home-services-title">
         <div className={styles.container}>
-          <h2 id="home-services-title">What we do</h2>
-          <p className={styles.directoryIntro}>{directoryIntroductions.services}</p>
+          <h2 id="home-services-title">What we <em>do</em></h2>
+          <p className={styles.servicesIntro}>{directoryIntroductions.services}</p>
           <ul className={styles.servicesGrid} role="list">
-            {homeServices.map(({ id, title, description, image, href }) => (
+            {services.map(({ id, title, summary, href }) => (
               <li key={id}>
-                <Link className={styles.serviceCard} href={href}>
-                  <MediaSlot image={image} className={styles.serviceMedia} sizes="2rem" />
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{description}</p>
-                  </div>
-                  <ArrowRight size={16} aria-hidden="true" focusable="false" />
+                <Link className={styles.serviceCard} href={href} aria-labelledby={`${id}-title`}>
+                  <span className={styles.serviceIcon} aria-hidden="true">{serviceIcons[id]}</span>
+                  <ArrowRight size={18} aria-hidden="true" focusable="false" />
+                  <h3 id={`${id}-title`}>{title}</h3>
+                  <p>{summary}</p>
                 </Link>
               </li>
             ))}
           </ul>
-          <div className={styles.repairCallout}>
-            <p><strong>Need a repair or service?</strong></p>
-            <Button variant="primary" className={styles.repairButton} disabled>Call for repairs</Button>
+          <div className={styles.repairCallout} role="group" aria-labelledby="home-repair-title">
+            <div className={styles.repairCopy}>
+              <h3 id="home-repair-title">Need a repair or service?</h3>
+              <p>Roller door repairs and routine servicing.</p>
+            </div>
+            <div className={styles.repairActions}>
+              <Button variant="primary" className={styles.repairButton} disabled aria-describedby="home-repair-availability">
+                <Phone size={20} aria-hidden="true" focusable="false" />
+                Call for repairs
+              </Button>
+              <p id="home-repair-availability">Calls are unavailable in this preview.</p>
+              <Link className={styles.repairLink} href="/services/door-repair-and-services">See repair services</Link>
+            </div>
           </div>
         </div>
       </section>
@@ -156,23 +185,7 @@ export default function HomePage() {
         <PartnerLogoSlideshow />
       </section>
 
-      <section className={styles.quoteSection} aria-labelledby="home-quote-title">
-        <div className={styles.quoteMedia}>
-          <Image
-            src="/images/home-quote-roller-door.webp"
-            alt=""
-            fill
-            sizes="(max-width: 44rem) 44rem, 100vw"
-          />
-        </div>
-        <div className={`${styles.container} ${styles.quoteCopy}`}>
-          <h2 className={styles.quoteTitle} id="home-quote-title">{companyQuote.title}</h2>
-          <p>{companyQuote.description}</p>
-          <ButtonLink className={styles.quoteAction} variant="primary" href="/contact">
-            {companyQuote.label} <ArrowRight size={16} aria-hidden="true" focusable="false" />
-          </ButtonLink>
-        </div>
-      </section>
+      <QuotePrompt {...companyQuote} href="/contact" />
     </div>
   );
 }

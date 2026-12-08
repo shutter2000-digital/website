@@ -1,23 +1,38 @@
 .portfolio { --interior-width: 64rem; }
+
 .index { padding-block-start: clamp(1.25rem, 3vw, 2.5rem); }
-.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .grid { display: grid; align-items: start; gap: clamp(1.75rem, 4vw, 3rem); }
 .loadMore { display: flex; width: fit-content; max-width: 100%; margin-block-start: 1.5rem; margin-inline-start: auto; }
 
 .card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: .7rem;
+  gap: .85rem;
   width: 100%;
   text-align: start;
   cursor: pointer;
 }
 
-.card:hover strong { text-decoration: underline; }
-.cover { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+.cover { aspect-ratio: 4 / 3; }
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  border-block-start: 1px solid var(--border);
+  padding-block-start: .8rem;
+}
+
+.card:is(:hover, :focus-visible) .details { border-block-start-color: var(--primary); }
+.card:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .15em; }
 .caption { display: grid; gap: .2rem; }
-.caption strong { font-size: clamp(1rem, 2.2vw, 1.35rem); }
+.caption strong {
+  font-family: var(--type-hero-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
 .caption > span { color: var(--muted-foreground); font-size: .88rem; }
 .view { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--border); }
 

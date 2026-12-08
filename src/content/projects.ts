@@ -14,6 +14,7 @@ export type Project = {
   title: string;
   category: Exclude<ProjectFilter, "all">;
   work: string;
+  location?: string;
   squareCover?: boolean;
   photos: GalleryPhotos;
 };
@@ -29,6 +30,7 @@ const projectRecords = {
   },
   "new-manning-market": {
     title: "New Manning Market", category: "commercial", work: "Roller shutter door", squareCover: true,
+    location: "Peliyagoda",
     photos: [{ caption: "Installation overview" }],
   },
   "cinnamon-life": {
@@ -36,12 +38,12 @@ const projectRecords = {
     photos: [{ caption: "Installation overview" }, { caption: "Shutter detail" }],
   },
   softlogic: {
-    title: "Softlogic", category: "commercial", work: "Roller shutter door",
-    photos: [{ caption: "Installation overview" }, { caption: "Shutter detail" }],
+    title: "Softlogic", category: "commercial", work: "Retractable gate",
+    photos: [{ caption: "Installation overview" }, { caption: "Gate detail" }],
   },
   "pitakotte-repair": {
-    title: "Shutter repair example", category: "repairs", work: "Roller shutter repair", squareCover: true,
-    photos: [{ caption: "Before repair" }, { caption: "After repair" }],
+    title: "Pitakotte shutter repair", category: "repairs", work: "Roller shutter repair and repainting", squareCover: true,
+    photos: [{ caption: "Completed" }, { caption: "During repair" }],
   },
 } satisfies Record<string, Omit<Project, "id">>;
 
