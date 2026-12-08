@@ -74,7 +74,6 @@ export default function HomePage() {
               <li key={id}>
                 <Link className={styles.serviceCard} href={href} aria-labelledby={`${id}-title`}>
                   <span className={styles.serviceIcon} aria-hidden="true">{serviceIcons[id]}</span>
-                  <ArrowRight size={18} aria-hidden="true" focusable="false" />
                   <h3 id={`${id}-title`}>{title}</h3>
                   <p>{summary}</p>
                 </Link>
