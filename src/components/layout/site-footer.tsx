@@ -48,7 +48,7 @@ export function SiteFooter() {
             </address>
             <ul className="s2f-links">
               {footer.officePhones.map((phone) => <li key={phone}><a href={`tel:${phone.replaceAll(" ", "")}`}>{phone}</a></li>)}
-              <li>Hotline {footer.hotline}</li>
+              <li className="s2f-hotline">Hotline {footer.hotline}</li>
               <li><a href={`mailto:${footer.email}`}>{footer.email}</a></li>
             </ul>
           </section>

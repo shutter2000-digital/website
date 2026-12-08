@@ -7,11 +7,12 @@
   color: var(--header-foreground);
   font-family: var(--type-site);
   line-height: 1.5;
-  transition: background-color 180ms ease;
+  transition: background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .header[data-scrolled="true"] {
   background-color: var(--header-background);
+  box-shadow: var(--header-scrolled-shadow);
 }
 
 @media (width < 48rem) {
@@ -131,21 +132,26 @@
 .submenu {
   border: 1px solid var(--border);
   color: var(--popover-foreground);
+  margin-block-end: .65rem;
 }
 
 .navigation .submenu a {
-  padding: .6rem .75rem;
+  padding: .65rem .85rem;
+  border-inline-start: 2px solid transparent;
   font-family: var(--type-header-nav);
   font-size: .875rem;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
 .navigation .submenu a[aria-current="page"] {
+  border-inline-start-color: var(--primary);
   text-decoration: underline 1px;
   text-underline-offset: .35em;
 }
 
 .navigation .submenu a:is(:hover, :focus-visible) {
   background-color: var(--header-menu-highlight);
+  border-inline-start-color: var(--primary);
 }
 
 .navigation .submenu a:hover { color: var(--header-menu-hover); }
@@ -178,7 +184,8 @@
     position: absolute;
     inset-block-start: 100%;
     inset-inline-start: 0;
-    width: 15rem;
+    width: 16rem;
+    margin-block-end: 0;
     white-space: normal;
     background: var(--header-menu-background);
   }
@@ -189,5 +196,6 @@
   .menuButton,
   .header .contactAction,
   .navigation > ul > li > a:not(.contactAction),
+  .navigation .submenu a,
   .navigation :is(summary, summary svg) { transition: none; }
 }

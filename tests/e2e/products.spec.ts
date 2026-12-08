@@ -16,7 +16,10 @@ test("renders product categories with ordered, responsive option rows", async ({
     const main = page.getByRole("main");
     await expect(main.getByRole("heading", { level: 1 })).toHaveText(title);
     const headingPhoto = slug === "door-accessories" ? "door-accessories-hardware" : slug;
-    await expectPhotoHeading(main.getByRole("region", { name: title, exact: true }), headingPhoto);
+    const expectedHeadingSource = slug === "fire-resistant-shutters"
+      ? "/images/site-integration/headings/fire-resistant-shutters.jpg"
+      : undefined;
+    await expectPhotoHeading(main.getByRole("region", { name: title, exact: true }), headingPhoto, expectedHeadingSource);
     await expect(main.getByRole("heading", { level: 3 })).toHaveText(optionTitles);
     await expect(main.getByRole("heading", { name: optionTitles.length > 1 ? "Available options" : "Product details" })).toBeVisible();
     await expect(main.getByRole("link", { name: "Contact us", exact: true })).toHaveAttribute("href", "/contact");

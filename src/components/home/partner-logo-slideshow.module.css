@@ -21,10 +21,18 @@
   position: relative;
   width: min(100%, 12rem);
   height: clamp(3.25rem, 8vw, 4.75rem);
+  opacity: .88;
+  transition: opacity 180ms ease;
 }
+
+.item:hover .logo { opacity: 1; }
 
 .logo img { object-fit: contain; }
 .logos[aria-hidden="true"] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .logo { transition: none; }
+}
 
 @media (width >= 36rem) {
   .viewport { --logo-columns: 3; }

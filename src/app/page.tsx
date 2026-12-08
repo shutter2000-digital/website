@@ -141,7 +141,13 @@ export default function HomePage() {
         <ScrollGallery className={styles.projectsGallery} label="Featured projects gallery">
           {featuredProjects.map(({ id, title, work, image }) => (
             <li key={id}>
-              <Link className={styles.projectLink} href={`/projects#${id}`} prefetch={false} scroll={false}>
+              <Link
+                className={styles.projectLink}
+                href={`/projects#${id}`}
+                prefetch={false}
+                scroll={false}
+                aria-label={`${title}, ${work}`}
+              >
                 <MediaSlot
                   image={image}
                   label="Project photo"

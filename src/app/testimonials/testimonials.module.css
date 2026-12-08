@@ -2,9 +2,13 @@
   display: grid;
   align-items: baseline;
   gap: .5rem 1.25rem;
-  padding: clamp(.85rem, 2vw, 1.25rem);
-  background: var(--muted);
-  border: 1px solid var(--border);
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.heading {
+  font-family: var(--type-hero-display);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 400;
 }
 
 .summary p { color: var(--muted-foreground); }
@@ -12,8 +16,7 @@
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  margin-top: 1rem;
+  gap: clamp(1rem, 2.2vw, 1.5rem);
 }
 
 @media (width >= 36rem) {

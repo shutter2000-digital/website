@@ -24,14 +24,16 @@ export default function AboutPage() {
         </div>
       </section>
       <CompanyStatistics />
-      <div className={`${layout.container} ${styles.details}`}>
-        {aboutCompany.sections.map(({ title, text }) => (
-          <section key={title}>
-            <h2>{title}</h2>
-            <div className={layout.rule} />
-            <p>{text}</p>
-          </section>
-        ))}
+      <div className={layout.panel}>
+        <div className={`${layout.container} ${styles.details}`}>
+          {aboutCompany.sections.map(({ title, text }) => (
+            <section key={title} className={styles.pillar}>
+              <h2>{title}</h2>
+              <div className={layout.rule} />
+              <p>{text}</p>
+            </section>
+          ))}
+        </div>
       </div>
       <QuotePrompt {...companyQuote} href="/contact" />
     </div>

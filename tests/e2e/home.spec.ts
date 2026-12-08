@@ -4,7 +4,7 @@ test("shows the full-bleed hero photograph and keeps its actions keyboard access
   await page.goto("/");
 
   const hero = page.getByRole("region", { name: "The ultimate roller door experts." });
-  const image = hero.getByRole("img", { name: "Modern house at dusk with a lit entrance and a dark roller garage door" });
+  const image = hero.getByRole("img", { name: "Red roller door set into a dark exterior wall beside a tree-lined entrance" });
   const quote = hero.getByRole("link", { name: "Get a Quote", exact: true });
   const projects = hero.getByRole("link", { name: "Our Projects", exact: true });
 
@@ -12,7 +12,8 @@ test("shows the full-bleed hero photograph and keeps its actions keyboard access
     "Shutter 2000 Plus",
     "Shutter 2000 Plus manufactures and supplies roller doors, shutters, gates, and door accessories for homes, businesses, and industrial sites.",
   ]);
-  await expect(image).toHaveAttribute("src", /norfolk-homepage-hero\.png/);
+  const optimizedImage = new URL((await image.getAttribute("src"))!, page.url());
+  expect(optimizedImage.searchParams.get("url")).toBe("/images/site-integration/home/hero.jpg");
   await image.evaluate((element: HTMLImageElement) => element.decode());
   await expect(quote).toHaveCSS("background-color", "rgb(220, 26, 34)");
   await expect(quote).toHaveCSS("color", "rgb(255, 255, 255)");

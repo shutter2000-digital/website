@@ -19,6 +19,7 @@
   overflow: hidden;
   background: var(--muted);
   color: var(--product-card-foreground);
+  box-shadow: inset 0 0 0 1px var(--product-card-resting-border);
 }
 
 .image {
@@ -138,19 +139,24 @@
   content: "";
 }
 
-.action svg { color: var(--primary-hover); }
+.action svg {
+  color: var(--primary-hover);
+  transition: transform 180ms ease;
+}
 .card:focus-visible { outline-offset: -4px; }
 
 @media (hover: hover) {
   .card:hover::after { opacity: 1; }
   .card:hover .image { filter: brightness(1.12); }
   .card:hover .actionLabel::after { inline-size: 100%; }
+  .card:hover .action svg { transform: translateX(3px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card::after,
   .image,
-  .actionLabel::after { transition: none; }
+  .actionLabel::after,
+  .action svg { transition: none; }
 }
 
 @media (width >= 40rem) {

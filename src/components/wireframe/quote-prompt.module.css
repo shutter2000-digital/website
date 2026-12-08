@@ -17,16 +17,16 @@
   text-align: center;
 }
 
-.media { position: absolute; z-index: -1; inset: 0; }
+.media { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
 .media img { object-fit: cover; object-position: 82% center; }
 .media::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    color-mix(in srgb, var(--quote-scrim) 38%, transparent),
-    var(--quote-scrim) 47%,
-    color-mix(in srgb, var(--quote-scrim) 75%, transparent)
+    color-mix(in srgb, var(--quote-scrim) 48%, transparent),
+    color-mix(in srgb, var(--quote-scrim) 100%, transparent) 48%,
+    color-mix(in srgb, var(--quote-scrim) 84%, transparent)
   );
 }
 

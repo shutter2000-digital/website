@@ -13,7 +13,7 @@ test("opens services from the shared menu and homepage cards", async ({ page }) 
   await smartLink.press("Enter");
   await expect(page).toHaveURL("/services/smart-mobile-access");
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Easy Access with Smart Mobile App");
-  await expectPhotoHeading(main.getByRole("region", { name: "Easy Access with Smart Mobile App", exact: true }), "smart-mobile-access-phone");
+  await expectPhotoHeading(main.getByRole("region", { name: "Easy Access with Smart Mobile App", exact: true }), "smart-mobile-access-phone", "/images/site-integration/headings/smart-mobile-access.jpg");
 
   if (await menu.isVisible()) await menu.press("Enter");
   await servicesMenu.press("Enter");
@@ -41,7 +41,7 @@ test("opens services from the shared menu and homepage cards", async ({ page }) 
 
   await page.locator("#services").getByRole("link", { name: /Door Repair and Services/ }).click();
   await expect(page).toHaveURL("/services/door-repair-and-services");
-  await expectPhotoHeading(main.getByRole("region", { name: "Door Repair and Services", exact: true }), "door-repair-and-services-tools");
+  await expectPhotoHeading(main.getByRole("region", { name: "Door Repair and Services", exact: true }), "door-repair-and-services-tools", "/images/site-integration/headings/door-repair-and-services.jpg");
   await expect(main.getByRole("heading", { level: 3 })).toHaveText(["Door repair", "Routine servicing", "After-sales support"]);
   await expect(main.getByRole("button", { name: "Call for repairs" })).toBeDisabled();
   await expect(main.locator('a[href^="tel:"]')).toHaveCount(0);
@@ -53,7 +53,7 @@ test("jumps to branding samples and restores inline position and focus after enl
   await page.goto("/");
   await page.locator("#services").getByRole("link", { name: /Door Branding/ }).click();
   await expect(page).toHaveURL("/services/door-branding");
-  await expectPhotoHeading(page.getByRole("region", { name: "Door Branding", exact: true }), "door-branding");
+  await expectPhotoHeading(page.getByRole("region", { name: "Door Branding", exact: true }), "door-branding", "/images/site-integration/headings/door-branding.jpg");
   await page.getByRole("link", { name: "View branding samples" }).press("Enter");
   await expect(page).toHaveURL("/services/door-branding#branding-samples");
   const heading = page.getByRole("heading", { name: "Door branding samples" });

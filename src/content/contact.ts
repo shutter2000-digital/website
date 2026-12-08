@@ -18,7 +18,10 @@ export const contactContent = {
   showroom: {
     title: "Visit our showroom",
     address: footer.address.join(", "),
-    map: "Showroom map placeholder",
+    map: {
+      embedUrl: "https://www.google.com/maps?output=embed&q=6.8435863%2C79.8737727&z=17",
+      directionsUrl: "https://maps.app.goo.gl/E6LVtLf1XK4nHvSb8",
+    },
   },
 };
 

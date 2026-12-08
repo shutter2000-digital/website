@@ -44,7 +44,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
             <p>{description}</p>
             {action.type === "samples" && <ButtonLink variant="primary" href="#branding-samples">{action.label}</ButtonLink>}
             {action.type === "repair" && (
-              <Button variant="primary" disabled>{action.label}</Button>
+              <div className={styles.repairAction}>
+                <Button variant="primary" disabled aria-describedby="service-repair-availability">{action.label}</Button>
+                <p id="service-repair-availability" className={styles.repairNote}>Calls are unavailable in this preview.</p>
+              </div>
             )}
             {action.type === "contact" && (
               <ButtonLink variant="primary" href="/contact">{action.label}</ButtonLink>

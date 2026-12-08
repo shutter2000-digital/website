@@ -101,24 +101,31 @@ export function ProjectGrid({ projects }: { projects: readonly Project[] }) {
     }, 1400);
   }
 
+  const visibleCount = Math.min(limit, matching.length);
+
   return (
     <section className={`${layout.panel} ${styles.index}`} aria-label="Project portfolio">
       <div className={layout.container}>
-        <div ref={filterGroup} className={styles.filters} role="group" aria-label="Filter projects">
-          {filters.map((category) => (
-            <Button
-              key={category}
-              aria-pressed={filter === category}
-              onClick={() => {
-                if (category !== filter) {
-                  resetPreview();
-                  setView({ filter: category, limit: pageSize });
-                }
-              }}
-            >
-              {projectCategories[category]}
-            </Button>
-          ))}
+        <div className={styles.toolbar}>
+          <div ref={filterGroup} className={styles.filters} role="group" aria-label="Filter projects">
+            {filters.map((category) => (
+              <Button
+                key={category}
+                aria-pressed={filter === category}
+                onClick={() => {
+                  if (category !== filter) {
+                    resetPreview();
+                    setView({ filter: category, limit: pageSize });
+                  }
+                }}
+              >
+                {projectCategories[category]}
+              </Button>
+            ))}
+          </div>
+          <p className={styles.count}>
+            Showing {visibleCount} of {matching.length} {matching.length === 1 ? "project" : "projects"}
+          </p>
         </div>
         <ul id="project-grid" className={styles.grid} role="list">
           {matching.slice(0, limit).map((project) => {

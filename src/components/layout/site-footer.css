@@ -56,6 +56,7 @@
 
 .s2-footer h2 {
   margin: 0 0 1.125rem;
+  color: var(--footer-link-hover);
   font: 400 .5625rem/.875rem var(--type-footer-label);
   letter-spacing: .18em;
   text-transform: uppercase;
@@ -90,9 +91,10 @@
 
 .s2-footer .s2f-logo { display: block; width: fit-content; max-width: 100%; }
 .s2-footer .s2f-logo img { display: block; width: auto; height: 2.25rem; max-width: 100%; filter: brightness(0) invert(1); }
-.s2-footer .s2f-description { max-width: 16.25rem; margin: 1.25rem 0 0; }
-.s2-footer address { margin-bottom: .875rem; font-style: normal; }
+.s2-footer .s2f-description { max-width: 18.5rem; margin: 1.25rem 0 0; line-height: 1.6; }
+.s2-footer address { margin-bottom: 1rem; font-style: normal; line-height: 1.6; }
 .s2-footer .s2f-links { display: grid; gap: .625rem; overflow-wrap: anywhere; }
+.s2-footer .s2f-hotline { color: var(--footer-link-hover); font-weight: 400; }
 .s2-footer .s2f-social { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 
 .s2-footer .s2f-social a {

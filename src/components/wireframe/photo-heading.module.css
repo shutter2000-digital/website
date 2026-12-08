@@ -9,7 +9,7 @@
 
 .masthead { min-block-size: clamp(20rem, 35vw, 31rem); }
 .directory { min-block-size: clamp(14rem, 23vw, 21rem); }
-.media { position: absolute; z-index: -1; inset: 0; }
+.media { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
 .media img { object-fit: cover; object-position: 60% center; }
 .media::after {
   content: "";
@@ -17,19 +17,19 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    var(--photo-heading-scrim),
-    color-mix(in srgb, var(--photo-heading-scrim) 84%, transparent) 62%,
-    color-mix(in srgb, var(--photo-heading-scrim) 74%, transparent)
+    color-mix(in srgb, var(--photo-heading-scrim) 105%, transparent),
+    color-mix(in srgb, var(--photo-heading-scrim) 88%, transparent) 58%,
+    color-mix(in srgb, var(--photo-heading-scrim) 72%, transparent)
   );
 }
 
 .copy {
   display: grid;
   justify-items: start;
-  gap: clamp(.5rem, 1vw, .85rem);
+  gap: clamp(.55rem, 1.1vw, .9rem);
   inline-size: min(var(--site-content-width), 100% - 2 * var(--site-gutter));
   margin-inline: auto;
-  padding-block: clamp(1.75rem, 5vw, 4rem);
+  padding-block: clamp(2rem, 5vw, 4.25rem);
 }
 
 .photo .title {
@@ -43,8 +43,14 @@
 }
 
 .directory .title { font-size: clamp(2.25rem, 4.5vw, 4.25rem); }
-.copy p { max-inline-size: 56ch; font-size: clamp(1rem, 1.4vw, 1.125rem); }
-.copy nav { color: inherit; }
+.copy p {
+  max-inline-size: 56ch;
+  color: color-mix(in srgb, var(--photo-heading-foreground) 92%, transparent);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.55;
+}
+.copy nav { color: color-mix(in srgb, var(--photo-heading-foreground) 86%, transparent); }
+.copy nav a:hover { color: var(--photo-heading-foreground); }
 .copy a:focus-visible { outline-color: var(--photo-heading-foreground); }
 
 @media (forced-colors: active) {

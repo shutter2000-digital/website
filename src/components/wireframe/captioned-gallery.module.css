@@ -1,14 +1,29 @@
 .gallery { --gallery-columns: 1; }
 .zoom { position: relative; display: block; width: 100%; cursor: zoom-in; }
+.zoom img { transition: transform 240ms ease; }
+.zoom:is(:hover, :focus-visible) img { transform: scale(1.02); }
 .zoom:focus-visible { outline-offset: -4px; }
 .icon {
   position: absolute;
-  inset: auto .5rem .5rem auto;
+  inset: auto .65rem .65rem auto;
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.125rem;
+  height: 2.125rem;
   border: 1px solid var(--border);
   background: var(--background);
+  color: var(--foreground);
+  box-shadow: var(--control-elevation-shadow);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
-.caption { margin-top: .65rem; color: var(--muted-foreground); font-size: .78rem; letter-spacing: .05em; }
+.zoom:is(:hover, :focus-visible) .icon {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+.caption { margin-top: .7rem; color: var(--muted-foreground); font-size: .8125rem; letter-spacing: .04em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom img,
+  .icon { transition: none; }
+}

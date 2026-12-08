@@ -1,14 +1,30 @@
-.introduction { display: grid; align-items: start; gap: clamp(1rem, 5vw, 4rem); }
+.introduction { display: grid; align-items: start; gap: clamp(1.25rem, 5vw, 4rem); }
+.introduction h2,
+.pillar h2 {
+  font-family: var(--type-hero-display);
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
+  font-weight: 400;
+}
 .introduction .introRule { margin-bottom: 0; }
-.copy { display: grid; gap: .7rem; }
+.copy { display: grid; gap: 1rem; font-size: 1.0625rem; line-height: 1.7; }
 .copy, .details p { color: var(--muted-foreground); }
 
 .details {
   display: grid;
-  gap: clamp(1rem, 3vw, 2rem);
-  padding-block: clamp(1.5rem, 5vw, 3rem);
+  gap: clamp(1.25rem, 3vw, 2rem);
 }
+
+.pillar {
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  border: 1px solid var(--border-subtle);
+  border-block-start: 2px solid var(--primary);
+  background: var(--card);
+}
+
+.pillar .rule { margin-block: .65rem .95rem; }
+.pillar p { line-height: 1.68; }
 
 @media (width >= 48rem) {
   .introduction { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

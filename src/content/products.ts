@@ -1,4 +1,4 @@
-import type { GalleryPhotos } from "./media";
+import type { GalleryPhoto, GalleryPhotos } from "./media";
 import { products, type ProductSlug } from "./site-navigation";
 
 type ProductOption = {
@@ -14,8 +14,22 @@ type ProductDetail = {
   options: readonly [ProductOption, ...ProductOption[]];
 };
 
-function photoPlaceholders(caption: string, count: number): GalleryPhotos {
-  return [{ caption }, ...Array.from({ length: count - 1 }, () => ({ caption }))];
+function productPhotos(
+  folder: string,
+  prefix: string,
+  count: number,
+  caption: string,
+  alt: string,
+): GalleryPhotos {
+  const photo = (index: number): GalleryPhoto => ({
+    caption,
+    image: {
+      src: `/images/site-integration/products/${folder}/${prefix}-${index}.jpg`,
+      alt,
+    },
+  });
+
+  return [photo(1), ...Array.from({ length: count - 1 }, (_, index) => photo(index + 2))];
 }
 
 const productDetails: Record<ProductSlug, ProductDetail> = {
@@ -26,22 +40,22 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
         title: "Coloured roller doors",
         description: "Choose a coloured finish to suit a garage or building exterior and ask about manual, remote, or compatible mobile operation.",
         points: ["Manual or remote operation", "Sizing for your opening"],
-        photos: photoPlaceholders("Coloured roller door installation", 8),
+        photos: productPhotos("roller-doors", "coloured", 8, "Coloured roller door installation", "A coloured roller door fitted across a building entrance."),
       },
       {
         title: "Wood-finished roller doors",
         description: "Ask about wood-look finishes that complement timber features on the building.",
-        photos: photoPlaceholders("Wood-finished roller door installation", 4),
+        photos: productPhotos("roller-doors", "wood-finished", 4, "Wood-finished roller door installation", "A roller door with a wood-look finish fitted across a garage entrance."),
       },
       {
         title: "Polycarbonate doors",
         description: "Ask about see-through panels for spaces and displays that need to stay visible behind a closed door.",
-        photos: photoPlaceholders("Polycarbonate door installation", 4),
+        photos: productPhotos("roller-doors", "polycarbonate", 4, "Polycarbonate door installation", "A see-through polycarbonate roller door fitted in an entrance."),
       },
       {
         title: "High-speed doors",
         description: "Discuss opening speed and traffic flow for spaces where people or goods move through frequently.",
-        photos: photoPlaceholders("High-speed door installation", 4),
+        photos: productPhotos("roller-doors", "high-speed", 4, "High-speed door installation", "A high-speed roller door fitted in a commercial opening."),
       },
     ],
   },
@@ -52,7 +66,7 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
         title: "Steel roller shutters",
         description: "Discuss solid steel shutters for shopfronts, warehouses, or storage spaces.",
         points: ["Manual or motorised operation", "Smart access on compatible setups"],
-        photos: photoPlaceholders("Steel roller shutter installation", 3),
+        photos: productPhotos("roller-shutters", "shutter", 3, "Steel roller shutter installation", "Steel roller shutters installed across commercial openings."),
       },
       {
         title: "Polycarbonate roller shutters",
@@ -67,32 +81,36 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
       {
         title: "Wicket gates",
         description: "Consider a separate entrance for people arriving on foot.",
-        photos: photoPlaceholders("Wicket gate installation", 24),
+        photos: productPhotos("gates", "wicket", 24, "Wicket gate installation", "A pedestrian gate with a metal frame."),
       },
       {
         title: "Barrier gates",
         description: "Ask about a lifting-arm barrier for vehicle access at an entry or exit.",
-        photos: [{ caption: "Vehicle barrier gate" }],
+        photos: productPhotos("gates", "barrier", 1, "Vehicle barrier gate", "A lifting-arm vehicle barrier across an entrance."),
       },
       {
         title: "Swing gates",
         description: "Allow room for hinged gate leaves to travel across the entrance.",
-        photos: [{ caption: "Swing gate installation" }],
+        photos: productPhotos("gates", "swing", 1, "Swing gate installation", "A pair of metal swing gates at a driveway entrance."),
       },
       {
         title: "Sliding gates",
         description: "Check the side clearance available for a gate to move along the entrance.",
-        photos: [{ caption: "Sliding gate installation" }],
+        photos: productPhotos("gates", "sliding", 1, "Sliding gate installation", "A metal sliding gate set across a paved entrance."),
       },
     ],
   },
   "fire-resistant-shutters": {
     summary: "The archived catalogue lists fire-resistant shutter options for openings in shopping malls, warehouses, factories, and hospitals.",
+    headingImage: "/images/site-integration/headings/fire-resistant-shutters.jpg",
     options: [
       {
         title: "Fire-resistant shutters",
         description: "Discuss the opening and the site's fire safety requirements when enquiring about a shutter for a shopping mall, warehouse, factory, or hospital.",
-        photos: [{ caption: "Shutter installation in progress" }, { caption: "Installed fire-resistant shutter" }],
+        photos: [
+          { caption: "Shutter installation in progress", image: { src: "/images/site-integration/products/fire-resistant-shutters/fire-resistant-1.jpg", alt: "Workers at a commercial shutter installation site." } },
+          { caption: "Installed fire-resistant shutter", image: { src: "/images/site-integration/products/fire-resistant-shutters/fire-resistant-2.jpg", alt: "A metal fire-resistant shutter fitted in a concrete opening." } },
+        ],
       },
     ],
   },
@@ -102,7 +120,10 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
       {
         title: "Retractable security gates",
         description: "Check the space needed for a folding grille to retract to one side and extend across the entrance.",
-        photos: [{ caption: "Retractable grille at a commercial entrance" }, { caption: "Retractable grille detail" }],
+        photos: [
+          { caption: "Retractable grille at a commercial entrance", image: { src: "/images/site-integration/products/retractable-gates/retractable-1.jpg", alt: "A black folding security grille beside a shopping mall escalator." } },
+          { caption: "Retractable grille detail", image: { src: "/images/site-integration/products/retractable-gates/retractable-2.jpg", alt: "A folding metal security grille extended across a commercial entrance." } },
+        ],
       },
     ],
   },
@@ -113,17 +134,27 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
       {
         title: "Locks and latches",
         description: "Match the lock or latch to the way the door or shutter closes.",
-        photos: [{ caption: "Keyed lock examples" }, { caption: "Latch and catch examples" }, { caption: "Shutter lock hardware" }],
+        photos: [
+          { caption: "Door locks and keys", image: { src: "/images/site-integration/products/door-accessories/accessory-1.jpg", alt: "Several metal door locks and keys." } },
+          { caption: "Shutter latches", image: { src: "/images/site-integration/products/door-accessories/accessory-3.jpg", alt: "Metal latches and catches for doors and shutters." } },
+          { caption: "Sliding bolts and latch fittings", image: { src: "/images/site-integration/products/door-accessories/accessory-5.jpg", alt: "A metal sliding bolt and door latch fittings." } },
+        ],
       },
       {
         title: "Operating hardware",
         description: "Share your existing door or shutter type when asking about manual operating hardware.",
-        photos: [{ caption: "Manual operating handle" }, { caption: "Roller door assembly" }],
+        photos: [
+          { caption: "Manual shutter operating handle", image: { src: "/images/site-integration/products/door-accessories/accessory-4.jpg", alt: "A long manual shutter operating handle." } },
+          { caption: "Roller shutter assembly", image: { src: "/images/site-integration/products/door-accessories/accessory-2.jpg", alt: "A roller shutter assembly with its metal curtain and mounting hardware." } },
+        ],
       },
       {
         title: "Springs and fittings",
         description: "Use the door model or details of the existing part to check which replacement hardware fits.",
-        photos: [{ caption: "Spring examples" }, { caption: "Round mounting fitting" }],
+        photos: [
+          { caption: "Roller-door tension springs", image: { src: "/images/site-integration/products/door-accessories/accessory-6.jpg", alt: "Three metal tension springs used with roller doors." } },
+          { caption: "Round shutter mounting plate", image: { src: "/images/site-integration/products/door-accessories/accessory-7.jpg", alt: "A round metal mounting plate for shutter hardware." } },
+        ],
       },
     ],
   },

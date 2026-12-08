@@ -18,7 +18,9 @@ The preview uses a light public theme and a distinct review shell. The design sy
 | `services-background`, `services-foreground`, `services-muted-foreground`, `services-divider`, `services-hover` | White homepage service directory, dark headings, muted copy, subtle dividers, and light gray card highlight |
 | `quote-background`, `quote-foreground`, `quote-scrim` | Quote banner fallback surface, text and focus outline, and contrast over the image |
 | `photo-heading-background`, `photo-heading-foreground`, `photo-heading-scrim` | Photo heading fallback surface, white text and focus rings, and the dark gradient |
-| Header, masthead, popover, preview, skip-link, media, viewer, and footer roles | Surfaces and content with independent visual requirements |
+| `viewer`, `viewer-foreground`, `viewer-scrim` | Lightbox dialog surface and backdrop |
+| `header-scrolled-shadow`, `control-elevation-shadow`, `product-card-resting-border` | Sticky header separation when scrolled, floating gallery/dialog control shadow, and subtle hairline inset edge for light-ground product cards |
+| Header, masthead, popover, preview, skip-link, media, and footer roles | Surfaces and content with independent visual requirements |
 | `success`, `warning`, `info`, `destructive` and their foregrounds | Labeled feedback states |
 
 Filled primary actions use `#dc1a22` with white labels. Hover uses `#b9141b`.
@@ -29,7 +31,7 @@ The theme imports the [shared footer stylesheet](../../src/components/layout/sit
 
 - Public pages use Arial with a shared fluid heading scale. The review shell uses Tailwind's system sans stack. Use semantic headings and keep heading roles independent of visual size.
 - Use Tailwind's existing spacing scale for common gaps and padding. Use the theme gutter, section spacing, content width, and control height across the public layouts. Keep grid breakpoints, narrower layouts, media ratios, and footer layout in their owning stylesheets.
-- Public controls and panels use square edges and flat surfaces. The preview guide and skip link use Tailwind radii. Use the existing radius and shadow scales when a reviewed design needs them.
+- Public controls and panels use square edges and flat surfaces. The preview guide and skip link use Tailwind radii. The interactive Google Map on Contact uses a subtle rounded frame as a localized exception for the embedded map surface.
 - Keep transitions short and local to the interaction. The project preview honors reduced motion and hover capability in its existing client logic.
 
 The sticky header uses a transparent company logo linking to Home and Inter navigation. It uses a 30% white surface at the top and solid white after scrolling or while the mobile menu is open. Desktop disclosures and the mobile menu use solid white. Dropdown rows use a light red background on hover and keyboard focus. The header height sets the in-page scroll offset. The top-level links, **Menu**, and **Contact Us** use `0.8rem` labels, while disclosure links use `.875rem`. A 1 px underline tracks hover, focus, and current or expanded state. Desktop panels align with their triggers and support hover, click, and keyboard activation. Mobile disclosures support tap and keyboard activation.

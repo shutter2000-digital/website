@@ -56,9 +56,9 @@ test("filters the responsive portfolio and uses accessible photo galleries", asy
   const repair = grid.getByRole("button", { name: "Pitakotte shutter repair" });
   await expect(repair).toHaveAccessibleDescription("Roller shutter repair and repainting");
   await repair.press("Enter");
-  await expect(dialog.getByText("Completed", { exact: true })).toBeVisible();
+  await expect(dialog.getByText("Completed exterior shutter at Pitakotte", { exact: true })).toBeVisible();
   await dialog.getByRole("button", { name: "Next image" }).click();
-  await expect(dialog.getByText("During repair", { exact: true })).toBeVisible();
+  await expect(dialog.getByText("Completed interior shutter at Pitakotte", { exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(repair).toBeFocused();
 
@@ -69,12 +69,9 @@ test("filters the responsive portfolio and uses accessible photo galleries", asy
   const project = grid.getByRole("button", { name: /One Galle Face/ });
   await project.click();
   await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
-  await dialog.getByRole("button", { name: "Previous image" }).click();
-  await expect(dialog.getByRole("status")).toHaveText("2 / 2");
-  await dialog.getByRole("button", { name: /^Image 1:/ }).click();
-  await expect(dialog.getByRole("status")).toHaveText("1 / 2");
-  await page.keyboard.press("ArrowRight");
-  await expect(dialog.getByRole("status")).toHaveText("2 / 2");
+  await expect(dialog.getByRole("status")).toHaveText("1 / 1");
+  await expect(dialog.getByRole("button", { name: "Previous image" })).toHaveCount(0);
+  await expect(dialog.getByRole("button", { name: "Next image" })).toHaveCount(0);
   await dialog.getByRole("button", { name: "Close" }).click();
   await expect(project).toBeFocused();
 });
@@ -86,7 +83,7 @@ test("opens project and category hashes from the homepage and direct visits", as
   await featured.getByRole("link", { name: /One Galle Face/ }).click();
   await expect(page).toHaveURL("/projects#one-galle-face");
   const dialog = page.getByRole("dialog", { name: "One Galle Face" });
-  await expect(dialog.getByRole("status")).toHaveText("1 / 2");
+  await expect(dialog.getByRole("status")).toHaveText("1 / 1");
   await page.keyboard.press("Escape");
   await expect(page.locator("#one-galle-face")).toBeFocused();
 
@@ -103,30 +100,35 @@ test("opens project and category hashes from the homepage and direct visits", as
   }
 
   await page.goto("/projects#softlogic");
-  await expect(page.getByRole("dialog", { name: "Softlogic" }).getByRole("status")).toHaveText("1 / 2");
+  await expect(page.getByRole("dialog", { name: "Softlogic" }).getByRole("status")).toHaveText("1 / 3");
 });
 
 test("previews project photos on mouse hover and opens the displayed photo on click", async ({ page }) => {
   await page.clock.install();
   await page.goto("/projects");
-  const card = page.locator("#one-galle-face");
-  const cover = card.locator("[data-placeholder]");
+  const card = page.locator("#cinnamon-life");
+  const cover = card.locator("img");
+  const sourcePath = async () => {
+    const optimized = new URL((await cover.getAttribute("src"))!, page.url());
+    return optimized.searchParams.get("url");
+  };
   const initialSize = await cover.boundingBox();
   const dialog = page.getByRole("dialog");
 
+  await expect.poll(sourcePath).toBe("/images/site-integration/projects/cinnamon-life/cover.jpg");
   await card.hover();
   await page.clock.runFor(1400);
-  await expect(cover).toContainText("Shutter detail");
+  await expect.poll(sourcePath).toBe("/images/site-integration/projects/cinnamon-life/detail-1.jpg");
   expect(await cover.boundingBox()).toMatchObject({ width: initialSize?.width, height: initialSize?.height });
   await card.click();
   await expect(dialog.getByRole("status")).toHaveText("2 / 2");
   await dialog.getByRole("button", { name: "Close" }).click();
-  await expect(cover).toContainText("Installation overview");
+  await expect.poll(sourcePath).toBe("/images/site-integration/projects/cinnamon-life/cover.jpg");
 
   await page.locator("#page-title").hover();
   await card.hover();
   await page.clock.runFor(1400);
-  await expect(cover).toContainText("Shutter detail");
+  await expect.poll(sourcePath).toBe("/images/site-integration/projects/cinnamon-life/detail-1.jpg");
   await card.press("Enter");
   await expect(dialog.getByRole("status")).toHaveText("1 / 2");
   await page.keyboard.press("Escape");
@@ -135,7 +137,7 @@ test("previews project photos on mouse hover and opens the displayed photo on cl
   await page.emulateMedia({ reducedMotion: "reduce" });
   await card.hover();
   await page.clock.runFor(2800);
-  await expect(cover).toContainText("Installation overview");
+  await expect.poll(sourcePath).toBe("/images/site-integration/projects/cinnamon-life/cover.jpg");
 });
 
 test("opens the cover when a touch visitor taps a project", async ({ browser, baseURL }) => {
@@ -144,7 +146,7 @@ test("opens the cover when a touch visitor taps a project", async ({ browser, ba
     await page.goto("/projects");
     await page.locator("#one-galle-face").tap();
     const dialog = page.getByRole("dialog");
-    await expect(dialog.getByRole("status")).toHaveText("1 / 2");
+    await expect(dialog.getByRole("status")).toHaveText("1 / 1");
     await dialog.getByRole("button", { name: "Close" }).tap();
     await expect(page.locator("#one-galle-face")).toBeFocused();
   } finally {

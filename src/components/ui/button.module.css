@@ -1,20 +1,29 @@
-﻿@layer theme, base, components, utilities;
+@layer theme, base, components, utilities;
 
 @layer components {
   .button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: .5rem;
     min-height: var(--control-height);
-    padding: .4rem .7rem;
+    padding: .5rem 1.15rem;
     border: 1px solid var(--control-border);
     font-size: .88rem;
     font-weight: 600;
+    letter-spacing: .01em;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
 
   .outline {
     background: var(--secondary);
     color: var(--button-foreground, var(--secondary-foreground));
+  }
+
+  .outline:not(:disabled):hover {
+    background: var(--gallery-control-hover);
+    border-color: var(--foreground);
   }
 
   .primary {
@@ -31,20 +40,28 @@
 
   .button:not(:disabled):hover {
     cursor: pointer;
-    text-decoration: underline;
   }
 
   .button:disabled {
     background: var(--button-disabled-background, var(--control-disabled));
     color: var(--button-disabled-foreground, var(--control-disabled-foreground));
+    border-color: var(--border-subtle);
+    cursor: not-allowed;
   }
 
   .button[aria-pressed="true"] {
     background: var(--control-selected);
     color: var(--control-selected-foreground);
+    border-color: var(--control-selected);
   }
 
-  button.button:focus-visible {
+  .button[aria-pressed="true"]:hover {
+    background: var(--control-selected);
+    border-color: var(--control-selected);
+  }
+
+  button.button:focus-visible,
+  a.button:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 4px;
   }
@@ -61,21 +78,32 @@
     min-height: var(--control-height);
     border: 1px solid var(--control-border);
     background: var(--secondary);
+    color: var(--foreground);
     cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
 
   .gallery:enabled:hover {
     background: var(--gallery-control-hover);
+    border-color: var(--foreground);
     color: var(--gallery-control-hover-foreground);
   }
 
   .gallery:disabled {
-    opacity: .55;
+    opacity: .45;
+    border-color: var(--border);
     cursor: default;
   }
 
   .gallery:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button,
+    .gallery {
+      transition: none;
+    }
   }
 }

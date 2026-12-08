@@ -18,7 +18,10 @@ export default function TestimonialsPage() {
       <section className={layout.panel} aria-labelledby="customer-reviews">
         <div className={layout.container}>
           <div className={styles.summary}>
-            <h2 id="customer-reviews">Customer reviews</h2>
+            <div>
+              <h2 id="customer-reviews" className={styles.heading}>Customer reviews</h2>
+              <div className={layout.rule} />
+            </div>
             {testimonials.some(({ quote }) => !quote) && <p>Verified testimonials will appear here once approved.</p>}
           </div>
           <ul className={styles.grid} role="list" aria-labelledby="customer-reviews">

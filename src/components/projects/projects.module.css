@@ -1,9 +1,26 @@
 .portfolio { --interior-width: 64rem; }
 
-.index { padding-block-start: clamp(1.25rem, 3vw, 2.5rem); }
-.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.index { padding-block-start: clamp(1.5rem, 3.5vw, 2.75rem); }
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.count {
+  color: var(--muted-foreground);
+  font-family: var(--type-mono);
+  font-size: .75rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
 .grid { display: grid; align-items: start; gap: clamp(1.75rem, 4vw, 3rem); }
-.loadMore { display: flex; width: fit-content; max-width: 100%; margin-block-start: 1.5rem; margin-inline-start: auto; }
+.loadMore { display: flex; width: fit-content; max-width: 100%; margin-block-start: 2rem; margin-inline-start: auto; }
 
 .card {
   display: grid;
@@ -14,6 +31,8 @@
 }
 
 .cover { aspect-ratio: 4 / 3; }
+.cover img { transition: transform 240ms ease; }
+.card:is(:hover, :focus-visible) .cover img { transform: scale(1.025); }
 
 .details {
   display: grid;
@@ -22,6 +41,7 @@
   gap: .75rem;
   border-block-start: 1px solid var(--border);
   padding-block-start: .8rem;
+  transition: border-color 180ms ease;
 }
 
 .card:is(:hover, :focus-visible) .details { border-block-start-color: var(--primary); }
@@ -34,10 +54,29 @@
   line-height: 1.15;
 }
 .caption > span { color: var(--muted-foreground); font-size: .88rem; }
-.view { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--border); }
+.view {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.card:is(:hover, :focus-visible) .view {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
 
 @media (width >= 48rem) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid > :nth-child(even) { margin-top: clamp(1rem, 3vw, 2.25rem); }
   .square > .cover { aspect-ratio: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover img,
+  .details,
+  .view { transition: none; }
 }

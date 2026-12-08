@@ -5,7 +5,7 @@ type ProductCard = {
   title?: string;
   category: string;
   description: string;
-  image?: string;
+  image: string;
 };
 
 export const hero: {
@@ -18,8 +18,8 @@ export const hero: {
   titleLines: ["The ultimate", "roller door experts."],
   description: "Shutter 2000 Plus manufactures and supplies roller doors, shutters, gates, and door accessories for homes, businesses, and industrial sites.",
   image: {
-    src: "/images/norfolk-homepage-hero.png",
-    alt: "Modern house at dusk with a lit entrance and a dark roller garage door",
+    src: "/images/site-integration/home/hero.jpg",
+    alt: "Red roller door set into a dark exterior wall beside a tree-lined entrance",
   },
 };
 
@@ -32,36 +32,40 @@ const productDetails: Record<ProductSlug, ProductCard> = {
   "roller-doors": {
     category: "Roll-up doors",
     description: "Custom roller doors for homes, businesses, and industrial spaces, with colour and wood-look finishes.",
+    image: "/images/site-integration/products/roller-doors/coloured-1.jpg",
   },
   "roller-shutters": {
     title: "Roller Shutter Door",
     category: "Shopfront shutters",
     description: "Steel and see-through polycarbonate shutters for shopfronts, storage units, and warehouses.",
+    image: "/images/site-integration/products/roller-shutters/shutter-1.jpg",
   },
   "gates": {
     category: "Entrance gates",
     description: "Sliding, swing, pedestrian, and barrier gates for homes, businesses, and industrial entrances.",
+    image: "/images/site-integration/products/gates/wicket-1.jpg",
   },
   "fire-resistant-shutters": {
     title: "Fire Resistance Roller Shutter",
     category: "Fire protection",
     description: "Fire-resistant roller shutter options for openings in malls, warehouses, factories, and hospitals.",
+    image: "/images/site-integration/products/fire-resistant-shutters/fire-resistant-2.jpg",
   },
   "retractable-gates": {
     title: "Retractable Door",
     category: "Folding security",
     description: "Space-saving folding metal grilles for offices, shopping malls, and other commercial properties.",
+    image: "/images/site-integration/products/retractable-gates/retractable-1.jpg",
   },
   "door-accessories": {
     category: "Door hardware",
     description: "Locks, latches, and fittings for doors and windows in a range of materials and finishes.",
-    image: "/images/products/door-accessories-window-light-no-padlock.webp",
+    image: "/images/site-integration/products/door-accessories/accessory-1.jpg",
   },
 };
 
 export const homeProducts = products.map((product) => ({
   ...product,
-  image: `/images/products/${product.id}.webp`,
   ...productDetails[product.id],
 }));
 

@@ -15,8 +15,8 @@
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
-  gap: .5rem;
-  padding: .875rem .5rem;
+  gap: .55rem;
+  padding: 1.1rem .75rem;
 }
 
 .statistic dt {
@@ -39,9 +39,10 @@
 }
 
 .source {
-  margin-block-start: 1rem;
+  margin-block-start: 1.25rem;
   color: var(--muted-foreground);
-  font-size: .8125rem;
+  font-size: .75rem;
+  letter-spacing: .04em;
   line-height: 1.5;
 }
 

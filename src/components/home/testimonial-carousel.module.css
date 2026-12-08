@@ -31,7 +31,7 @@
 }
 
 .arrow { color: var(--foreground); }
-.arrow:hover { border-color: var(--primary); }
+.arrow:enabled:hover { border-color: var(--primary); color: var(--primary-hover); }
 .dots { display: flex; }
 
 .dot {
@@ -48,6 +48,7 @@
   block-size: .5rem;
   border-radius: 50%;
   background: var(--input);
+  transition: background-color 150ms ease, scale 150ms ease;
 }
 
 .dot:is(:hover, [aria-current="true"])::before { background: var(--primary); }
@@ -64,4 +65,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .track { scroll-behavior: auto; }
+  .dot::before { transition: none; }
 }

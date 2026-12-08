@@ -1,14 +1,99 @@
-.details { margin-top: .85rem; }
-.details dt { padding-top: .8rem; border-top: 1px solid var(--border-subtle); }
-.details dd { margin-bottom: .85rem; color: var(--muted-foreground); }
-.details dd:last-child { margin-bottom: 0; }
+.heading {
+  font-family: var(--type-hero-display);
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 400;
+}
 
-.enquiry, .location { display: grid; justify-items: start; gap: .8rem; }
-.enquiry { margin-top: .65rem; }
-.enquiry p, .location p { color: var(--muted-foreground); }
-.enquiry p { font-size: .9rem; }
-.fields { display: grid; width: 100%; gap: .75rem; }
+.contactCards { display: grid; gap: .65rem; margin-top: 1rem; }
+.contactCard {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: .8rem;
+  width: 100%;
+  min-height: 4rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--card);
+  color: var(--foreground);
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+.contactCard > svg { margin-top: .1rem; color: var(--primary); }
+.contactCard:is(a:hover, a:focus-visible) {
+  border-color: var(--primary);
+  background: var(--muted);
+  transform: translateY(-1px);
+}
+.contactCard:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cardLabel, .cardValue { display: block; }
+.cardLabel {
+  margin-bottom: .25rem;
+  font-family: var(--type-mono);
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.cardValue { color: var(--muted-foreground); line-height: 1.55; overflow-wrap: anywhere; }
+.cardValue a { display: block; width: fit-content; padding-block: .08rem; }
+.cardValue a:is(:hover, :focus-visible) { color: var(--primary-hover); text-decoration: underline; text-underline-offset: .2em; }
+
+.enquiry, .location { display: grid; justify-items: start; gap: .9rem; }
+.enquiry {
+  margin-top: .85rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border-subtle);
+  background: var(--muted);
+}
+.statusNote {
+  width: 100%;
+  padding: .65rem .85rem;
+  border-inline-start: 2px solid var(--primary);
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: .875rem;
+}
+.statusNote[data-error="true"] { border-inline-start-color: var(--destructive); color: var(--destructive); }
+.location p { color: var(--muted-foreground); line-height: 1.6; }
+.location strong { color: var(--foreground); font-weight: 600; }
+.location .rule { margin-block: 0; }
+.fields { display: grid; width: 100%; gap: .95rem; }
 .showroom { align-items: center; }
+
+.mapFrame {
+  position: relative;
+  width: 100%;
+  min-height: 19rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: .5rem;
+  background: var(--background);
+}
+.mapFrame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.mapLoading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .75rem;
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-size: .9rem;
+  pointer-events: none;
+}
+.mapLoading::before {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--border-subtle);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  content: "";
+  animation: map-spin 900ms linear infinite;
+}
+.mapFrame[data-loaded="true"] .mapLoading { display: none; }
+@keyframes map-spin { to { transform: rotate(360deg); } }
 
 @media (width >= 36rem) {
   .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -21,4 +106,10 @@
   .contactRow > :last-child { grid-column: span 8; }
   .showroom > :first-child { grid-column: span 5; }
   .showroom > :last-child { grid-column: span 7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactCard, .cardValue a { transition: none; }
+  .contactCard:is(a:hover, a:focus-visible) { transform: none; }
+  .mapLoading::before { animation: none; }
 }

@@ -8,7 +8,48 @@
   overflow-wrap: anywhere;
 }
 
-.card blockquote { margin-bottom: .5rem; color: var(--muted-foreground); }
+.card:not(.carousel) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-color: var(--border-subtle);
+  border-block-start: 2px solid var(--primary);
+  transition: border-color 180ms ease;
+}
+
+.card:not(.carousel):hover {
+  border-color: var(--border);
+  border-block-start-color: var(--primary);
+}
+
+.card blockquote {
+  margin-bottom: .5rem;
+  color: var(--muted-foreground);
+}
+
+.card:not(.carousel) blockquote {
+  margin: 0;
+  color: var(--foreground);
+  font-size: .95rem;
+  line-height: 1.65;
+}
+
+.card:not(.carousel) figcaption {
+  padding-top: .85rem;
+  border-block-start: 1px solid var(--border-subtle);
+  color: var(--muted-foreground);
+  font-family: var(--type-mono);
+  font-size: .75rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.card:not(.carousel) figcaption strong {
+  color: var(--foreground);
+  font-weight: 400;
+}
 
 .lines { display: grid; gap: .35rem; margin-bottom: .75rem; }
 .lines span { height: .35rem; background: var(--border-subtle); }
@@ -61,3 +102,7 @@
 }
 
 .carousel figcaption strong { font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card:not(.carousel) { transition: none; }
+}

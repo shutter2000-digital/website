@@ -14,7 +14,7 @@ type ServiceDetail = {
 const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   "smart-mobile-access": {
     heading: "Control your door from your phone",
-    headingImage: "/images/headings/smart-mobile-access-phone.webp",
+    headingImage: "/images/site-integration/headings/smart-mobile-access.jpg",
     description: "Use a phone to operate or monitor a compatible garage door or motorised gate at a home, office, factory, or warehouse. Have your door type and opener model ready when asking about compatibility.",
     action: { type: "contact", label: "Ask about compatibility" },
     media: {
@@ -37,10 +37,19 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   },
   "door-repair-and-services": {
     heading: "Get your roller door working again",
-    headingImage: "/images/headings/door-repair-and-services-tools.webp",
+    headingImage: "/images/site-integration/headings/door-repair-and-services.jpg",
     description: "Request servicing or repairs for a garage door. Tell the service team the type of door, its location, and what happens when you try to open or close it.",
     action: { type: "repair", label: "Call for repairs" },
-    media: { type: "gallery", photos: [{ caption: "Shutter 2000 service van" }] },
+    media: {
+      type: "gallery",
+      photos: [{
+        caption: "Shutter 2000 Plus service van",
+        image: {
+          src: "/images/site-integration/services/service-van.jpg",
+          alt: "Shutter 2000 Plus service team van with the company name and service contact number.",
+        },
+      }],
+    },
     topics: {
       title: "How we can help",
       items: [
@@ -53,12 +62,27 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   },
   "door-branding": {
     heading: "Put your brand on your shutter",
-    headingImage: "/images/headings/door-branding.webp",
+    headingImage: "/images/site-integration/headings/door-branding.jpg",
     description: "Add graphics for your business, products, or services to a shop or office shutter so they remain visible when it is closed. Share the shutter’s approximate size, a photo, and the artwork or wording you want to display.",
     action: { type: "samples", label: "View branding samples", heading: "Door branding samples" },
     media: {
       type: "gallery",
-      photos: [{ caption: "Promotional storefront graphics" }, { caption: "Multi-brand shutter graphics" }],
+      photos: [
+        {
+          caption: "Promotional storefront graphics",
+          image: {
+            src: "/images/site-integration/services/door-branding-sample-1.jpg",
+            alt: "A roller shutter carrying a promotional graphic and company contact details.",
+          },
+        },
+        {
+          caption: "Multi-brand shutter graphics",
+          image: {
+            src: "/images/site-integration/services/door-branding-sample-2.jpg",
+            alt: "A roller shutter displaying branding for Shutter 2000 Plus and other companies.",
+          },
+        },
+      ],
     },
     enquiry: { title: "Planning your door branding?", label: "Get a branding quote" },
   },

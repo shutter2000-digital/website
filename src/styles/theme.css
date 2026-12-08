@@ -88,6 +88,9 @@
     --viewer: var(--palette-white);
     --viewer-foreground: var(--palette-gray-900);
     --viewer-scrim: var(--palette-scrim);
+    --header-scrolled-shadow: 0 2px 14px rgb(0 0 0 / .06);
+    --control-elevation-shadow: 0 2px 8px rgb(0 0 0 / .12);
+    --product-card-resting-border: color-mix(in srgb, var(--palette-gray-200) 85%, transparent);
 
     --preview-background: var(--palette-paper);
     --preview-foreground: var(--palette-green-950);
