@@ -1,7 +1,19 @@
+@font-face {
+  font-family: "Noto Serif Sinhala";
+  src: url("/fonts/noto-serif-sinhala.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4;
+}
+
 .introduction { display: grid; align-items: start; gap: clamp(1rem, 5vw, 4rem); }
 .introduction .introRule { margin-bottom: 0; }
 .copy { display: grid; gap: .7rem; }
 .copy, .details p { color: var(--muted-foreground); }
+.notice { display: grid; gap: .4rem; }
+.notice figcaption { font-weight: 600; }
+.notice blockquote { font-family: "Noto Serif Sinhala", system-ui, sans-serif; }
 
 .details {
   display: grid;

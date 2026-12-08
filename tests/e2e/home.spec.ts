@@ -17,6 +17,8 @@ test("shows the full-bleed hero photograph and keeps its actions keyboard access
   await image.evaluate((element: HTMLImageElement) => element.decode());
   await expect(quote).toHaveCSS("background-color", "rgb(220, 26, 34)");
   await expect(quote).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(page.getByRole("region", { name: /company-name notice/i })).toHaveCount(0);
+  await expect(page.locator('main [lang="si"]')).toHaveCount(0);
   await expect(page.getByText("Sinhala company-name notice pending", { exact: true })).toHaveCount(0);
 
   const viewportWidth = page.viewportSize()!.width;

@@ -20,6 +20,10 @@ export default function AboutPage() {
           </div>
           <div className={styles.copy}>
             {aboutCompany.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <figure className={styles.notice}>
+              <figcaption>Company-name notice from the archived website</figcaption>
+              <blockquote lang="si">{aboutCompany.archivedNameNotice}</blockquote>
+            </figure>
           </div>
         </div>
       </section>

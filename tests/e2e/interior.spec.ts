@@ -12,6 +12,17 @@ test("renders About Us in order with shared statistics and a working breadcrumb"
   await expect(page.locator("main h2")).toHaveText([
     "Who We Are", "Vision", "Mission", "Australian Technology", "What sets us apart?", projectQuoteTitle,
   ]);
+  const notice = page.getByRole("region", { name: "Who We Are" }).locator("figure").last();
+  await expect(notice.locator("figcaption")).toHaveText("Company-name notice from the archived website");
+  const noticeText = notice.locator('blockquote[lang="si"]');
+  await expect(noticeText).toBeVisible();
+  await expect(noticeText).toHaveText(/^අප ව්‍යාපාර.*SHUTTER 2000 PLUS \(PVT\) LTD/);
+  const loadedNoticeFonts = await noticeText.evaluate(async (element) => {
+    const family = getComputedStyle(element).fontFamily;
+    const fonts = await document.fonts.load(`16px ${family}`, "අප");
+    return fonts.map((font) => font.family.replaceAll('"', ""));
+  });
+  expect(loadedNoticeFonts).toContain("Noto Serif Sinhala");
   const statistics = page.getByRole("region", { name: "Company statistics" });
   await expect(statistics.getByText("Figures from the archived company website")).toBeVisible();
   await expect(statistics.locator("dd > .sr-only")).toHaveText(["13,691", "25", "3,725", "63"]);
