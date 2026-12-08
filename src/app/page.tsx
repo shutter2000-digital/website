@@ -104,33 +104,38 @@ export default function HomePage() {
           <p className={styles.directoryIntro}>{directoryIntroductions.products}</p>
         </div>
         <ul className={productStyles.grid} role="list">
-          {homeProducts.map(({ id, title, category, description, href, image }) => (
-            <li key={id}>
-              <Link
-                className={productStyles.card}
-                data-product={id}
-                href={href}
-                aria-labelledby={`product-${id}-action product-${id}-title`}
-              >
-                <Image
-                  className={productStyles.image}
-                  src={image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 81rem) 25rem, (min-width: 62rem) 30vw, (min-width: 40rem) 45vw, 92vw"
-                />
-                <div className={productStyles.content}>
-                  <span className={productStyles.category}>{category}</span>
-                  <h3 className={productStyles.title} id={`product-${id}-title`}>{title}</h3>
-                  <p className={productStyles.description}>{description}</p>
-                  <span className={productStyles.action} id={`product-${id}-action`}>
-                    <span className={productStyles.actionLabel}>Explore product</span>
-                    <ArrowRight size={16} aria-hidden="true" focusable="false" />
-                  </span>
-                </div>
-              </Link>
-            </li>
-          ))}
+          {homeProducts.map(({ id, title, category, description, href, image }) => {
+            const finalWordStart = title.lastIndexOf(" ");
+
+            return (
+              <li key={id}>
+                <Link
+                  className={productStyles.card}
+                  data-product={id}
+                  href={href}
+                  aria-labelledby={`product-${id}-action product-${id}-title`}
+                >
+                  <Image
+                    className={productStyles.image}
+                    src={image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 81rem) 25rem, (min-width: 62rem) 30vw, (min-width: 40rem) 45vw, 92vw"
+                  />
+                  <div className={productStyles.content}>
+                    <span className={productStyles.category}>{category}</span>
+                    <h3 className={productStyles.title} id={`product-${id}-title`}>
+                      {finalWordStart < 0 ? title : <>{title.slice(0, finalWordStart)} <em>{title.slice(finalWordStart + 1)}</em></>}
+                    </h3>
+                    <p className={productStyles.description}>{description}</p>
+                    <span className={productStyles.action} id={`product-${id}-action`}>
+                      Explore product <ArrowRight size={14} aria-hidden="true" focusable="false" />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
