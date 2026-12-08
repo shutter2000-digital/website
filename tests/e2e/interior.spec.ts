@@ -23,7 +23,6 @@ test("renders About Us in order with shared statistics and a working breadcrumb"
   });
   expect(loadedNoticeFonts).toContain("Noto Serif Sinhala");
   const statistics = page.getByRole("region", { name: "Company statistics" });
-  await expect(statistics.getByText("Figures from the archived company website")).toBeVisible();
   await expect(statistics.locator("dd > .sr-only")).toHaveText(["13,691", "25", "3,725", "63"]);
   await expect(page.getByRole("main").getByRole("link", { name: "Contact us", exact: true })).toHaveAttribute("href", "/contact");
 

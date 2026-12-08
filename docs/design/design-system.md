@@ -17,6 +17,7 @@ The preview uses a light public theme and a distinct review shell. The design sy
 | `testimonial-card-highlight`, `testimonial-card-background` | Translucent blush gradient for homepage testimonial cards |
 | `product-card-background`, `product-card-foreground`, `product-card-scrim`, `product-card-label-background` | Product tile fallback surface, white text and focus outline, photo contrast, and red category label |
 | `services-background`, `services-foreground`, `services-muted-foreground`, `services-divider`, `services-hover` | White homepage service directory, dark headings, muted copy, subtle dividers, and light gray card highlight |
+| `statistics-background` | Warm paper with a subtle brand-red tint for the shared company statistics strip |
 | `quote-background`, `quote-foreground`, `quote-scrim` | Quote banner fallback surface, text and focus outline, and contrast over the image |
 | `featured-project-tile-background`, `featured-project-tile-foreground`, `featured-project-tile-scrim` | Featured project tile fallback, white copy and focus outline, and dark photo overlay |
 | `photo-heading-background`, `photo-heading-foreground`, `photo-heading-scrim` | Photo heading fallback surface, white text, and the dark gradient |
@@ -39,7 +40,7 @@ The sticky header uses a transparent company logo linking to Home and Inter navi
 
 The full-width homepage hero pairs a Georgia headline with a red quote action and a project text link. It uses the Norfolk home photograph approved for the prototype, with the image extending behind the header and fading into the copy area.
 
-Home and About Us share a statistics strip on the muted surface. Use the Georgia display stack for lining, tabular numerals and local Inter for uppercase labels with moderate letter spacing. Use four columns from `48rem` and a two-by-two grid below, with thin dividers between figures. Set the archive attribution below the grid in Inter.
+Home and About Us share a compact, full-width statistics strip on a tinted warm paper surface. Center the figures at a maximum width of `64rem` within the standard gutters. Use the Georgia display stack for lining, tabular numerals and local Inter for uppercase labels with moderate letter spacing. Use four columns from `48rem` and a two-by-two grid below, with thin dividers between figures. The figures come from the archived company website.
 
 The figures count up together once over 900 ms when the grid first enters the viewport. Show the final values immediately with reduced motion or JavaScript disabled. Assistive technology always gets the final values.
 

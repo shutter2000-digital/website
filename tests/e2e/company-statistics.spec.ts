@@ -12,7 +12,6 @@ for (const route of ["/", "/about"]) {
     const grid = section.locator("dl");
     const labels = grid.locator("dt");
     const figures = grid.locator("dd");
-    const source = section.getByText("Figures from the archived company website", { exact: true });
 
     await expect(labels).toHaveText([
       "Projects completed",
@@ -23,7 +22,7 @@ for (const route of ["/", "/about"]) {
     await grid.scrollIntoViewIfNeeded();
     await expect(grid.locator(displayedFigures)).toHaveText(totals);
     await expect(grid.locator("dd > .sr-only")).toHaveText(totals);
-    await expect(source).toBeVisible();
+    await expect(section.getByText("Figures from the archived company website", { exact: true })).toHaveCount(0);
     await expect(figures.first()).toHaveCSS("font-family", /^Georgia,/);
     await expect(figures.first()).toHaveCSS("font-variant-numeric", "lining-nums tabular-nums");
     await expect(labels.first()).toHaveCSS("font-family", /^Inter,/);
@@ -36,12 +35,17 @@ for (const route of ["/", "/about"]) {
 
       const layout = await grid.evaluate((element) => ({
         columns: getComputedStyle(element).gridTemplateColumns.split(" ").length,
-        bottom: element.getBoundingClientRect().bottom,
         fits: [...element.children].every((cell) => cell.scrollWidth <= cell.clientWidth),
       }));
       expect(layout.columns).toBe(width < 768 ? 2 : 4);
       expect(layout.fits).toBe(true);
-      expect((await source.boundingBox())!.y).toBeGreaterThan(layout.bottom);
+      const strip = await section.evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        const parent = element.parentElement!.getBoundingClientRect();
+        return { left: rect.left - parent.left, right: parent.right - rect.right };
+      });
+      expect(strip.left).toBeCloseTo(0);
+      expect(strip.right).toBeCloseTo(0);
     }
   });
 }
