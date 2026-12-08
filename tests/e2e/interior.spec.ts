@@ -46,7 +46,8 @@ test("renders the Contact layout and its disabled preview controls", async ({ pa
   const main = page.getByRole("main");
   const fields = main.getByRole("group", { name: "Enquiry fields" });
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Contact Us");
-  await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Call us", "Get in touch with us", "Visit our showroom", projectQuoteTitle]);
+  await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Call us", "Get in touch with us", "Visit our showroom"]);
+  await expect(main.locator("section").last()).toHaveAccessibleName("Visit our showroom");
   await expect(main.locator("dt")).toHaveText(["Address", "Phone", "E-mail"]);
   const detailsSection = main.getByRole("region", { name: "Call us" });
   await expect(detailsSection.getByText(/No\. 12, Kawdana Broadway/)).toBeVisible();
@@ -114,7 +115,6 @@ const quotePages = [
   { path: "/services/door-repair-and-services", title: "Need a repair or service?" },
   { path: "/services/door-branding", title: "Planning your door branding?" },
   ...products.map(({ href }) => ({ path: href, title: projectQuoteTitle })),
-  { path: "/contact", title: projectQuoteTitle },
 ];
 
 for (const { path, title } of quotePages) {
@@ -133,15 +133,10 @@ for (const { path, title } of quotePages) {
     await expect(heading).toHaveCSS("font-family", /Cormorant Garamond/);
     await expect(banner.getByText("Begin your project", { exact: true })).toHaveCount(title === projectQuoteTitle ? 1 : 0);
     await expect(contact).toHaveCSS("font-family", /Space Mono/);
-    await expect(contact).toHaveAttribute("href", path === "/contact" ? "#contact-form" : "/contact");
+    await expect(contact).toHaveAttribute("href", "/contact");
     expect((await banner.boundingBox())?.width).toBe(page.viewportSize()?.width);
 
     await contact.press("Enter");
-    if (path === "/contact") {
-      await expect(page).toHaveURL("/contact#contact-form");
-      await expect(main.getByRole("region", { name: "Get in touch with us" })).toBeFocused();
-    } else {
-      await expect(page).toHaveURL("/contact");
-    }
+    await expect(page).toHaveURL("/contact");
   });
 }
