@@ -13,19 +13,17 @@
   cursor: pointer;
 }
 
-.cover { aspect-ratio: 4 / 3; }
+.photo { position: relative; }
+.cover { aspect-ratio: 4 / 3; border: 0; }
+.cover img { filter: grayscale(.22) brightness(.9); }
+.card:focus-visible .cover img { filter: none; }
 
 .details {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: .75rem;
   border-block-start: 1px solid var(--border);
   padding-block-start: .8rem;
 }
 
-.card:is(:hover, :focus-visible) .details { border-block-start-color: var(--primary); }
-.card:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .15em; }
+.card:focus-visible .details { border-block-start-color: var(--primary); }
 .caption { display: grid; gap: .2rem; }
 .caption strong {
   font-family: var(--type-hero-display);
@@ -34,10 +32,27 @@
   line-height: 1.15;
 }
 .caption > span { color: var(--muted-foreground); font-size: .88rem; }
-.view { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--border); }
+.view {
+  position: absolute;
+  right: .85rem;
+  bottom: .85rem;
+  color: var(--featured-project-tile-foreground);
+  filter: drop-shadow(0 1px 2px var(--viewer-scrim));
+}
+
+@media (any-hover: hover) {
+  .card:hover .cover img { filter: none; }
+  .card:hover .details { border-block-start-color: var(--primary); }
+}
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cover img { transition: transform 650ms ease-out, filter 400ms ease-out; }
+  .details { transition: border-color 250ms ease-out; }
+  .card:hover .cover img { transform: scale(1.035); }
+}
 
 @media (width >= 48rem) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid > :nth-child(even) { margin-top: clamp(1rem, 3vw, 2.25rem); }
-  .square > .cover { aspect-ratio: 1; }
+  .square .cover { aspect-ratio: 1; }
 }

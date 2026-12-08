@@ -47,7 +47,13 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
     headingImage: "/images/headings/door-repair-and-services-tools.webp",
     description: "Request servicing or repairs for a garage door. Tell the service team the type of door, its location, and what happens when you try to open or close it.",
     action: { type: "repair", label: "Call for repairs" },
-    media: { type: "gallery", photos: [{ caption: "Shutter 2000 service van" }] },
+    media: {
+      type: "gallery",
+      photos: [{
+        caption: "Illustrative garage door mechanism",
+        image: { src: "/images/services/roller-door-mechanism.webp", alt: "Close-up of the torsion spring, steel shaft and mounting bracket above a garage door" },
+      }],
+    },
     topics: {
       title: "How we can help",
       items: [
@@ -71,7 +77,16 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
     action: { type: "samples", label: "View branding samples", heading: "Door branding samples" },
     media: {
       type: "gallery",
-      photos: [{ caption: "Promotional storefront graphics" }, { caption: "Multi-brand shutter graphics" }],
+      photos: [
+        {
+          caption: "Multi-brand shutter graphics",
+          image: { src: "/images/services/multi-brand-shutter.webp", alt: "Red and white roller shutter with three company logos" },
+        },
+        {
+          caption: "Archived promotional storefront graphics",
+          image: { src: "/images/services/promotional-shutter.webp", alt: "Blue and red roller shutter with an archived Shutter 2000 promotion" },
+        },
+      ],
     },
     enquiry: {
       eyebrow: "Door branding enquiries",

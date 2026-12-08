@@ -58,14 +58,14 @@ describe("homepage wireframe", () => {
     const projects = within(screen.getByRole("region", { name: "Featured Projects" }));
     expect(projects.getByRole("heading", { name: "Featured Projects", level: 2 }).classList.contains("sr-only")).toBe(false);
     expect(projects.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
-      "One Galle Face", "New Manning Market", "Cinnamon Life",
+      "Cinnamon Life", "One Galle Face", "Softlogic",
     ]);
     expect(projects.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
-      "/projects#one-galle-face", "/projects#new-manning-market", "/projects#cinnamon-life",
+      "/projects#cinnamon-life", "/projects#one-galle-face", "/projects#softlogic",
     ]);
-    expect(projects.getAllByText("Illustrative photo")).toHaveLength(3);
-    expect(projects.getByRole("link", { name: "View project New Manning Market" }).getAttribute("aria-describedby"))
-      .toBe(projects.getByText(/Peliyagoda/).id);
+    expect(projects.queryByText("Illustrative photo")).toBeNull();
+    expect(projects.getByRole("link", { name: "View project Softlogic" }).getAttribute("aria-describedby"))
+      .toBe(projects.getByText("Retractable gate", { exact: true }).id);
   });
 
   it("renders the original six testimonials and 21 partner logos", () => {

@@ -45,11 +45,19 @@ test("opens services from the shared menu and homepage cards", async ({ page }) 
   await expect(main.getByRole("heading", { level: 3 })).toHaveText(["Door repair", "Routine servicing", "After-sales support"]);
   await expect(main.getByRole("button", { name: "Call for repairs" })).toBeDisabled();
   await expect(main.locator('a[href^="tel:"]')).toHaveCount(0);
+  const repairPhoto = main.getByRole("button", { name: /Illustrative garage door mechanism/ });
+  await expect(repairPhoto.getByRole("img")).toHaveAttribute("alt", /torsion spring, steel shaft and mounting bracket/);
+  await repairPhoto.click();
+  const repairGallery = page.getByRole("dialog", { name: "Door Repair and Services" });
+  await expect(repairGallery.getByRole("status")).toHaveText("1 / 1");
+  await expect.poll(() => repairGallery.locator("img").first().evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await page.keyboard.press("Escape");
+  await expect(repairPhoto).toBeFocused();
   await main.getByRole("link", { name: "Contact the service team" }).click();
   await expect(page).toHaveURL("/contact");
 });
 
-test("jumps to branding samples and restores inline position and focus after enlarging", async ({ page }) => {
+test("jumps to the branding cover and restores focus after viewing both photos", async ({ page }) => {
   await page.goto("/");
   await page.locator("#services").getByRole("link", { name: /Door Branding/ }).click();
   await expect(page).toHaveURL("/services/door-branding");
@@ -60,45 +68,36 @@ test("jumps to branding samples and restores inline position and focus after enl
   await expect(heading).toBeFocused();
   await expect(heading).toBeInViewport();
 
-  const gallery = page.getByRole("group", { name: "Door branding samples" });
-  const previous = gallery.getByRole("button", { name: /^Previous item/ });
-  const next = gallery.getByRole("button", { name: /^Next item/ });
-  await expect(gallery.getByRole("status")).toHaveText("1 / 2");
-  await expect(previous).toBeDisabled();
-  await expect(gallery.getByRole("button", { name: /Promotional storefront graphics/ })).toBeVisible();
-  await next.click();
-  await expect(gallery.getByRole("status")).toHaveText("2 / 2");
-  await expect(next).toBeDisabled();
-
+  const gallery = page.locator("#service-media");
+  await expect(gallery.getByRole("status")).toHaveCount(0);
+  await expect(gallery.locator('[data-placeholder="true"], figcaption')).toHaveCount(0);
   const trigger = gallery.getByRole("button", { name: /Multi-brand shutter graphics/ });
+  await expect(trigger.locator("svg.lucide-zoom-in")).toBeVisible();
   await trigger.press("Enter");
   const dialog = page.getByRole("dialog", { name: "Door branding samples" });
-  await expect(dialog.getByRole("status")).toHaveText("2 / 2");
-  await page.keyboard.press("ArrowLeft");
   await expect(dialog.getByRole("status")).toHaveText("1 / 2");
+  await page.keyboard.press("ArrowRight");
+  await expect(dialog.getByRole("status")).toHaveText("2 / 2");
+  await expect.poll(() => dialog.locator('[data-placeholder="false"] img').first().evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
-  await expect(gallery.getByRole("status")).toHaveText("2 / 2");
-  await previous.click();
-  await expect(gallery.getByRole("status")).toHaveText("1 / 2");
   await expect(page.getByRole("link", { name: "Get a branding quote" })).toHaveAttribute("href", "/contact");
 });
 
-test("moves through branding samples with touch and restores the tapped photo", async ({ browser, baseURL }) => {
+test("moves through branding samples by touch in the dialog", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, hasTouch: true, viewport: { width: 390, height: 844 } });
   try {
     await page.goto("/services/door-branding");
     await page.getByRole("link", { name: "View branding samples" }).tap();
     await expect(page.locator("#branding-samples")).toBeFocused();
-    const gallery = page.getByRole("group", { name: "Door branding samples" });
-    await gallery.getByRole("button", { name: /^Next item/ }).tap();
-    const trigger = gallery.getByRole("button", { name: /Multi-brand shutter graphics/ });
+    const trigger = page.getByRole("button", { name: /Multi-brand shutter graphics/ });
     await trigger.tap();
     const dialog = page.getByRole("dialog");
+    await expect(dialog.getByRole("status")).toHaveText("1 / 2");
+    await dialog.getByRole("button", { name: "Next image" }).tap();
     await expect(dialog.getByRole("status")).toHaveText("2 / 2");
     await dialog.getByRole("button", { name: "Close" }).tap();
     await expect(trigger).toBeFocused();
-    await expect(gallery.getByRole("status")).toHaveText("2 / 2");
   } finally {
     await page.close();
   }
