@@ -20,21 +20,73 @@
 }
 
 .masthead {
-  border-bottom: 1px solid var(--border);
+  --masthead-content-width: calc(100% - 2 * clamp(var(--site-gutter), 12.5vw - 3rem, 6rem));
   background: var(--masthead);
 }
 
-.masthead .container {
+.mastheadCopy {
+  inline-size: var(--masthead-content-width);
+  margin-inline: auto;
   display: grid;
-  justify-content: space-between;
   gap: .6rem;
   padding-block: clamp(1rem, 4vw, 2.75rem);
 }
 
-.masthead p,
-.breadcrumbs { color: var(--muted-foreground); }
-.breadcrumbs { display: flex; flex-wrap: wrap; gap: .15rem .4rem; font-size: .85rem; }
-.breadcrumbs a { text-decoration: underline; text-underline-offset: .2em; }
+.mastheadCopy p { color: var(--muted-foreground); }
+
+.breadcrumbs {
+  --breadcrumb-current: var(--foreground);
+  justify-self: stretch;
+  min-inline-size: 0;
+  color: var(--muted-foreground);
+  font: .75rem/1.4 var(--type-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.breadcrumbsOnPhoto {
+  --breadcrumb-current: var(--photo-heading-foreground);
+  padding-block-end: .25rem;
+  background: var(--breadcrumb-photo-background);
+  color: var(--breadcrumb-photo-foreground);
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .5rem;
+  list-style: none;
+}
+
+.breadcrumbsOnPhoto ol {
+  inline-size: var(--masthead-content-width);
+  margin-inline: auto;
+}
+
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-inline-size: 0;
+}
+
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.75rem;
+  text-underline-offset: .2em;
+}
+
+.breadcrumbs a:is(:hover, :focus-visible) {
+  color: var(--breadcrumb-current);
+  text-decoration: underline;
+}
+
+.breadcrumbs a:focus-visible { outline-color: var(--breadcrumb-current); }
+.breadcrumbsOnPhoto a:focus-visible { outline-offset: 1px; }
+.breadcrumbs [aria-current="page"] { color: var(--breadcrumb-current); overflow-wrap: anywhere; }
+.breadcrumbSeparator { opacity: .8; }
+
 .panel { padding-block: var(--site-section-space); border-bottom: 1px solid var(--border-subtle); }
 .shaded { background: var(--muted); }
 .row { display: grid; gap: clamp(1rem, 3vw, 2rem); }
