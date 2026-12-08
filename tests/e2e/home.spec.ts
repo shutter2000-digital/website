@@ -87,7 +87,7 @@ test("shows the closing quote banner and opens Contact Us by keyboard", async ({
   await expect(contact).toBeFocused();
   await expect(contact).toHaveCSS("outline-color", "rgb(255, 255, 255)");
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { name: "Contact Us", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Contact Us", exact: true })).toBeVisible();
 });
 
 test("shows the featured projects heading and three dark photo tiles on a white section", async ({ page }) => {

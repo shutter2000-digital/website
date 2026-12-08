@@ -83,6 +83,13 @@
     --popover: var(--palette-white);
     --popover-foreground: var(--palette-gray-900);
     --masthead: var(--palette-gray-50);
+    --contact-surface: var(--palette-paper);
+    --contact-action-disabled: var(--palette-brand-red-tint);
+    --contact-action-disabled-foreground: var(--palette-brand-red-deep);
+    --showroom-background: var(--palette-gray-900);
+    --showroom-foreground: var(--palette-white);
+    --showroom-map-background: var(--palette-gray-950);
+    --showroom-map-border: var(--palette-gray-500);
     --photo-heading-background: var(--palette-gray-900);
     --photo-heading-foreground: var(--palette-white);
     --photo-heading-scrim: rgb(0 0 0 / .76);
