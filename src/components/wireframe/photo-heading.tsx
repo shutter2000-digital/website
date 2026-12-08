@@ -2,14 +2,14 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import styles from "./photo-heading.module.css";
 
-export function PhotoHeading({ title, description, image, id, level, before, focus }: {
+export function PhotoHeading({ title, description, image, id, level, focus, children }: {
   title: string;
   description: string;
   image: string;
   id: string;
   level: "h1" | "h2";
-  before?: ReactNode;
   focus?: `${number}%`;
+  children?: ReactNode;
 }) {
   const Heading = level;
   const directory = level === "h2";
@@ -27,10 +27,10 @@ export function PhotoHeading({ title, description, image, id, level, before, foc
         />
       </div>
       <div className={styles.copy}>
-        {before}
         <Heading id={id} className={styles.title}>{title}</Heading>
         <p>{description}</p>
       </div>
+      {children}
     </div>
   );
 }

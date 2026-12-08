@@ -1,4 +1,5 @@
 .photo {
+  --photo-heading-copy-gap: clamp(.5rem, 1vw, .85rem);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -7,7 +8,10 @@
   color: var(--photo-heading-foreground);
 }
 
-.masthead { min-block-size: clamp(20rem, 35vw, 31rem); }
+.masthead {
+  align-content: end;
+  min-block-size: clamp(20rem, 35vw, 31rem);
+}
 .directory { min-block-size: clamp(14rem, 23vw, 21rem); }
 .media { position: absolute; z-index: -1; inset: 0; }
 .media img { object-fit: cover; object-position: 60% center; }
@@ -26,10 +30,15 @@
 .copy {
   display: grid;
   justify-items: start;
-  gap: clamp(.5rem, 1vw, .85rem);
+  gap: var(--photo-heading-copy-gap);
   inline-size: min(var(--site-content-width), 100% - 2 * var(--site-gutter));
   margin-inline: auto;
   padding-block: clamp(1.75rem, 5vw, 4rem);
+}
+
+.masthead .copy {
+  inline-size: var(--masthead-content-width);
+  padding-block-end: var(--photo-heading-copy-gap);
 }
 
 .photo .title {
@@ -44,8 +53,6 @@
 
 .directory .title { font-size: clamp(2.25rem, 4.5vw, 4.25rem); }
 .copy p { max-inline-size: 56ch; font-size: clamp(1rem, 1.4vw, 1.125rem); }
-.copy nav { color: inherit; }
-.copy a:focus-visible { outline-color: var(--photo-heading-foreground); }
 
 @media (forced-colors: active) {
   .media { display: none; }

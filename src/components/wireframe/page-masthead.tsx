@@ -10,23 +10,34 @@ export function PageMasthead({ title, description, parent, image, focus }: {
   focus?: `${number}%`;
 }) {
   const breadcrumb = (
-    <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-      <Link href="/">Home</Link>
-      <span aria-hidden="true">/</span>
-      {parent && <><Link href={parent.href}>{parent.label}</Link><span aria-hidden="true">/</span></>}
-      <span aria-current="page">{title}</span>
+    <nav className={image ? `${styles.breadcrumbs} ${styles.breadcrumbsOnPhoto}` : styles.breadcrumbs} aria-label="Breadcrumb">
+      <ol role="list">
+        <li><Link href="/">Home</Link></li>
+        {parent && (
+          <li>
+            <span className={styles.breadcrumbSeparator} aria-hidden="true">/</span>
+            <Link href={parent.href}>{parent.label}</Link>
+          </li>
+        )}
+        <li>
+          <span className={styles.breadcrumbSeparator} aria-hidden="true">/</span>
+          <span aria-current="page">{title}</span>
+        </li>
+      </ol>
     </nav>
   );
 
   return (
-    <section className={image ? undefined : styles.masthead} aria-labelledby="page-title">
+    <section className={styles.masthead} aria-labelledby="page-title">
       {image ? (
-        <PhotoHeading id="page-title" level="h1" title={title} description={description} image={image} before={breadcrumb} focus={focus} />
-      ) : (
-        <div className={styles.container}>
+        <PhotoHeading id="page-title" level="h1" title={title} description={description} image={image} focus={focus}>
           {breadcrumb}
+        </PhotoHeading>
+      ) : (
+        <div className={styles.mastheadCopy}>
           <h1 id="page-title">{title}</h1>
           <p>{description}</p>
+          {breadcrumb}
         </div>
       )}
     </section>
