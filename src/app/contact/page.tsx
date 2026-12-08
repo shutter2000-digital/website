@@ -3,9 +3,7 @@ import { FieldLabel, Input, Textarea } from "@/components/ui/field";
 import type { Metadata } from "next";
 import { MediaSlot } from "@/components/wireframe/media-slot";
 import { PageMasthead } from "@/components/wireframe/page-masthead";
-import { QuotePrompt } from "@/components/wireframe/quote-prompt";
 import layout from "@/components/wireframe/interior.module.css";
-import { companyQuote } from "@/content/company-content";
 import { contactContent, enquiryFields } from "@/content/contact";
 import styles from "./contact.module.css";
 
@@ -62,7 +60,6 @@ export default function ContactPage() {
           <MediaSlot label={showroom.map} sizes="(min-width: 80rem) 41rem, (min-width: 48rem) 54vw, 92vw" exposePlaceholder />
         </div>
       </section>
-      <QuotePrompt {...companyQuote} label="Go to enquiry form" href="#contact-form" />
     </div>
   );
 }

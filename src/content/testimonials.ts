@@ -39,3 +39,11 @@ export const testimonials: readonly Testimonial[] = [
     quote: "Excellent service from the initial sales visit by the owner him self Mr Wasantha to the installation. Easy, very helpful & professional staff. Would highly recommend.",
   },
 ];
+
+export const testimonialQuote = {
+  eyebrow: "New project enquiries",
+  title: "Planning your",
+  titleEmphasis: "own project?",
+  description: "Whether you’re replacing an existing door or planning a new build, tell us what you want the door, shutter, or gate to do. We can help you narrow down the options before a quote.",
+  label: "Get a project quote",
+};

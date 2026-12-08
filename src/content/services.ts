@@ -1,3 +1,4 @@
+import type { QuoteBannerCopy } from "./company-content";
 import type { GalleryPhotos, SiteImage } from "./media";
 import { services, type ServiceSlug } from "./site-navigation";
 
@@ -8,7 +9,7 @@ type ServiceDetail = {
   action: { type: "contact" | "repair"; label: string } | { type: "samples"; label: string; heading: string };
   media: { type: "image"; image: SiteImage; caption: string } | { type: "gallery"; photos: GalleryPhotos };
   topics?: { title: string; items: readonly { title: string; description: string }[] };
-  enquiry: { title: string; label: string };
+  enquiry: QuoteBannerCopy;
 };
 
 const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
@@ -33,7 +34,13 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
         { title: "Manage multiple doors", description: "The archived app documentation describes controlling several gates and viewing their activity in one app. It also lists voice commands and Android setup via Bluetooth. Confirm support for your controller and app version." },
       ],
     },
-    enquiry: { title: "Ready to add smart access?", label: "Get a smart access quote" },
+    enquiry: {
+      eyebrow: "Smart access enquiries",
+      title: "Ready to add",
+      titleEmphasis: "smart access?",
+      description: "Have your door or gate type and opener model handy. Tell us whether you want to operate it from your phone, check its status, or both, so we can discuss compatibility.",
+      label: "Get a smart access quote",
+    },
   },
   "door-repair-and-services": {
     heading: "Get your roller door working again",
@@ -49,7 +56,13 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
         { title: "After-sales support", description: "Get help with a door already installed by Shutter 2000 Plus." },
       ],
     },
-    enquiry: { title: "Need a repair or service?", label: "Contact the service team" },
+    enquiry: {
+      eyebrow: "Repairs and servicing",
+      title: "Need a repair",
+      titleEmphasis: "or service?",
+      description: "Tell us where the door is installed and whether you need routine servicing or help with a fault. If there’s a fault, describe what happens when you try to open or close the door.",
+      label: "Contact the service team",
+    },
   },
   "door-branding": {
     heading: "Put your brand on your shutter",
@@ -60,7 +73,13 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
       type: "gallery",
       photos: [{ caption: "Promotional storefront graphics" }, { caption: "Multi-brand shutter graphics" }],
     },
-    enquiry: { title: "Planning your door branding?", label: "Get a branding quote" },
+    enquiry: {
+      eyebrow: "Door branding enquiries",
+      title: "Planning your",
+      titleEmphasis: "door branding?",
+      description: "Have the shutter’s approximate dimensions and a photo ready. Tell us what you want it to display and whether you already have artwork or wording in mind.",
+      label: "Get a branding quote",
+    },
   },
 };
 
