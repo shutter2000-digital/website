@@ -83,6 +83,18 @@ test("returns the existing 404 for an unknown product slug", async ({ page }) =>
   const response = await page.goto("/products/unknown-category");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "Page not found", level: 1 })).toBeVisible();
+  await page.getByRole("link", { name: "View projects", exact: true }).click();
+  await expect(page).toHaveURL("/projects");
+});
+
+test("jumps to a product option below the sticky header", async ({ page }) => {
+  await page.goto("/products/roller-doors");
+  const options = page.getByRole("navigation", { name: "Product options" });
+  await options.getByRole("link", { name: "High-speed doors" }).press("Enter");
+  await expect(page).toHaveURL("/products/roller-doors#option-3");
+  const heading = page.getByRole("heading", { name: "High-speed doors" });
+  await expect(heading).toBeInViewport();
+  expect((await heading.boundingBox())!.y).toBeGreaterThan((await page.getByRole("banner").boundingBox())!.height);
 });
 
 test("shows only a cover inline and keeps the active dialog thumbnail in view", async ({ page }) => {

@@ -35,10 +35,23 @@ export default async function ProductPage({ params }: ProductPageProps) {
       />
       <section className={layout.panel} aria-labelledby="product-options-title">
         <div className={layout.container}>
-          <h2 id="product-options-title">{product.options.length > 1 ? "Available options" : "Product details"}</h2>
-          <p className={styles.note}>{productPreviewNote}</p>
-          {product.options.map(({ title, description, points, photos }) => (
-            <article key={title} className={styles.option}>
+          <div className={styles.sectionHeader}>
+            <div>
+              <h2 id="product-options-title" className={styles.sectionTitle}>
+                {product.options.length > 1 ? "Available options" : "Product details"}
+              </h2>
+              <p className={styles.note}>{productPreviewNote}</p>
+            </div>
+            {product.options.length > 1 && (
+              <nav className={styles.optionNav} aria-label="Product options">
+                {product.options.map(({ title }, index) => (
+                  <a key={title} href={`#option-${index}`}>{title}</a>
+                ))}
+              </nav>
+            )}
+          </div>
+          {product.options.map(({ title, description, points, photos }, index) => (
+            <article key={title} id={`option-${index}`} className={styles.option}>
               <div className={styles.copy}>
                 <h3 className={styles.heading}>{title}</h3>
                 <div className={layout.rule} />
