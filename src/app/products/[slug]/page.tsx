@@ -6,6 +6,7 @@ import { QuotePrompt } from "@/components/wireframe/quote-prompt";
 import layout from "@/components/wireframe/interior.module.css";
 import { findProduct, productPreviewNote } from "@/content/products";
 import { products } from "@/content/site-navigation";
+import { pageMetadata } from "@/lib/seo";
 import styles from "./product.module.css";
 
 type ProductPageProps = { params: Promise<{ slug: string }> };
@@ -18,7 +19,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const product = findProduct((await params).slug);
-  return product ? { title: product.title, description: product.summary } : {};
+  if (!product) notFound();
+
+  return pageMetadata({
+    path: product.href,
+    title: product.title,
+    description: product.summary,
+    image: product.options[0].photos[0].image,
+  });
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
@@ -28,6 +36,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return (
     <div className={layout.page}>
       <PageMasthead
+        path={product.href}
         title={product.title}
         description={product.summary}
         parent={{ label: "Products", href: "/#products" }}

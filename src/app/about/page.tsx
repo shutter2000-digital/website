@@ -1,18 +1,25 @@
-import type { Metadata } from "next";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { CompanyStatistics } from "@/components/wireframe/company-statistics";
 import { PageMasthead } from "@/components/wireframe/page-masthead";
 import { QuotePrompt } from "@/components/wireframe/quote-prompt";
 import layout from "@/components/wireframe/interior.module.css";
 import { aboutCompany, companyQuote } from "@/content/company-content";
+import { pageMetadata, sitePaths } from "@/lib/seo";
 import styles from "./about.module.css";
 
-export const metadata: Metadata = { title: "About Us", description: aboutCompany.summary };
+const headingImage = "/images/headings/about-workshop.webp";
+
+export const metadata = pageMetadata({
+  path: sitePaths.about,
+  title: "About Us",
+  description: "Learn about Shutter 2000 Plus, a Sri Lankan manufacturer of roller doors and shutters for homes, businesses and industrial sites.",
+  image: { src: headingImage },
+});
 
 export default function AboutPage() {
   return (
     <div className={layout.page}>
-      <PageMasthead title="About Us" description={aboutCompany.summary} image="/images/headings/about-workshop.webp" focus="52%" />
+      <PageMasthead path={sitePaths.about} title="About Us" description={aboutCompany.summary} image={headingImage} focus="52%" />
       <section className={layout.panel} aria-labelledby="about-intro">
         <div className={layout.container}>
           <SectionHeading id="about-intro" title="Who We Are" />

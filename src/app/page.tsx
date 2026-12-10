@@ -4,6 +4,7 @@ import { ArrowRight, Paintbrush, PanelTop, Phone, Smartphone, Square, Wrench } f
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { HomepageStructuredData } from "@/components/seo/structured-data";
 import { PartnerLogoSlideshow } from "@/components/home/partner-logo-slideshow";
 import { TestimonialCarousel } from "@/components/home/testimonial-carousel";
 import { TestimonialCard } from "@/components/wireframe/testimonial-card";
@@ -21,6 +22,13 @@ import {
 import { featuredProjects } from "@/content/projects";
 import { companyQuote } from "@/content/company-content";
 import { services, type ServiceSlug } from "@/content/site-navigation";
+import { pageMetadata, sitePaths } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  path: sitePaths.home,
+  title: "Roller Doors, Shutters & Gates in Sri Lanka",
+  description: "Explore roller doors, shutters, gates and accessories from Shutter 2000 Plus in Sri Lanka. Browse installations, door repairs, servicing and smart access.",
+});
 
 const serviceIconProps = { strokeWidth: 1.5, "aria-hidden": true, focusable: "false" } as const;
 
@@ -44,6 +52,7 @@ const serviceIcons = {
 export default function HomePage() {
   return (
     <div className={styles.home}>
+      <HomepageStructuredData />
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroMedia}>
           <div className={styles.heroCrop}>

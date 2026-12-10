@@ -8,9 +8,12 @@ import { QuotePrompt } from "@/components/wireframe/quote-prompt";
 import layout from "@/components/wireframe/interior.module.css";
 import { findService } from "@/content/services";
 import { services } from "@/content/site-navigation";
+import { pageMetadata } from "@/lib/seo";
 import styles from "./service.module.css";
 
 type ServicePageProps = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return services.map(({ id }) => ({ slug: id }));
@@ -18,7 +21,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
   const service = findService((await params).slug);
-  return service ? { title: service.title, description: service.description } : {};
+  if (!service) notFound();
+
+  return pageMetadata({
+    path: service.href,
+    title: service.title,
+    description: service.description,
+    image: service.media.type === "image" ? service.media.image : service.media.photos[0].image,
+  });
 }
 
 export default async function ServicePage({ params }: ServicePageProps) {
@@ -32,6 +42,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   return (
     <div className={hasFeatureLayout ? `${layout.page} ${styles.feature}` : layout.page}>
       <PageMasthead
+        path={service.href}
         title={title}
         description={summary}
         parent={{ label: "Services", href: "/#services" }}
