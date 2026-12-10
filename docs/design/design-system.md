@@ -50,7 +50,7 @@ Place the breadcrumb directly below the summary in a thin, full-width strip usin
 
 The Projects portfolio uses the shared photo masthead and Georgia card titles. The gallery shifts to staggered columns with landscape and square covers at `48rem`. Covers start slightly muted and return to full colour on hover or keyboard focus. Pointer hover gently scales the photo inside its frame and the caption rule turns brand red; keyboard focus uses the same rule accent and the shared focus outline. A standalone white magnifier sits in the lower-right corner of the photo. Reduced motion disables scaling, transitions, and hover photo cycling. The whole card opens the gallery; the magnifier is decorative.
 
-Product options alternate the copy and photo sides from `48rem` and stack copy above the photo on narrow screens. Product photos use the Projects hover treatment and standalone magnifier. Selecting the cover opens the full gallery; navigation controls appear only in the photo dialog.
+Product options alternate the copy and photo sides from `48rem` and stack copy above the photo on narrow screens. Categories with multiple options include a wrapping list of links that jump to each option beneath the sticky header. Product photos use the Projects hover treatment and standalone magnifier. Selecting the cover opens the full gallery. Gallery navigation controls appear in the photo dialog.
 
 Home and About Us use the shared [SectionHeading](../../src/components/ui/section-heading.tsx) for their main content sections. It uses centered, regular-weight Georgia with a short divider below and italicizes the final word of multiword titles. This treatment does not apply to the hero, masthead, card titles, repair callout, or closing quote banner.
 
