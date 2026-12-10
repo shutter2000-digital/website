@@ -51,7 +51,7 @@ for (const route of ["/", "/about"]) {
 }
 
 test("counts up once in about 900 ms when the statistics enter view", async ({ page }) => {
-  await page.setViewportSize({ width: page.viewportSize()!.width, height: 480 });
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 360 });
   await page.goto("/");
 
   const grid = page.getByRole("region", { name: "Company statistics" }).locator("dl");
