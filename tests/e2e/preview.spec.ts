@@ -217,6 +217,19 @@ test("fits the company logo beside the header controls and returns home", async 
   await expect(page).toHaveURL("/");
 });
 
+test("keeps desktop dropdown links reachable in a short landscape viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 280 });
+  await page.goto("/");
+  const navigation = page.getByRole("navigation", { name: "Main navigation" });
+  await navigation.locator("summary").filter({ hasText: /^Products$/ }).press("Enter");
+  const lastLink = navigation.getByRole("link", { name: "Door Accessories", exact: true });
+  await lastLink.focus();
+  await expect(lastLink).toBeFocused();
+  await expect(lastLink).toBeInViewport({ ratio: .98 });
+  await lastLink.press("Enter");
+  await expect(page).toHaveURL("/products/door-accessories");
+});
+
 test("groups footer links and details in the catalogue, company, and contact columns", async ({ page }) => {
   await page.goto("/contact");
 

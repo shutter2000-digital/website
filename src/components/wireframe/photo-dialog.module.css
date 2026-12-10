@@ -30,3 +30,10 @@
 .thumbnails { display: flex; justify-content: safe center; gap: .6rem; overflow-x: auto; padding: .3rem; }
 .thumbnails button { flex: 0 0 min(4.5rem, 25%); min-height: var(--control-height); cursor: pointer; }
 .thumbnails button[aria-current="true"] { outline: 2px solid var(--ring); }
+
+@media (height < 30rem) and (orientation: landscape) {
+  .dialog { padding: .75rem; }
+  .header { margin-block-end: .5rem; }
+  .image { max-height: min(64dvh, max(5rem, calc(100dvh - 13.5rem))); }
+  .caption, .position { margin-block: .25rem; }
+}

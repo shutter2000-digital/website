@@ -1,20 +1,27 @@
 import { ButtonLink } from "@/components/ui/button";
-import type { Metadata } from "next";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { PageMasthead } from "@/components/wireframe/page-masthead";
 import layout from "@/components/wireframe/interior.module.css";
 import { contactContent } from "@/content/contact";
+import { pageMetadata, sitePaths } from "@/lib/seo";
 import { EnquiryPreview } from "./enquiry-preview";
 import styles from "./contact.module.css";
 
-export const metadata: Metadata = { title: contactContent.title, description: contactContent.summary };
+const headingImage = "/images/headings/contact.webp";
+
+export const metadata = pageMetadata({
+  path: sitePaths.contact,
+  title: contactContent.title,
+  description: "Find contact details and directions to the Shutter 2000 Plus showroom in Dehiwala, Sri Lanka. Ask about roller doors, shutters, gates and repairs.",
+  image: { src: headingImage },
+});
 
 export default function ContactPage() {
   const { title, summary, introduction, company, address, officePhones, email, showroom } = contactContent;
 
   return (
     <div className={layout.page}>
-      <PageMasthead title={title} description={summary} image="/images/headings/contact.webp" />
+      <PageMasthead path={sitePaths.contact} title={title} description={summary} image={headingImage} />
       <div className={`${layout.panel} ${styles.contactPanel}`}>
         <div className={`${layout.container} ${layout.row} ${styles.contactRow}`}>
           <section aria-labelledby="contact-details">

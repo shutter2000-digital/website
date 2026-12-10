@@ -8,7 +8,7 @@ export default function NotFound() {
           Page not found
         </h1>
         <p className="mt-4 leading-relaxed text-preview-muted-foreground">
-          This route is unavailable in the development preview.
+          Check the address or use one of the links below.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link
