@@ -1,12 +1,12 @@
 .contactPanel { background: var(--contact-surface); }
 .contactPanel .contactRow h2, .showroomPanel .showroom h2 {
-  font: 300 clamp(2.25rem, 4vw, 3.5rem)/1.05 var(--type-editorial-display);
+  font: 300 clamp(2.25rem, 4vw, 3.5rem)/1.05 var(--type-display);
 }
 
 .detailsIntro {
   max-inline-size: 45ch;
   margin-block: 1rem clamp(1.5rem, 3vw, 2.5rem);
-  font: 400 1rem/1.65 var(--type-header-nav);
+  font: 400 1rem/1.65 var(--type-body);
   color: var(--muted-foreground);
 }
 .details {
@@ -20,7 +20,7 @@
 .details dt svg { inline-size: 1rem; block-size: 1rem; color: var(--primary); }
 .details dd {
   margin: .5rem 0 0 1.65rem;
-  font: 400 .9375rem/1.65 var(--type-header-nav);
+  font: 400 .9375rem/1.65 var(--type-body);
   color: var(--muted-foreground);
   overflow-wrap: anywhere;
 }
@@ -50,27 +50,9 @@
   border: 1px solid var(--border-subtle);
   background: var(--muted);
 }
-.previewNotice {
-  max-inline-size: 54ch;
-  color: var(--muted-foreground);
-  font: 500 .875rem/1.5 var(--type-header-nav);
-}
-.fields { display: grid; width: 100%; gap: 1rem; }
-.fields label { gap: .5rem; font: 600 .875rem/1.4 var(--type-header-nav); }
-.fields label > span > span { color: var(--muted-foreground); }
-.fields :is(input, textarea) { min-block-size: var(--control-height); }
-.fields :is(input, textarea) {
-  border-color: var(--border);
-  background: var(--card);
-}
-.fields textarea { min-block-size: 8rem; resize: vertical; }
+.enquiry p { max-inline-size: 45ch; color: var(--muted-foreground); }
+.enquiryActions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .action { gap: .75rem; min-block-size: 3.125rem; padding-inline: 1.25rem; }
-.sendAction:disabled {
-  --button-disabled-background: var(--contact-action-disabled);
-  --button-disabled-foreground: var(--contact-action-disabled-foreground);
-  border-color: var(--contact-action-disabled);
-}
-.previewNotice[role="status"]:empty { position: absolute; }
 
 .showroomPanel {
   background: var(--showroom-background);
@@ -85,11 +67,6 @@
   background: var(--showroom-map-background);
 }
 .showroom :is(a, iframe):focus-visible { outline-color: var(--showroom-foreground); }
-
-@media (width >= 36rem) {
-  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .wide { grid-column: 1 / -1; }
-}
 
 @media (width >= 48rem) {
   .contactRow, .showroom { grid-template-columns: repeat(12, minmax(0, 1fr)); }

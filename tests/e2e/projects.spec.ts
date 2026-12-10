@@ -11,7 +11,7 @@ test("filters the responsive portfolio and uses accessible photo galleries", asy
   await expect(grid.locator('[data-placeholder="false"] img')).toHaveCount(6);
   await expect(grid.locator('[data-placeholder="true"]')).toHaveCount(0);
   await expectPhotoHeading(page.getByRole("region", { name: "Projects", exact: true }), "projects");
-  await expect(heading).toHaveCSS("font-family", /Georgia/);
+  await expect(heading).toHaveCSS("font-family", /^"Cormorant Garamond",/);
   await expect(page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
 
   for (const width of [320, 390, 767, 768, 1440]) {

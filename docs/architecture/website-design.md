@@ -34,7 +34,7 @@ Use Lucide (`lucide-react`) for UI icons in menus, galleries, and links. Accessi
 
 | Route | Main responsibility | Primary action |
 |---|---|---|
-| `/` | Homepage, company introduction, service and product discovery, and featured projects | Browse the preview or open Contact Us |
+| `/` | Homepage, company introduction, service and product discovery, and featured projects | Browse products and services or request a quote |
 | `/#products` | Product directory on the homepage | Open one of six category details |
 | `/products/[slug]` | Product details with ordered options and captioned media | View photos or open Contact Us |
 | `/#services` | Service directory on the homepage | Open one of three service details |
@@ -42,13 +42,11 @@ Use Lucide (`lucide-react`) for UI icons in menus, galleries, and links. Accessi
 | `/projects` | Filterable project portfolio with a paginated grid and an image dialog | Browse projects and open an installation gallery |
 | `/about` | Company profile and shared statistics | Open Contact Us |
 | `/testimonials` | Review grid with the six approved original testimonials | Browse reviews or open Contact Us |
-| `/contact` | Contact and showroom map with a local-only enquiry demo | Review the enquiry layout |
-| `/preview` | Preview status and approval context | Return to the homepage |
-| `/quote` (planned under WEB-011) | Simulated quotation request | Preview a validated synthetic request |
+| `/contact` | Contact details, quote actions, and showroom map | Email or call the company |
 
-The Products and Services menus link to their detail routes. Their breadcrumbs return to the corresponding homepage directories. The Projects page supports project and category deep links. The preview uses sourced company and catalogue descriptions, historical figures from the archived site, and placeholders for photos awaiting permissions. The footer and Contact Us share the archived office details. Product and service detail pages, Projects, and Testimonials use page-specific closing banners that explain what to have ready for an enquiry. All banners lead to Contact Us, which ends with the showroom section and has no quote banner. [WEB-011](https://github.com/shutter2000-digital/website/issues/11) tracks the accessible simulated form and server validation.
+The Products and Services menus link to their detail routes. Their breadcrumbs return to the corresponding homepage directories. The Projects page supports project and category deep links. Product and service detail pages, Projects, and Testimonials use page-specific closing banners that explain what to have ready for an enquiry. All banners lead to Contact Us, which links to the published business email and office number. The homepage and Repair and Services also link to the published repair hotline.
 
-Use an accessible responsive header/footer, clear CTA and breadcrumbs where useful. Product record: internal stable slug, display name, category, description, verified features/options, image reference/alt, evidence status. Do not invent exact offerings. Maintain an evidence/asset register (source, date, owner, permission, status) privately for anything sensitive. The design system documents the preview theme and shared controls. Avoid unnecessary motion. Quote fields proposed: requested product/service, approximate requirements, optional test contact field only if genuinely needed for simulation; label demo, avoid asking visitors to enter real data, no live storage, no automatic routing. Validate on server, cap input, never log raw payload, render errors inline; no actual customer destination until approved.
+Use a responsive header and footer, clear actions, breadcrumbs, and reduced motion support. Maintain stable product slugs and source records for business claims and assets. The design system documents the shared theme and controls. If an embedded quote form is added later, validate inputs on the server, bound its payload, and keep raw enquiries out of logs. The current quote actions open the visitor's email or phone application.
 
 ## Evaluation and decisions
 | ID | Scenario |

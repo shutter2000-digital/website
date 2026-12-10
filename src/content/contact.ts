@@ -1,11 +1,6 @@
 import footer from "./site-footer.json";
 
-type EnquiryField = {
-  id: string;
-  label: string;
-  type: "text" | "email" | "tel" | "textarea";
-  required?: boolean;
-};
+export const repairPhoneHref = `tel:${footer.hotline.replaceAll(" ", "")}`;
 
 export const contactContent = {
   title: "Contact Us",
@@ -15,7 +10,6 @@ export const contactContent = {
   address: footer.address,
   officePhones: footer.officePhones,
   email: footer.email,
-  formStatus: "Use sample details to try the form. This preview does not send or save messages.",
   showroom: {
     title: "Visit our showroom",
     address: footer.address.join(", "),
@@ -23,11 +17,3 @@ export const contactContent = {
     mapEmbedUrl: "https://www.google.com/maps?q=6.8435863%2C79.8737727&z=17&output=embed",
   },
 };
-
-export const enquiryFields: readonly EnquiryField[] = [
-  { id: "name", label: "Name", type: "text", required: true },
-  { id: "email", label: "E-mail", type: "email", required: true },
-  { id: "phone", label: "Phone Number", type: "tel" },
-  { id: "subject", label: "Subject", type: "text", required: true },
-  { id: "message", label: "Message", type: "textarea" },
-];

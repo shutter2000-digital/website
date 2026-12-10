@@ -101,7 +101,6 @@ export function SiteHeader() {
           <Link href="/" aria-label="Shutter 2000 Plus home" onClick={closeNavigation}>
             <Image {...companyLogo} loading="eager" unoptimized />
           </Link>
-          <small>Website development preview</small>
         </div>
         <div className={styles.mobileActions}>
           <button

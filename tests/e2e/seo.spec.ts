@@ -36,6 +36,7 @@ test("renders unique search metadata and the expected indexing signals on every 
     const structuredData = page.locator('script[type="application/ld+json"]');
     if (!origin) {
       await expect(robots).toHaveAttribute("content", /\bnoindex\b/);
+      await expect(robots).toHaveAttribute("content", /\bnofollow\b/);
       await expect(canonical).toHaveCount(0);
       await expect(ogUrl).toHaveCount(0);
       await expect(structuredData).toHaveCount(0);
@@ -74,7 +75,7 @@ test("renders unique search metadata and the expected indexing signals on every 
   expect(descriptions.size).toBe(publicPaths.length);
 });
 
-test("serves a matching sitemap and keeps preview and missing pages out of search", async ({ page, request }) => {
+test("serves a matching sitemap and keeps removed and missing pages out of search", async ({ page, request }) => {
   const robots = await request.get("/robots.txt");
   await expect(robots).toBeOK();
   const directives = await robots.text();
@@ -94,8 +95,30 @@ test("serves a matching sitemap and keeps preview and missing pages out of searc
 
   for (const path of ["/preview", "/design-system", "/products/unknown", "/services/unknown", "/unknown"]) {
     const response = await page.goto(path, { waitUntil: "domcontentloaded" });
-    expect(response?.status(), path).toBe(path === "/preview" ? 200 : 404);
+    expect(response?.status(), path).toBe(404);
     await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /\bnoindex\b/);
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  }
+});
+
+test("permanently redirects the legacy company, product and service URLs", async ({ request }) => {
+  const paths = [
+    ["/about-shutter-2000-roller-doors", "/about"],
+    ["/contact-roller-door-repair-and-services", "/contact"],
+    ["/roller-door-projects", "/projects"],
+    ["/roller-doors-in-sri-lanka", "/products/roller-doors"],
+    ["/roller-shutters-in-sri-lanka", "/products/roller-shutters"],
+    ["/gates-in-sri-lanka", "/products/gates"],
+    ["/fire-resistance-roller-shutters-in-sri-lanka", "/products/fire-resistant-shutters"],
+    ["/retractable-gates-in-sri-lanka", "/products/retractable-gates"],
+    ["/door-accessories-in-sri-lanka", "/products/door-accessories"],
+    ["/roller-door-access-with-smart-mobile-app", "/services/smart-mobile-access"],
+    ["/roller-door-repair-and-services-in-sri-lanka", "/services/door-repair-and-services"],
+    ["/door-branding-in-sri-lanka", "/services/door-branding"],
+  ];
+  for (const [source, destination] of paths) {
+    const response = await request.get(source, { maxRedirects: 0 });
+    expect(response.status(), source).toBe(308);
+    expect(response.headers().location).toBe(destination);
   }
 });

@@ -13,7 +13,6 @@ const palette = [
 const surfaces = [
   ["background", "foreground"], ["card", "card-foreground"], ["primary", "primary-foreground"],
   ["secondary", "secondary-foreground"], ["muted", "muted-foreground"], ["accent", "accent-foreground"],
-  ["preview-background", "preview-foreground"], ["preview-panel", "preview-panel-foreground"],
   ["viewer", "viewer-foreground"], ["footer-background", "footer-foreground"],
 ];
 

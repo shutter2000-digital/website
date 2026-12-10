@@ -1,4 +1,4 @@
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ArrowRight, Paintbrush, PanelTop, Phone, Smartphone, Square, Wrench } from "lucide-react";
 import Image from "next/image";
@@ -21,6 +21,7 @@ import {
 } from "@/content/home-content";
 import { featuredProjects } from "@/content/projects";
 import { companyQuote } from "@/content/company-content";
+import { repairPhoneHref } from "@/content/contact";
 import { services, type ServiceSlug } from "@/content/site-navigation";
 import { pageMetadata, sitePaths } from "@/lib/seo";
 
@@ -95,11 +96,10 @@ export default function HomePage() {
               <p>Roller door repairs and routine servicing.</p>
             </div>
             <div className={styles.repairActions}>
-              <Button variant="primary" className={styles.repairButton} disabled aria-describedby="home-repair-availability">
+              <ButtonLink variant="primary" className={styles.repairButton} href={repairPhoneHref}>
                 <Phone size={20} aria-hidden="true" focusable="false" />
                 Call for repairs
-              </Button>
-              <p id="home-repair-availability">Calls are unavailable in this preview.</p>
+              </ButtonLink>
               <Link className={styles.repairLink} href="/services/door-repair-and-services">See repair services</Link>
             </div>
           </div>

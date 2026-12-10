@@ -4,7 +4,6 @@ import { PageMasthead } from "@/components/wireframe/page-masthead";
 import layout from "@/components/wireframe/interior.module.css";
 import { contactContent } from "@/content/contact";
 import { pageMetadata, sitePaths } from "@/lib/seo";
-import { EnquiryPreview } from "./enquiry-preview";
 import styles from "./contact.module.css";
 
 const headingImage = "/images/headings/contact.webp";
@@ -49,9 +48,17 @@ export default function ContactPage() {
               </div>
             </dl>
           </section>
-          <section id="contact-form" className={styles.enquiry} aria-labelledby="contact-enquiry" tabIndex={-1}>
-            <h2 id="contact-enquiry">Get in touch with us</h2>
-            <EnquiryPreview />
+          <section className={styles.enquiry} aria-labelledby="contact-enquiry">
+            <h2 id="contact-enquiry">Request a quote</h2>
+            <p>Tell us what you need and where the work will take place. Include any measurements or photos you have when you email us.</p>
+            <div className={styles.enquiryActions}>
+              <ButtonLink href={`mailto:${email}`} variant="primary" className={styles.action}>
+                <Mail size={16} aria-hidden="true" focusable="false" /> Email us
+              </ButtonLink>
+              <ButtonLink href={`tel:${officePhones[0].replaceAll(" ", "")}`} variant="outline" className={styles.action}>
+                <Phone size={16} aria-hidden="true" focusable="false" /> Call our office
+              </ButtonLink>
+            </div>
           </section>
         </div>
       </div>

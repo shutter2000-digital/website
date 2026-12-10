@@ -4,13 +4,9 @@ import styles from "./testimonial-card.module.css";
 export function TestimonialCard({ name, quote, location, project }: Testimonial) {
   return (
     <figure className={styles.card}>
-      {quote ? (
-        <blockquote>“{quote}”</blockquote>
-      ) : (
-        <div className={styles.lines} aria-hidden="true"><span /><span /><span /></div>
-      )}
+      <blockquote>“{quote}”</blockquote>
       <figcaption>
-        <strong>{name ?? "Testimonial pending"}</strong>
+        <strong>{name}</strong>
         {location && <span>{location}</span>}
         {project && <span>{project}</span>}
       </figcaption>
