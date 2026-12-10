@@ -12,7 +12,7 @@ test("renders About Us in order with shared statistics and a working breadcrumb"
   await expect(page.locator("main h2")).toHaveText([...sectionTitles, projectQuoteTitle]);
   for (const name of sectionTitles) {
     const heading = page.getByRole("heading", { level: 2, name, exact: true });
-    await expect(heading).toHaveCSS("font-family", /^Georgia,/);
+    await expect(heading).toHaveCSS("font-family", /^"Cormorant Garamond",/);
     await expect(heading).toHaveCSS("font-weight", "400");
     await expect(heading).toHaveCSS("text-align", "center");
     expect(await heading.evaluate((element) => getComputedStyle(element, "::after").height)).toBe("2px");
@@ -32,7 +32,7 @@ test("renders About Us in order with shared statistics and a working breadcrumb"
   const paragraphs = intro.getByRole("paragraph");
   await expect(paragraphs).toHaveCount(2);
   const profile = paragraphs.first();
-  await expect(profile).toHaveText(/^Shutter 2000 Plus makes.*The archived company profile identifies Shanthi Plastic/);
+  await expect(profile).toHaveText(/^Shutter 2000 Plus makes.*Our parent company is Shanthi Plastic/);
   await expect(profile).toHaveCSS("text-align", "center");
   const notice = intro.locator('blockquote[lang="si"]');
   await expect(notice).toHaveCSS("border-top-style", "solid");
@@ -86,14 +86,14 @@ test("renders About Us in order with shared statistics and a working breadcrumb"
   await expect(page).toHaveURL("/");
 });
 
-test("renders the Contact layout and updates the local enquiry action", async ({ page }) => {
+test("renders contact details, quote links and the showroom across viewports", async ({ page }) => {
   await page.route("https://www.google.com/maps?**", (route) => route.fulfill({ body: "Map preview" }));
   await page.goto("/contact");
   const main = page.getByRole("main");
-  const fields = main.getByRole("group", { name: "Enquiry fields" });
+  const enquiry = main.getByRole("region", { name: "Request a quote" });
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Contact Us");
-  await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Contact us", "Get in touch with us", "Visit our showroom"]);
-  await expect(main.getByRole("heading", { level: 2, name: "Get in touch with us" })).toHaveCSS("font-family", /Cormorant Garamond/);
+  await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Contact us", "Request a quote", "Visit our showroom"]);
+  await expect(main.getByRole("heading", { level: 2, name: "Request a quote" })).toHaveCSS("font-family", /Cormorant Garamond/);
   await expect(main.locator("section").last()).toHaveAccessibleName("Visit our showroom");
   await expect(main.locator("dt")).toHaveText(["Address", "Phone", "E-mail"]);
   const detailsHeading = page.getByRole("heading", { level: 2, name: "Contact us", exact: true });
@@ -102,31 +102,10 @@ test("renders the Contact layout and updates the local enquiry action", async ({
   await expect(detailsSection.locator('a[href^="tel:"]')).toHaveCount(4);
   await expect(detailsSection.getByRole("link", { name: "customercare@shutter2000plus.com" }))
     .toHaveAttribute("href", "mailto:customercare@shutter2000plus.com");
-  await expect(fields.getByRole("textbox")).toHaveCount(5);
-  await expect(fields.getByText("Phone Number", { exact: true })).toHaveCSS("font-family", /Inter/);
-  for (const [index, label] of ["Name", "E-mail", "Phone Number", "Subject", "Message"].entries()) {
-    const field = fields.getByRole("textbox").nth(index);
-    await expect(field).toHaveAccessibleName(label);
-    await expect(field).toBeEditable();
-  }
-  const send = main.getByRole("button", { name: "Send message" });
-  const name = fields.getByRole("textbox", { name: "Name", exact: true });
-  const email = fields.getByRole("textbox", { name: "E-mail" });
-  const subject = fields.getByRole("textbox", { name: "Subject" });
-  await expect(send).toBeDisabled();
-  await expect(send).toHaveCSS("background-color", "rgb(252, 236, 237)");
-  await name.fill("Preview Visitor");
-  await email.fill("not-an-email");
-  await subject.fill("Sample enquiry");
-  await expect(send).toBeDisabled();
-  await email.fill("visitor@example.com");
-  await expect(send).toBeEnabled();
-  await expect(send).toHaveCSS("background-color", "rgb(220, 26, 34)");
-  await send.click();
-  await expect(main.getByRole("status")).toHaveText("Preview complete. No message was sent.");
-  await expect(page).toHaveURL("/contact");
-  await subject.fill("   ");
-  await expect(send).toBeDisabled();
+  await expect(enquiry.locator("p")).toHaveCSS("font-family", /^Inter,/);
+  await expect(enquiry.getByRole("link", { name: "Email us" })).toHaveAttribute("href", "mailto:customercare@shutter2000plus.com");
+  await expect(enquiry.getByRole("link", { name: "Call our office" })).toHaveAttribute("href", "tel:+94112716572");
+  await expect(enquiry.getByRole("textbox")).toHaveCount(0);
   const directions = main.getByRole("link", { name: "Open in Google Maps" });
   await expect(directions).toHaveCSS("background-color", "rgb(220, 26, 34)");
   const map = main.getByTitle("Shutter 2000 Plus showroom map");
@@ -145,13 +124,11 @@ test("renders the Contact layout and updates the local enquiry action", async ({
   for (const width of [320, 390, 575, 576, 767, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBe(width);
-    expect(await fields.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length))
-      .toBe(width < 576 ? 1 : 2);
     const details = await detailsHeading.boundingBox();
-    const enquiry = await main.getByRole("region", { name: "Get in touch with us" }).boundingBox();
+    const enquiryBox = await enquiry.boundingBox();
     const showroom = await main.getByRole("heading", { name: "Visit our showroom" }).boundingBox();
     const mapBox = await map.boundingBox();
-    expect(enquiry!.x > details!.x).toBe(width >= 768);
+    expect(enquiryBox!.x > details!.x).toBe(width >= 768);
     expect(mapBox!.x > showroom!.x).toBe(width >= 768);
   }
 

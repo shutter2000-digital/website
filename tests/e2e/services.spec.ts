@@ -24,7 +24,7 @@ test("opens services from the shared menu and homepage cards", async ({ page }) 
   const photo = main.getByRole("img", { name: /a phone on a stand shows door controls/i });
   await expect(photo).toBeVisible();
   await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
-  await expect(main.getByText("Illustrative smart access setup")).toBeVisible();
+  await expect(main.getByText("Example smart access setup")).toBeVisible();
   await expect(main.getByRole("button", { name: /enlarge photo/i })).toHaveCount(0);
   await photo.click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -43,9 +43,8 @@ test("opens services from the shared menu and homepage cards", async ({ page }) 
   await expect(page).toHaveURL("/services/door-repair-and-services");
   await expectPhotoHeading(main.getByRole("region", { name: "Door Repair and Services", exact: true }), "door-repair-and-services-tools");
   await expect(main.getByRole("heading", { level: 3 })).toHaveText(["Door repair", "Routine servicing", "After-sales support"]);
-  await expect(main.getByRole("button", { name: "Call for repairs" })).toBeDisabled();
-  await expect(main.locator('a[href^="tel:"]')).toHaveCount(0);
-  const repairPhoto = main.getByRole("button", { name: /Illustrative garage door mechanism/ });
+  await expect(main.getByRole("link", { name: "Call for repairs" })).toHaveAttribute("href", "tel:+94777344774");
+  const repairPhoto = main.getByRole("button", { name: /Example garage door mechanism/ });
   await expect(repairPhoto.getByRole("img")).toHaveAttribute("alt", /torsion spring, steel shaft and mounting bracket/);
   await repairPhoto.click();
   const repairGallery = page.getByRole("dialog", { name: "Door Repair and Services" });

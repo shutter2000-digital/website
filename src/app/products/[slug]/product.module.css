@@ -6,17 +6,9 @@
 }
 
 .sectionTitle {
-  font-family: var(--type-hero-display);
+  font-family: var(--type-display);
   font-size: clamp(1.6rem, 3vw, 2.25rem);
   font-weight: 400;
-}
-
-.note {
-  margin-top: .5rem;
-  padding-inline-start: .75rem;
-  border-inline-start: 2px solid var(--border);
-  font-size: .875rem;
-  color: var(--muted-foreground);
 }
 
 .optionNav {
@@ -56,7 +48,7 @@
 .option + .option { border-top: 1px solid var(--border-subtle); }
 .option:last-child { padding-block-end: 0; }
 .option .heading {
-  font-family: var(--type-hero-display);
+  font-family: var(--type-display);
   font-size: clamp(1.5rem, 3vw, 2.25rem);
   font-weight: 400;
   letter-spacing: -.025em;

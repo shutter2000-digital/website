@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 
-describe("website preview shell", () => {
+describe("website shell", () => {
   it("connects the homepage and implemented pages in the main navigation", () => {
     render(<SiteHeader />);
 
@@ -19,7 +19,7 @@ describe("website preview shell", () => {
     expect(navigation.getByRole("link", { name: "Easy Access with Smart Mobile App" }).getAttribute("href")).toBe("/services/smart-mobile-access");
   });
 
-  it("keeps the preview guide and back-to-top links in the footer", () => {
+  it("keeps the back-to-top link and customer navigation in the footer", () => {
     render(<SiteFooter />);
 
     const companyProfile = within(screen.getByRole("region", { name: "Company information" }));
@@ -27,7 +27,7 @@ describe("website preview shell", () => {
 
     const navigation = within(screen.getByRole("navigation", { name: "Footer navigation" }));
 
-    expect(navigation.getByRole("link", { name: "Preview guide" }).getAttribute("href")).toBe("/preview");
+    expect(navigation.queryByRole("link", { name: "Preview guide" })).toBeNull();
     expect(navigation.getByRole("link", { name: "Back to top" }).getAttribute("href")).toBe("#top");
     const company = within(screen.getByRole("navigation", { name: "Company" }));
     expect(company.getByRole("link", { name: "About Us" }).getAttribute("href")).toBe("/about");

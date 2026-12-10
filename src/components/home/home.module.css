@@ -1,7 +1,7 @@
 .home {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--type-site);
+  font-family: var(--type-body);
   line-height: 1.5;
 }
 
@@ -66,8 +66,8 @@
 }
 
 .heroCopy h1 {
-  font-family: var(--type-hero-display);
-  font-size: clamp(1.875rem, 13cqi, 3.25rem);
+  font-family: var(--type-display);
+  font-size: clamp(2.125rem, 10cqi, 3.5rem);
   font-weight: 400;
   letter-spacing: -.045em;
   line-height: .98;
@@ -155,7 +155,7 @@
 }
 
 .home .serviceCard h3 {
-  font-family: var(--type-hero-display);
+  font-family: var(--type-display);
   font-size: clamp(1.375rem, 2vw, 1.75rem);
   font-weight: 400;
 }
@@ -186,7 +186,7 @@
 
 .repairCopy h3 {
   max-inline-size: 16ch;
-  font-family: var(--type-site);
+  font-family: var(--type-display);
   font-size: clamp(2rem, 5vw, 3.75rem);
   font-weight: 600;
   letter-spacing: -.035em;
@@ -207,23 +207,12 @@
   text-align: center;
 }
 
-.repairActions p {
-  color: var(--muted-foreground);
-  font-size: .875rem;
-}
-
 .repairButton {
   width: 100%;
   min-height: 3.25rem;
   gap: .625rem;
   padding-inline: 1.25rem;
   font-size: 1.0625rem;
-}
-
-.repairButton:disabled {
-  --button-disabled-background: color-mix(in srgb, var(--primary) 68%, var(--muted-foreground));
-  --button-disabled-foreground: var(--primary-foreground);
-  border-color: var(--button-disabled-background);
 }
 
 .repairLink {
@@ -274,18 +263,26 @@
 }
 .testimonialsAction a:hover, .testimonialsAction svg { color: var(--primary-hover); }
 
-@media (width >= 48rem) {
+@media (width < 48rem) and (height < 40rem) {
+  .heroMedia {
+    block-size: clamp(8rem, 27svh, 100vw * 941 / 1390);
+    aspect-ratio: auto;
+  }
+}
+
+@media (width >= 48rem), (width >= 35rem) and (orientation: landscape) {
   .hero {
     position: relative;
     isolation: isolate;
     align-items: center;
-    min-height: max(32rem, 50vw);
+    min-block-size: calc(100svh - var(--site-header-height));
   }
 
   .heroMedia {
     position: absolute;
     inset: calc(-1 * var(--site-header-height)) 0 0;
     margin-block-start: 0;
+    block-size: auto;
     z-index: -1;
     aspect-ratio: auto;
   }
@@ -294,20 +291,48 @@
     background: linear-gradient(
       to right,
       var(--background) 20%,
-      color-mix(in srgb, var(--background) 86%, transparent) 34%,
-      transparent 48%
+      color-mix(in srgb, var(--background) 92%, transparent) 42%,
+      transparent 58%
     );
   }
 
   .heroCopy {
-    width: min(30vw, 23rem);
+    width: min(41vw, 27rem);
     margin-inline-start: clamp(1rem, 6vw, 9rem);
-    padding: clamp(2rem, 5vw, 4.5rem) 0;
+    padding: clamp(1rem, 4svh, 3.5rem) 0;
   }
 
   .heroCopy p { color: var(--foreground); }
+}
 
+@media (height < 40rem) {
+  .heroCopy { padding-block: .875rem; }
+  .heroCopy p { font-size: .9375rem; line-height: 1.4; }
+  .heroEyebrow { margin-bottom: .5rem; }
+  .heroCopy h1 { margin-bottom: .65rem; }
+  .heroActions { margin-top: .75rem; }
+}
 
+@media (width >= 35rem) and (orientation: landscape) and (height < 30rem) {
+  .heroCopy { width: min(62vw, 29rem); padding-block: .625rem; }
+  .heroCopy h1 { font-size: clamp(1.875rem, 7.75cqi, 2.375rem); }
+  .heroCopy p { max-width: 47ch; line-height: 1.35; }
+  .heroMedia::after {
+    background: linear-gradient(to right, var(--background) 40%, color-mix(in srgb, var(--background) 92%, transparent) 69%, transparent 85%);
+  }
+}
+
+@media (width >= 35rem) and (orientation: landscape) and (height < 23rem) {
+  .heroCopy { width: min(72vw, 32rem); padding-block: .375rem; }
+  .heroEyebrow { margin-bottom: .25rem; }
+  .heroCopy h1 { margin-bottom: .375rem; }
+  .heroCopy h1 span { display: inline; }
+  .heroCopy p { font-size: .875rem; }
+  .heroCopy p + p { margin-top: .35rem; }
+  .heroActions { margin-top: .5rem; }
+}
+
+@media (width >= 48rem) {
   .servicesGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .repairCallout { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 }

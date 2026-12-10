@@ -8,6 +8,10 @@
     scroll-padding-block-start: var(--site-header-height);
   }
 
+  body { font-family: var(--type-body); }
+
+  main :is(h1, h2, h3) { font-family: var(--type-display); }
+
   a:focus-visible {
     outline: 3px solid var(--link-ring);
     outline-offset: 4px;

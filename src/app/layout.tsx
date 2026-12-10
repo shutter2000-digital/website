@@ -9,7 +9,7 @@ export const metadata = siteMetadata;
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body id="top" className="flex min-h-dvh flex-col bg-preview-background font-sans text-preview-foreground antialiased">
+      <body id="top" className="flex min-h-dvh flex-col bg-background text-foreground antialiased">
         <a
           className="skip-link rounded-md bg-skip-link px-4 py-3 font-semibold text-skip-link-foreground"
           href="#main-content"

@@ -23,7 +23,7 @@ for (const route of ["/", "/about"]) {
     await expect(grid.locator(displayedFigures)).toHaveText(totals);
     await expect(grid.locator("dd > .sr-only")).toHaveText(totals);
     await expect(section.getByText("Figures from the archived company website", { exact: true })).toHaveCount(0);
-    await expect(figures.first()).toHaveCSS("font-family", /^Georgia,/);
+    await expect(figures.first()).toHaveCSS("font-family", /^"Cormorant Garamond",/);
     await expect(figures.first()).toHaveCSS("font-variant-numeric", "lining-nums tabular-nums");
     await expect(labels.first()).toHaveCSS("font-family", /^Inter,/);
     await expect(labels.first()).toHaveCSS("text-transform", "uppercase");
@@ -51,7 +51,7 @@ for (const route of ["/", "/about"]) {
 }
 
 test("counts up once in about 900 ms when the statistics enter view", async ({ page }) => {
-  await page.setViewportSize({ width: page.viewportSize()!.width, height: 480 });
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 360 });
   await page.goto("/");
 
   const grid = page.getByRole("region", { name: "Company statistics" }).locator("dl");

@@ -4,7 +4,7 @@ import { CaptionedGallery } from "@/components/wireframe/captioned-gallery";
 import { PageMasthead } from "@/components/wireframe/page-masthead";
 import { QuotePrompt } from "@/components/wireframe/quote-prompt";
 import layout from "@/components/wireframe/interior.module.css";
-import { findProduct, productPreviewNote } from "@/content/products";
+import { findProduct } from "@/content/products";
 import { products } from "@/content/site-navigation";
 import { pageMetadata } from "@/lib/seo";
 import styles from "./product.module.css";
@@ -45,12 +45,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <section className={layout.panel} aria-labelledby="product-options-title">
         <div className={layout.container}>
           <div className={styles.sectionHeader}>
-            <div>
-              <h2 id="product-options-title" className={styles.sectionTitle}>
-                {product.options.length > 1 ? "Available options" : "Product details"}
-              </h2>
-              <p className={styles.note}>{productPreviewNote}</p>
-            </div>
+            <h2 id="product-options-title" className={styles.sectionTitle}>
+              {product.options.length > 1 ? "Available options" : "Product details"}
+            </h2>
             {product.options.length > 1 && (
               <nav className={styles.optionNav} aria-label="Product options">
                 {product.options.map(({ title }, index) => (

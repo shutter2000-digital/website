@@ -10,8 +10,8 @@ test("shows the full-bleed hero photograph and keeps its actions keyboard access
 
   await expect(hero.getByRole("paragraph")).toHaveText([
     "Shutter 2000 Plus",
-    "We manufacture and supply roller doors, roller shutters, automatic and retractable gates, fire-resistant shutters, and door accessories for homes, businesses, and industrial sites in Sri Lanka and abroad.",
-    "We use Australian technology (ATA) in our roller doors and offer smart gate controllers that let you open and close your gate from a mobile app.",
+    "We manufacture roller doors, shutters, gates and accessories for homes, businesses and industrial sites in Sri Lanka and abroad.",
+    "Our roller doors use Australian technology. Ask us about controlling compatible gates from your phone.",
   ]);
   await expect(image).toHaveAttribute("src", /norfolk-homepage-hero\.png/);
   await image.evaluate((element: HTMLImageElement) => element.decode());
@@ -52,6 +52,24 @@ test("shows the full-bleed hero photograph and keeps its actions keyboard access
   await page.goBack();
   await projects.press("Enter");
   await expect(page).toHaveURL(/\/projects$/);
+});
+
+test("fits the homepage hero below the navbar at desktop and phone heights", async ({ page }) => {
+  for (const [width, height] of [[320, 568], [390, 844], [568, 320], [667, 375], [820, 560], [1024, 600], [1440, 768], [1920, 900]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const header = (await page.getByRole("banner").boundingBox())!;
+    const hero = page.getByRole("region", { name: "The ultimate roller door experts." });
+    const section = (await hero.boundingBox())!;
+    const quote = (await hero.getByRole("link", { name: "Get a Quote" }).boundingBox())!;
+    const projects = (await hero.getByRole("link", { name: "Our Projects" }).boundingBox())!;
+    expect(section.y, `${width} × ${height} hero start`).toBeCloseTo(header.y + header.height);
+    expect(section.y + section.height, `${width} × ${height} hero end`).toBeLessThanOrEqual(height + 1);
+    expect(Math.max(quote.y + quote.height, projects.y + projects.height), `${width} × ${height} links`).toBeLessThanOrEqual(height);
+    await expect(hero.getByRole("heading", { level: 1 })).toHaveCSS("font-family", /^"Cormorant Garamond",/);
+    await expect(hero.getByRole("paragraph").last()).toHaveCSS("font-family", /^Inter,/);
+  }
 });
 
 test("shows the closing quote banner and opens Contact Us by keyboard", async ({ page }) => {
@@ -305,7 +323,7 @@ test("uses the same centered style for the five homepage section headings", asyn
     "Partners we’ve worked with",
   ];
   const reference = main.getByRole("heading", { level: 2, name: "What we offer", exact: true });
-  await expect(reference).toHaveCSS("font-family", /^Georgia,/);
+  await expect(reference).toHaveCSS("font-family", /^"Cormorant Garamond",/);
   await expect(reference).toHaveCSS("font-weight", "400");
   const font = await reference.evaluate((element) => getComputedStyle(element).font);
 
