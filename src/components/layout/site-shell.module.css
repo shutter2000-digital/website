@@ -179,9 +179,14 @@
     inset-block-start: 100%;
     inset-inline-start: 0;
     width: 15rem;
+    max-block-size: calc(100dvh - var(--site-header-height));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
     white-space: normal;
     background: var(--header-menu-background);
   }
+
+  .navigation .submenu a:focus-visible { outline-offset: -3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

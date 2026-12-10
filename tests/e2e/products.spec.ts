@@ -146,3 +146,17 @@ test("opens the product gallery and changes photos by touch", async ({ browser, 
     await page.close();
   }
 });
+
+test("keeps the gallery thumbnails and controls visible in phone landscape", async ({ page }) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await page.goto("/products/gates");
+  const opener = page.getByRole("button", { name: /^Enlarge photo 1 of 24/ });
+  await opener.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("group", { name: "Choose an image" })).toBeInViewport({ ratio: 1 });
+  await expect(dialog.getByRole("button", { name: "Close" })).toBeInViewport({ ratio: 1 });
+  await dialog.getByRole("button", { name: "Next image" }).click();
+  await expect(dialog.getByRole("status")).toHaveText("2 / 24");
+  await page.keyboard.press("Escape");
+  await expect(opener).toBeFocused();
+});
