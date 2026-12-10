@@ -1,24 +1,25 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import HomePage from "@/app/page";
+import { TestimonialCard } from "@/components/wireframe/testimonial-card";
 
 describe("homepage wireframe", () => {
-  it("renders the discovery sections in wireframe order", () => {
+  it("renders the homepage sections with company statistics immediately after the hero", () => {
     render(<HomePage />);
 
     expect(screen.getAllByRole("region").map((section) =>
       section.getAttribute("aria-label") ?? within(section).getAllByRole("heading")[0].textContent,
     )).toEqual([
       "The ultimate roller door experts.",
-      "Company-name notice",
       "Company statistics",
       "What we do",
       "What we offer",
       "Featured Projects",
       "What customers say",
-      "Partner logos",
-      "Get a quote",
+      "Partners we’ve worked with",
+      "Let’s bring your plans to life together.",
     ]);
+    expect(screen.queryByText("Sinhala company-name notice pending")).toBeNull();
   });
 
   it("shows each service and product and connects the implemented destinations", () => {
@@ -33,37 +34,62 @@ describe("homepage wireframe", () => {
     expect(services.getAllByRole("listitem")).toHaveLength(3);
     expect(products.getAllByRole("listitem")).toHaveLength(6);
     expect(services.queryByText("View all services")).toBeNull();
-    expect(services.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+    expect(within(services.getByRole("list")).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
       "/services/smart-mobile-access", "/services/door-repair-and-services", "/services/door-branding",
     ]);
     expect(products.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
       "/products/roller-doors", "/products/roller-shutters", "/products/gates", "/products/fire-resistant-shutters",
       "/products/retractable-gates", "/products/door-accessories",
     ]);
-    expect(services.getByRole<HTMLButtonElement>("button", { name: "Call for repairs" }).disabled).toBe(true);
+    const repair = within(services.getByRole("group", { name: "Need a repair or service?" }));
+    expect(repair.getByRole("heading", { level: 3, name: "Need a repair or service?" })).toBeDefined();
+    expect(repair.getByRole<HTMLButtonElement>("button", { name: "Call for repairs" }).disabled).toBe(true);
+    expect(repair.getByRole("link", { name: "See repair services" }).getAttribute("href")).toBe("/services/door-repair-and-services");
     const hero = within(screen.getByRole("region", { name: "The ultimate roller door experts." }));
-    expect(hero.getByRole("link", { name: "Get a quote" }).getAttribute("href")).toBe("/contact");
-    expect(within(screen.getByRole("region", { name: "Get a quote" })).getByRole("link", { name: "Contact us" }).getAttribute("href")).toBe("/contact");
-    expect(hero.getByRole("link", { name: "Our projects" }).getAttribute("href")).toBe("/projects");
+    expect(hero.getByRole("link", { name: "Get a Quote" }).getAttribute("href")).toBe("/contact");
+    const quote = within(screen.getByRole("region", { name: "Let’s bring your plans to life together." }));
+    expect(quote.getByRole("link", { name: "Contact us" }).getAttribute("href")).toBe("/contact");
+    expect(hero.getByRole("link", { name: "Our Projects" }).getAttribute("href")).toBe("/projects");
   });
 
-  it("links all six featured project positions to their project or filter", () => {
+  it("links the three featured tiles to their project galleries", () => {
     render(<HomePage />);
 
-    const projects = within(screen.getByRole("group", { name: "Featured projects gallery" }));
-    expect(projects.getAllByRole("listitem")).toHaveLength(6);
-    expect(projects.getByText("1 / 6")).toBeDefined();
-    expect(projects.getAllByRole("link")).toHaveLength(6);
-    expect(projects.getByRole("link", { name: /^Commercial projects/ }).getAttribute("href")).toBe("/projects#commercial");
-    expect(projects.getByRole("link", { name: /^Commercial installation example 1/ }).getAttribute("href")).toBe("/projects#one-galle-face");
+    const projects = within(screen.getByRole("region", { name: "Featured Projects" }));
+    expect(projects.getByRole("heading", { name: "Featured Projects", level: 2 }).classList.contains("sr-only")).toBe(false);
+    expect(projects.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      "Cinnamon Life", "One Galle Face", "Softlogic",
+    ]);
+    expect(projects.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      "/projects#cinnamon-life", "/projects#one-galle-face", "/projects#softlogic",
+    ]);
+    expect(projects.queryByText("Illustrative photo")).toBeNull();
+    expect(projects.getByRole("link", { name: "View project Softlogic" }).getAttribute("aria-describedby"))
+      .toBe(projects.getByText("Retractable gate", { exact: true }).id);
   });
 
-  it("renders six pending testimonials and 22 partner logo slots", () => {
+  it("renders the original six testimonials and 21 partner logos", () => {
     render(<HomePage />);
 
-    const testimonials = within(screen.getByRole("group", { name: "Testimonial gallery" }));
-    const partners = within(screen.getByRole("group", { name: "Partner logo gallery" }));
-    expect(testimonials.getAllByText("Testimonial pending")).toHaveLength(6);
-    expect(partners.getAllByRole("listitem")).toHaveLength(22);
+    const testimonials = within(screen.getByRole("group", { name: "Testimonial carousel" }));
+    const partners = within(screen.getByRole("region", { name: "Partners we’ve worked with" }));
+    expect(testimonials.getAllByRole("blockquote")).toHaveLength(6);
+    expect(testimonials.getByText("Thimira Nirasha", { exact: true })).toBeDefined();
+    expect(partners.getAllByRole("img")).toHaveLength(21);
+  });
+
+  it("puts testimonial details in the shared card attribution", () => {
+    render(<TestimonialCard
+      id="fixture"
+      quote="Example quote"
+      name="Example author"
+      location="Example location"
+      project="Example project"
+    />);
+
+    expect(screen.getByText("“Example quote”").tagName).toBe("BLOCKQUOTE");
+    const attribution = within(screen.getByText("Example author").closest("figcaption")!);
+    expect(attribution.getByText("Example location")).toBeDefined();
+    expect(attribution.getByText("Example project")).toBeDefined();
   });
 });

@@ -4,7 +4,6 @@ import { CaptionedGallery } from "@/components/wireframe/captioned-gallery";
 import { PageMasthead } from "@/components/wireframe/page-masthead";
 import { QuotePrompt } from "@/components/wireframe/quote-prompt";
 import layout from "@/components/wireframe/interior.module.css";
-import { companyQuote } from "@/content/company-content";
 import { findProduct, productPreviewNote } from "@/content/products";
 import { products } from "@/content/site-navigation";
 import styles from "./product.module.css";
@@ -28,7 +27,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <div className={layout.page}>
-      <PageMasthead title={product.title} description={product.summary} parent={{ label: "Products", href: "/#products" }} />
+      <PageMasthead
+        title={product.title}
+        description={product.summary}
+        parent={{ label: "Products", href: "/#products" }}
+        image={product.headingImage ?? `/images/headings/${product.id}.webp`}
+      />
       <section className={layout.panel} aria-labelledby="product-options-title">
         <div className={layout.container}>
           <h2 id="product-options-title">{product.options.length > 1 ? "Available options" : "Product details"}</h2>
@@ -50,7 +54,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           ))}
         </div>
       </section>
-      <QuotePrompt {...companyQuote} href="/contact" />
+      <QuotePrompt {...product.quote} href="/contact" />
     </div>
   );
 }

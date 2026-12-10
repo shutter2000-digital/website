@@ -4,7 +4,7 @@ Independent Next.js + TypeScript website modernization prototype for Shutter 200
 
 ## Status
 
-The development preview includes the Final Wireframe homepage, About Us, Projects, Contact Us, three service detail pages, and six product detail pages. The homepage's **What we do** and **What we offer** sections serve as directories. The Contact Us form, showroom directions, and repair dialing stay disabled in the preview. Approved wording, imagery, company details, and publication remain pending under WEB-001 and the adoption gates.
+The development preview includes the Final Wireframe homepage, About Us, Projects, Testimonials, Contact Us, three service detail pages, and six product detail pages. The homepage's **What we do** and **What we offer** sections serve as directories. The footer and Contact Us use the archived office details. The Contact Us form is a local-only demo that does not send or save messages. Dedicated repair call controls stay disabled in the preview. The showroom displays a Google map and directions link. Confirm current claims, remaining media, and live publication through the adoption review.
 
 ## Structure
 
@@ -35,9 +35,15 @@ Open <http://127.0.0.1:3000>. The foundation needs no local credentials or envir
 
 ## Replace preview assets and styling
 
-Place approved images under `public/` and add an `image` with a root-relative `src` and suitable `alt` to the corresponding record in `src/content/`. The homepage, projects, services, and product files hold media references and display copy. The first photo in a project record supplies the cover on Projects and Featured Projects. For a decorative image, use an empty alternative when nearby text conveys the same information. Edit semantic styling through [the design system](docs/design/design-system.md). Open `/design-system` under `pnpm dev` to review tokens and controls.
+Place approved images under `public/` and add an `image` with a root-relative `src` and suitable `alt` to the corresponding record in `src/content/`. The homepage, projects, services, and product files hold media references and display copy. The first photo in a project record supplies its cover on Projects and Featured Projects. For a decorative image, use an empty alternative when nearby text conveys the same information. Edit semantic styling through [the design system](docs/design/design-system.md). Open `/design-system` under `pnpm dev` to review tokens and controls.
 
 Import UI icons by name from `lucide-react`. Give each icon-only control an accessible name and hide decorative SVGs from assistive technology.
+
+The six product detail pages use WebP copies of the archived product galleries. The Roller Doors and Roller Shutters pages share the documented see-through polycarbonate examples. The original catalogue's hardware images are grouped by part type.
+
+The local Projects preview uses WebP copies from the company gallery. One Galle Face, Residential installations, Cinnamon Life, and Commercial installations each use the four distinct photos from their original galleries; Softlogic uses both of its photos. New Manning Market uses its own image from the archived homepage because the live Projects page duplicates the One Galle Face gallery there. Pitakotte is omitted because the available files are promotional posters, not standalone repair photos. Projects without photos are not shown, and empty categories are hidden. Publication remains subject to company clearance.
+
+The homepage carousel and `/testimonials` share the six original customer quotes and bylines. The preview uses the approved Norfolk hero photograph, the company mark in the header and footer, and the 21 partner marks from the earlier prototype. The closing quote banner uses a decorative synthetic image.
 
 ## Verify a checkout
 

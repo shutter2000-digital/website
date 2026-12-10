@@ -1,14 +1,90 @@
-.details { margin-top: .85rem; }
-.details dt { padding-top: .8rem; border-top: 1px solid var(--border-subtle); }
-.details dd { margin-bottom: .85rem; color: var(--muted-foreground); }
-.details dd:last-child { margin-bottom: 0; }
+.contactPanel { background: var(--contact-surface); }
+.contactPanel .contactRow h2, .showroomPanel .showroom h2 {
+  font: 300 clamp(2.25rem, 4vw, 3.5rem)/1.05 var(--type-editorial-display);
+}
 
-.enquiry, .location { display: grid; justify-items: start; gap: .8rem; }
-.enquiry { margin-top: .65rem; }
-.enquiry p, .location p { color: var(--muted-foreground); }
-.enquiry p { font-size: .9rem; }
-.fields { display: grid; width: 100%; gap: .75rem; }
+.detailsIntro {
+  max-inline-size: 45ch;
+  margin-block: 1rem clamp(1.5rem, 3vw, 2.5rem);
+  font: 400 1rem/1.65 var(--type-header-nav);
+  color: var(--muted-foreground);
+}
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1.25rem;
+}
+.details > div { padding-block-start: 1rem; border-block-start: 1px solid var(--border); }
+.emailDetail { grid-column: 1 / -1; }
+.details dt { display: flex; align-items: center; gap: .65rem; }
+.details dt svg { inline-size: 1rem; block-size: 1rem; color: var(--primary); }
+.details dd {
+  margin: .5rem 0 0 1.65rem;
+  font: 400 .9375rem/1.65 var(--type-header-nav);
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+.details dd :is(strong, span) { display: block; }
+.details dd strong { color: var(--foreground); font-weight: 600; }
+.details a {
+  color: var(--foreground);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: .2em;
+}
+.details a:is(:hover, :focus-visible) { color: var(--primary-hover); text-decoration-color: currentColor; }
+.details li + li { margin-top: .25rem; }
+
+.details dt, .action {
+  font: 400 .75rem/1.45 var(--type-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.details dt { color: var(--primary-hover); }
+
+.enquiry, .location { display: grid; justify-items: start; gap: 1rem; }
+.enquiry {
+  align-content: start;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid var(--border-subtle);
+  background: var(--muted);
+}
+.previewNotice {
+  max-inline-size: 54ch;
+  color: var(--muted-foreground);
+  font: 500 .875rem/1.5 var(--type-header-nav);
+}
+.fields { display: grid; width: 100%; gap: 1rem; }
+.fields label { gap: .5rem; font: 600 .875rem/1.4 var(--type-header-nav); }
+.fields label > span > span { color: var(--muted-foreground); }
+.fields :is(input, textarea) { min-block-size: var(--control-height); }
+.fields :is(input, textarea) {
+  border-color: var(--border);
+  background: var(--card);
+}
+.fields textarea { min-block-size: 8rem; resize: vertical; }
+.action { gap: .75rem; min-block-size: 3.125rem; padding-inline: 1.25rem; }
+.sendAction:disabled {
+  --button-disabled-background: var(--contact-action-disabled);
+  --button-disabled-foreground: var(--contact-action-disabled-foreground);
+  border-color: var(--contact-action-disabled);
+}
+.previewNotice[role="status"]:empty { position: absolute; }
+
+.showroomPanel {
+  background: var(--showroom-background);
+  color: var(--showroom-foreground);
+}
 .showroom { align-items: center; }
+.map {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  min-block-size: 13rem;
+  border: 1px solid var(--showroom-map-border);
+  background: var(--showroom-map-background);
+}
+.showroom :is(a, iframe):focus-visible { outline-color: var(--showroom-foreground); }
 
 @media (width >= 36rem) {
   .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -17,8 +93,9 @@
 
 @media (width >= 48rem) {
   .contactRow, .showroom { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .contactRow > :first-child { grid-column: span 4; }
-  .contactRow > :last-child { grid-column: span 8; }
+  .contactRow { align-items: start; }
+  .contactRow > :first-child { grid-column: span 5; }
+  .contactRow > :last-child { grid-column: span 7; }
   .showroom > :first-child { grid-column: span 5; }
   .showroom > :last-child { grid-column: span 7; }
 }

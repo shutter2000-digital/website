@@ -1,0 +1,80 @@
+.viewport {
+  --logo-columns: 2;
+  --logo-gap: clamp(1rem, 3vw, 2rem);
+  width: min(var(--site-content-width), 100% - 2 * var(--site-gutter));
+  margin-inline: auto;
+}
+
+.logos {
+  display: grid;
+  grid-template-columns: repeat(var(--logo-columns), minmax(0, 1fr));
+  gap: var(--logo-gap);
+}
+
+.item {
+  display: grid;
+  place-items: center;
+  min-height: clamp(4.5rem, 10vw, 6.25rem);
+}
+
+.logo {
+  position: relative;
+  width: min(100%, 12rem);
+  height: clamp(3.25rem, 8vw, 4.75rem);
+}
+
+.logo img { object-fit: contain; }
+.logos[aria-hidden="true"] { display: none; }
+
+@media (width >= 36rem) {
+  .viewport { --logo-columns: 3; }
+}
+
+@media (width >= 48rem) {
+  .viewport { --logo-columns: 4; }
+}
+
+@media (width >= 62rem) {
+  .viewport { --logo-columns: 5; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewport {
+    --edge-fade: clamp(.75rem, 4%, 3.75rem);
+    width: 100%;
+    overflow: clip;
+    container-type: inline-size;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      currentColor var(--edge-fade),
+      currentColor calc(100% - var(--edge-fade)),
+      transparent
+    );
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    animation: slide-logos 120s linear infinite;
+  }
+
+  .logos,
+  .logos[aria-hidden="true"] {
+    display: flex;
+    flex: none;
+    min-inline-size: 100cqw;
+    /* Match the spacing within and between the two copies of the list. */
+    padding-inline-end: var(--logo-gap);
+  }
+
+  .item {
+    /* Keep the original slot sizes as the viewport extends to the page edges. */
+    --logo-layout-width: min(var(--site-content-width), 100cqw - 2 * var(--site-gutter));
+    flex: 1 0 calc((var(--logo-layout-width) - (var(--logo-columns) - 1) * var(--logo-gap)) / var(--logo-columns));
+  }
+}
+
+@keyframes slide-logos {
+  to { transform: translateX(-50%); }
+}

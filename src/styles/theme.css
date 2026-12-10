@@ -1,16 +1,25 @@
+@import "../components/layout/site-footer.css";
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond-latin.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
 @layer theme {
   :root {
     --palette-white: #fff;
     --palette-paper: #fcfbf7;
     --palette-gray-50: #f4f4f4;
     --palette-gray-100: #eaeaea;
-    --palette-footer-placeholder: #ededed;
     --palette-gray-200: #d8d8d8;
     --palette-gray-300: #b9b9b9;
     --palette-gray-400: #b0b0b0;
     --palette-gray-500: #888;
     --palette-gray-700: #555;
     --palette-gray-900: #242424;
+    --palette-gray-950: #111;
     --palette-green-50: #edf3ea;
     --palette-green-200: #ccd8ce;
     --palette-green-700: #43564b;
@@ -18,6 +27,8 @@
     --palette-green-950: #182821;
     --palette-amber-800: #8b4b0b;
     --palette-brand-red: #dc1a22;
+    --palette-brand-red-tint: #fceced;
+    --palette-brand-red-deep: #63090f;
     --palette-brand-red-dark: #b9141b;
     --palette-scrim: rgb(0 0 0 / .6);
     --palette-success: #146c43;
@@ -29,6 +40,23 @@
     --foreground: var(--palette-gray-900);
     --card: var(--palette-white);
     --card-foreground: var(--palette-gray-900);
+    --featured-project-tile-background: var(--palette-gray-950);
+    --featured-project-tile-foreground: var(--palette-white);
+    --featured-project-tile-scrim: rgb(0 0 0 / .45);
+    --product-card-foreground: var(--palette-white);
+    --product-card-background: var(--palette-gray-950);
+    --product-card-label-background: var(--palette-brand-red-dark);
+    --product-card-scrim: rgb(0 0 0 / .45);
+    --testimonial-card-background: rgb(239 229 230 / .85);
+    --testimonial-card-highlight: rgb(245 236 237 / .74);
+    --services-background: var(--background);
+    --services-foreground: var(--foreground);
+    --services-muted-foreground: var(--muted-foreground);
+    --services-divider: var(--border-subtle);
+    --services-hover: var(--muted);
+    --quote-background: var(--palette-gray-900);
+    --quote-foreground: var(--palette-white);
+    --quote-scrim: var(--palette-scrim);
     --primary: var(--palette-brand-red);
     --primary-hover: var(--palette-brand-red-dark);
     --primary-foreground: var(--palette-white);
@@ -44,13 +72,31 @@
     --ring: var(--palette-gray-900);
     --link-ring: var(--palette-amber-800);
 
-
     --header-background: var(--palette-white);
+    --header-background-top: color-mix(in srgb, var(--header-background) 30%, transparent);
+    --header-menu-background: var(--palette-white);
+    --header-menu-highlight: var(--palette-brand-red-tint);
+    --header-menu-hover: var(--palette-brand-red-deep);
     --header-foreground: var(--palette-gray-900);
-    --footer-background: var(--palette-footer-placeholder);
+    --header-hover: var(--palette-brand-red-dark);
+    --site-header-height: 4.75rem;
     --popover: var(--palette-white);
     --popover-foreground: var(--palette-gray-900);
     --masthead: var(--palette-gray-50);
+    --contact-surface: var(--palette-paper);
+    --contact-action-disabled: var(--palette-brand-red-tint);
+    --contact-action-disabled-foreground: var(--palette-brand-red-deep);
+    --showroom-background: var(--palette-gray-900);
+    --showroom-foreground: var(--palette-white);
+    --showroom-map-background: var(--palette-gray-950);
+    --showroom-map-border: var(--palette-gray-500);
+    --photo-heading-background: var(--palette-gray-900);
+    --photo-heading-foreground: var(--palette-white);
+    --photo-heading-scrim: rgb(0 0 0 / .76);
+    --breadcrumb-photo-background: rgb(0 0 0 / .32);
+    --breadcrumb-photo-foreground: var(--palette-gray-200);
+    --smart-access-surface: var(--palette-paper);
+    --statistics-background: color-mix(in srgb, var(--palette-brand-red) 4%, var(--palette-paper));
     --control-border: var(--palette-gray-700);
     --control-disabled: var(--palette-gray-50);
     --control-disabled-foreground: var(--palette-gray-700);
@@ -86,6 +132,10 @@
     --destructive-foreground: var(--palette-white);
 
     --type-site: Arial, sans-serif;
+    --type-header-nav: Inter, Arial, sans-serif;
+    --type-hero-display: Georgia, serif;
+    --type-editorial-display: "Cormorant Garamond", Georgia, serif;
+    --type-mono: "Space Mono", "Courier New", monospace;
     --type-heading-1: clamp(1.85rem, 4.4vw, 3rem);
     --type-heading-2: clamp(1.25rem, 2.9vw, 1.8rem);
     --type-heading-3: clamp(1.05rem, 2.5vw, 1.25rem);
@@ -94,6 +144,10 @@
     --site-content-width: 72rem;
     --site-section-space: clamp(1.5rem, 5vw, 4rem);
     --control-height: 2.75rem;
+  }
+
+  @media (width >= 48rem) {
+    :root { --site-header-height: 5.25rem; }
   }
 }
 

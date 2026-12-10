@@ -1,0 +1,105 @@
+.grid {
+  display: grid;
+  gap: clamp(1rem, 1.7vw, 1.75rem);
+  width: min(76rem, 100% - 2 * var(--site-gutter));
+  margin: clamp(1.5rem, 4vw, 3rem) auto 0;
+}
+
+.grid > li { min-width: 0; }
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  height: 100%;
+  min-height: clamp(24rem, 31vw, 33rem);
+  padding: clamp(1.125rem, 2.25vw, 2rem);
+  overflow: hidden;
+  background: var(--product-card-background);
+  color: var(--product-card-foreground);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--product-card-foreground);
+  outline-offset: -5px;
+}
+
+.image {
+  z-index: -2;
+  object-fit: cover;
+  transition: transform 600ms ease;
+}
+
+.card[data-product="door-accessories"] .image { object-position: center top; }
+
+.card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--product-card-background),
+    color-mix(in srgb, var(--product-card-background) 78%, transparent) 50%,
+    var(--product-card-scrim) 75%
+  );
+}
+
+.content { min-inline-size: 0; }
+
+.category, .action {
+  font: .6875rem / 1.5 var(--type-mono);
+  letter-spacing: .095em;
+  text-transform: uppercase;
+}
+
+.category {
+  display: inline-block;
+  padding: .25rem .65rem;
+  background: var(--product-card-label-background);
+}
+
+.card .title {
+  margin-block: .6rem .75rem;
+  font-family: var(--type-editorial-display);
+  font-size: clamp(2rem, 2.55vw, 2.75rem);
+  font-weight: 300;
+  line-height: .98;
+}
+
+.title em { display: block; }
+
+.description {
+  max-inline-size: 44ch;
+  font: .9375rem / 1.4 Inter, Arial, sans-serif;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-block-start: .9rem;
+  padding-block-end: .15rem;
+  border-block-end: 1px solid var(--primary);
+}
+
+.card:is(:hover, :focus-visible) .action {
+  border-color: var(--product-card-foreground);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover .image { transform: scale(1.03); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image { transition: none; }
+}
+
+@media (width >= 40rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (width >= 62rem) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

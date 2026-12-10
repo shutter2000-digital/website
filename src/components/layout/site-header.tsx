@@ -1,36 +1,62 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { companyLogo } from "@/content/company-content";
 import { products, services } from "@/content/site-navigation";
+import { ButtonLink } from "@/components/ui/button";
 import styles from "./site-shell.module.css";
+
+const dropdowns = [
+  { label: "Services", links: services },
+  { label: "Products", links: products },
+] as const;
+
+const desktopNavigation = "(min-width: 48rem)";
+
+type Disclosure = { label: (typeof dropdowns)[number]["label"]; trigger: "hover" | "press" };
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [expanded, setExpanded] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [disclosure, setDisclosure] = useState<Disclosure | null>(null);
+  const header = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const navigation = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    function closeOutsideMenu(event: MouseEvent) {
-      if (!(event.target instanceof Node)) return;
+    const syncScroll = () => setScrolled(window.scrollY > 0);
+    syncScroll();
+    window.addEventListener("scroll", syncScroll, { passive: true });
+    window.addEventListener("pageshow", syncScroll);
+    return () => {
+      window.removeEventListener("scroll", syncScroll);
+      window.removeEventListener("pageshow", syncScroll);
+    };
+  }, []);
 
-      for (const disclosure of navigation.current?.querySelectorAll("details[open]") ?? []) {
-        if (!disclosure.contains(event.target)) disclosure.removeAttribute("open");
+  useEffect(() => {
+    function closeOutsideMenu(event: MouseEvent) {
+      if (!(event.target instanceof Element)) return;
+
+      if (!navigation.current?.contains(event.target) || !event.target.closest("details")) {
+        setDisclosure(null);
       }
+      if (expanded && !header.current?.contains(event.target)) setExpanded(false);
     }
 
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
-      if (!navigation.current?.contains(document.activeElement) && document.activeElement !== menuButton.current) return;
 
-      const disclosure = navigation.current?.querySelector("details[open]");
-      if (disclosure) {
-        disclosure.removeAttribute("open");
-        disclosure.querySelector("summary")?.focus();
-      } else if (expanded && menuButton.current?.getClientRects().length) {
+      const openDetails = navigation.current?.querySelector("details[open]");
+      if (openDetails) {
+        setDisclosure(null);
+        if (openDetails.contains(document.activeElement)) openDetails.querySelector("summary")?.focus();
+      } else if (expanded && header.current?.contains(document.activeElement) && menuButton.current?.getClientRects().length) {
         setExpanded(false);
         menuButton.current.focus();
       }
@@ -46,26 +72,50 @@ export function SiteHeader() {
 
   function closeNavigation() {
     setExpanded(false);
-    navigation.current?.querySelectorAll("details[open]").forEach((details) => details.removeAttribute("open"));
+    setDisclosure(null);
   }
 
+  const contactAction = (
+    <ButtonLink
+      className={styles.contactAction}
+      variant="primary"
+      href="/contact"
+      aria-current={pathname === "/contact" ? "page" : undefined}
+      onClick={closeNavigation}
+    >
+      Contact Us
+    </ButtonLink>
+  );
+
   return (
-    <header className={styles.header}>
+    <header
+      ref={header}
+      className={styles.header}
+      data-scrolled={scrolled}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeNavigation();
+      }}
+    >
       <div className={styles.headerInner}>
-        <Link className={styles.logo} href="/" onClick={closeNavigation}>
-          <strong>Shutter 2000</strong>
+        <div className={styles.logo}>
+          <Link href="/" aria-label="Shutter 2000 Plus home" onClick={closeNavigation}>
+            <Image {...companyLogo} loading="eager" unoptimized />
+          </Link>
           <small>Website development preview</small>
-        </Link>
-        <button
-          ref={menuButton}
-          className={styles.menuButton}
-          type="button"
-          aria-controls="site-navigation"
-          aria-expanded={expanded}
-          onClick={() => setExpanded(!expanded)}
-        >
-          Menu
-        </button>
+        </div>
+        <div className={styles.mobileActions}>
+          <button
+            ref={menuButton}
+            className={styles.menuButton}
+            type="button"
+            aria-controls="site-navigation"
+            aria-expanded={expanded}
+            onClick={() => setExpanded(!expanded)}
+          >
+            Menu
+          </button>
+          {contactAction}
+        </div>
         <nav
           ref={navigation}
           id="site-navigation"
@@ -80,32 +130,45 @@ export function SiteHeader() {
               </Link>
             </li>
             <li><Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={closeNavigation}>About Us</Link></li>
-            <li>
-              <details>
-                <summary>Services<ChevronDown size={16} aria-hidden="true" focusable="false" /></summary>
-                <ul className={styles.submenu}>
-                  {services.map(({ id, title, href }) => (
-                    <li key={id}>
-                      <Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={closeNavigation}>{title}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            </li>
-            <li>
-              <details>
-                <summary>Products<ChevronDown size={16} aria-hidden="true" focusable="false" /></summary>
-                <ul className={styles.submenu}>
-                  {products.map(({ id, title, href }) => (
-                    <li key={id}>
-                      <Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={closeNavigation}>{title}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            </li>
+            {dropdowns.map(({ label, links }) => (
+              <li key={label}>
+                <details
+                  open={disclosure?.label === label}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType !== "mouse" || !window.matchMedia(desktopNavigation).matches) return;
+                    if (document.activeElement?.matches("details a:focus-visible") && !event.currentTarget.contains(document.activeElement)) return;
+                    setDisclosure((current) => current?.label === label ? current : { label, trigger: "hover" });
+                  }}
+                  onPointerLeave={(event) => {
+                    if (event.currentTarget.contains(document.activeElement)) return;
+                    setDisclosure((current) => current?.label === label && current.trigger === "hover" ? null : current);
+                  }}
+                  onBlur={(event) => {
+                    // Inline menus move the next trigger when they close. Let its click close them.
+                    if (!window.matchMedia(desktopNavigation).matches) return;
+                    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+                      setDisclosure((current) => current?.label === label ? null : current);
+                    }
+                  }}
+                >
+                  <summary onClick={(event) => {
+                    event.preventDefault();
+                    setDisclosure((current) => current?.label === label && current.trigger === "press" ? null : { label, trigger: "press" });
+                  }}>
+                    {label}<ChevronDown size={16} aria-hidden="true" focusable="false" />
+                  </summary>
+                  <ul className={styles.submenu}>
+                    {links.map(({ id, title, href }) => (
+                      <li key={id}>
+                        <Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={closeNavigation}>{title}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </li>
+            ))}
             <li><Link href="/projects" aria-current={pathname === "/projects" ? "page" : undefined} onClick={closeNavigation}>Projects</Link></li>
-            <li><Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} onClick={closeNavigation}>Contact Us</Link></li>
+            <li className={styles.desktopContact}>{contactAction}</li>
           </ul>
         </nav>
       </div>

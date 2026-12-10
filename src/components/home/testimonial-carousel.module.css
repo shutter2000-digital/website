@@ -1,0 +1,67 @@
+.track {
+  --card-gap: clamp(.75rem, 1.7vw, 1.25rem);
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: var(--card-gap);
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+
+.track:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.track > li {
+  display: grid;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(.5rem, 2vw, 1.25rem);
+  margin-block-start: 1.5rem;
+}
+
+.arrow { color: var(--foreground); }
+.arrow:hover { border-color: var(--primary); }
+.dots { display: flex; }
+
+.dot {
+  display: grid;
+  inline-size: 1.5rem;
+  block-size: var(--control-height);
+  place-items: center;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: "";
+  inline-size: .5rem;
+  block-size: .5rem;
+  border-radius: 50%;
+  background: var(--input);
+}
+
+.dot:is(:hover, [aria-current="true"])::before { background: var(--primary); }
+.dot[aria-current="true"]::before { scale: 1.25; }
+.dot:focus-visible { outline: 2px solid var(--ring); }
+
+@media (width >= 48rem) {
+  .track { grid-auto-columns: calc((100% - var(--card-gap)) / 2); }
+  .track > li:nth-child(even) { scroll-snap-align: none; }
+
+  /* Give an unpaired last review room to snap to the start. */
+  .track:has(> li:last-child:nth-child(odd))::after { content: ""; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { scroll-behavior: auto; }
+}

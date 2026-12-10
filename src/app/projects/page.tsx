@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: projectPortfolio.title, description: 
 export default function ProjectsPage() {
   return (
     <div className={`${layout.page} ${styles.portfolio}`}>
-      <PageMasthead title={projectPortfolio.title} description={projectPortfolio.summary} />
+      <PageMasthead title={projectPortfolio.title} description={projectPortfolio.summary} image="/images/headings/projects.webp" />
       <ProjectGrid projects={projects} />
       <QuotePrompt {...projectPortfolio.quote} href="/contact" />
     </div>

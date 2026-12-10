@@ -42,6 +42,8 @@
 
 .swatches span { display: block; height: 2rem; border: 1px solid var(--border); }
 .typeSamples { display: grid; gap: .5rem; }
+.footerBody { font-family: var(--type-footer); }
+.footerLabel { font-family: var(--type-footer-label); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .fields label { margin-block-end: .25rem; }
 .fields p { margin-block-start: .25rem; }

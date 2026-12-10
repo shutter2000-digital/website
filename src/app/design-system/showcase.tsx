@@ -6,7 +6,7 @@ import styles from "./showcase.module.css";
 const palette = [
   "white", "paper", "gray-50", "gray-100", "gray-200", "gray-300", "gray-400", "gray-500", "gray-700", "gray-900",
   "green-50", "green-200", "green-700", "green-800", "green-950", "amber-800",
-  "footer-placeholder", "scrim",
+  "footer-black", "footer-stone", "footer-line", "footer-cream", "footer-purple", "scrim",
   "success", "warning", "info", "destructive",
 ];
 
@@ -14,7 +14,7 @@ const surfaces = [
   ["background", "foreground"], ["card", "card-foreground"], ["primary", "primary-foreground"],
   ["secondary", "secondary-foreground"], ["muted", "muted-foreground"], ["accent", "accent-foreground"],
   ["preview-background", "preview-foreground"], ["preview-panel", "preview-panel-foreground"],
-  ["viewer", "viewer-foreground"], ["footer-background", "foreground"],
+  ["viewer", "viewer-foreground"], ["footer-background", "footer-foreground"],
 ];
 
 const statuses = [
@@ -40,7 +40,7 @@ export function DesignSystemShowcase() {
             ))}
           </ul>
           <ul className={styles.swatches}>
-            {["border", "border-subtle", "input", "ring", "link-ring", "media-placeholder", "viewer-scrim"].map((role) => (
+            {["border", "border-subtle", "input", "ring", "link-ring", "footer-ring", "media-placeholder", "viewer-scrim"].map((role) => (
               <li key={role}>
                 <span aria-hidden="true" style={{ backgroundColor: `var(--${role})` }} />
                 <code>{role}</code>
@@ -68,6 +68,8 @@ export function DesignSystemShowcase() {
             <p className={styles.sectionSample}>Section heading</p>
             <p className={styles.subheadingSample}>Subheading</p>
             <p>Public page body text</p>
+            <p className={styles.footerBody}>Footer body text</p>
+            <p className={styles.footerLabel}>Footer label</p>
           </div>
         </section>
 

@@ -6,7 +6,7 @@ Independent Next.js + TypeScript website modernization prototype for Shutter 200
 ## Working agreement
 - Read README.md, the relevant requirements/decisions and existing code before editing. Treat proposed features and unverified assumptions as such.
 - Keep changes focused on the assigned issue. Do not silently change scope, architecture, interfaces, or dependencies; record consequential decisions as ADRs and seek team review.
-- Use descriptive branches (feat/, fix/, docs/, test/, chore/), small commits and reviewed pull requests. Do not push directly to protected branches, deploy, publish, or change repository settings without authorization.
+- Before editing, use the [Website branch lifecycle](CONTRIBUTING.md#website-branch-lifecycle) to decide whether to reuse the active branch for a section or create a focused topic branch from `origin/dev`. Keep related development on that branch and retire it after its PR merges into `dev`. Use small commits and reviewed pull requests. Do not push directly to protected branches, deploy, publish, or change repository settings without authorization.
 - Match established conventions. Prefer simple, maintainable implementations over speculative abstractions; do not introduce microservices or infrastructure without a demonstrated need.
 - Add or update relevant tests and documentation. Run the checks available in the repository; report commands, actual outcomes and anything not run. Never claim unverified success.
 - Never commit credentials, production environment files, real customer/supplier data, unapproved company assets, raw interview transcripts or confidential business records. Use synthetic fixtures and .env.example with placeholders.

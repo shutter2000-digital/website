@@ -2,7 +2,7 @@ name: Website foundation CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [dev, main]
   push:
     branches: [main]
 
@@ -45,6 +45,7 @@ jobs:
       - name: Build production preview
         run: pnpm build
       - name: Install Chromium headless shell
-        run: pnpm exec playwright install --with-deps --only-shell chromium
+        # The hosted Ubuntu image ships with Chrome's system libraries.
+        run: pnpm exec playwright install --only-shell chromium
       - name: Smoke test production build
         run: pnpm test:e2e
