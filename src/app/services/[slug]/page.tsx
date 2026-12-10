@@ -1,4 +1,4 @@
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaptionedGallery } from "@/components/wireframe/captioned-gallery";
@@ -6,6 +6,7 @@ import { MediaSlot } from "@/components/wireframe/media-slot";
 import { PageMasthead } from "@/components/wireframe/page-masthead";
 import { QuotePrompt } from "@/components/wireframe/quote-prompt";
 import layout from "@/components/wireframe/interior.module.css";
+import { repairPhoneHref } from "@/content/contact";
 import { findService } from "@/content/services";
 import { services } from "@/content/site-navigation";
 import { pageMetadata } from "@/lib/seo";
@@ -56,7 +57,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
             <p>{description}</p>
             {action.type === "samples" && <ButtonLink variant="primary" href="#branding-samples">{action.label}</ButtonLink>}
             {action.type === "repair" && (
-              <Button variant="primary" disabled>{action.label}</Button>
+              <ButtonLink variant="primary" href={repairPhoneHref}>{action.label}</ButtonLink>
             )}
             {action.type === "contact" && (
               <ButtonLink variant="primary" href="/contact">{action.label}</ButtonLink>

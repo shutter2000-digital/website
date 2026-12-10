@@ -43,7 +43,7 @@ describe("homepage wireframe", () => {
     ]);
     const repair = within(services.getByRole("group", { name: "Need a repair or service?" }));
     expect(repair.getByRole("heading", { level: 3, name: "Need a repair or service?" })).toBeDefined();
-    expect(repair.getByRole<HTMLButtonElement>("button", { name: "Call for repairs" }).disabled).toBe(true);
+    expect(repair.getByRole("link", { name: "Call for repairs" }).getAttribute("href")).toBe("tel:+94777344774");
     expect(repair.getByRole("link", { name: "See repair services" }).getAttribute("href")).toBe("/services/door-repair-and-services");
     const hero = within(screen.getByRole("region", { name: "The ultimate roller door experts." }));
     expect(hero.getByRole("link", { name: "Get a Quote" }).getAttribute("href")).toBe("/contact");

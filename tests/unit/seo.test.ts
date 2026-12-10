@@ -13,6 +13,8 @@ describe("SEO publication settings", () => {
     expect(getIndexableOrigin({ ...publicBuild, NODE_ENV: "development" })).toBeUndefined();
     expect(getIndexableOrigin({ ...publicBuild, WEBSITE_INDEXABLE: "false" })).toBeUndefined();
     expect(getIndexableOrigin(publicBuild)?.href).toBe("https://www.example.com/");
+    expect(getIndexableOrigin({ NODE_ENV: "production", WEBSITE_INDEXABLE: "true" })?.href)
+      .toBe("https://www.shutter2000.com/");
   });
 
   it.each([

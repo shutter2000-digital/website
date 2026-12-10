@@ -17,8 +17,8 @@ export const hero: {
   eyebrow: "Shutter 2000 Plus",
   titleLines: ["The ultimate", "roller door experts."],
   paragraphs: [
-    "We manufacture and supply roller doors, roller shutters, automatic and retractable gates, fire-resistant shutters, and door accessories for homes, businesses, and industrial sites in Sri Lanka and abroad.",
-    "We use Australian technology (ATA) in our roller doors and offer smart gate controllers that let you open and close your gate from a mobile app.",
+    "We manufacture roller doors, shutters, gates and accessories for homes, businesses and industrial sites in Sri Lanka and abroad.",
+    "Our roller doors use Australian technology. Ask us about controlling compatible gates from your phone.",
   ],
   image: {
     src: "/images/norfolk-homepage-hero.png",

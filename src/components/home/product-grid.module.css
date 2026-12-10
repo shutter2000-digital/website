@@ -62,7 +62,7 @@
 
 .card .title {
   margin-block: .6rem .75rem;
-  font-family: var(--type-editorial-display);
+  font-family: var(--type-display);
   font-size: clamp(2rem, 2.55vw, 2.75rem);
   font-weight: 300;
   line-height: .98;
@@ -72,7 +72,7 @@
 
 .description {
   max-inline-size: 44ch;
-  font: .9375rem / 1.4 Inter, Arial, sans-serif;
+  font: .9375rem / 1.4 var(--type-body);
 }
 
 .action {

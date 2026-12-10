@@ -1,7 +1,7 @@
 export type Testimonial = {
   id: string;
-  name?: string;
-  quote?: string;
+  name: string;
+  quote: string;
   location?: string;
   project?: string;
 };

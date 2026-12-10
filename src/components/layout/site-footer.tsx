@@ -57,7 +57,6 @@ export function SiteFooter() {
           <p>© {footer.copyrightYear} {footer.company} <span aria-hidden="true">·</span> All rights reserved</p>
           <nav aria-label="Footer navigation">
             <ul>
-              <li><Link href="/preview">Preview guide</Link></li>
               <li><a href="#top">Back to top</a></li>
             </ul>
           </nav>

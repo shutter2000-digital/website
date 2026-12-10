@@ -49,11 +49,11 @@ test("keeps the header pinned and changes it from translucent to white on scroll
   await expect(contact).toHaveCSS("text-decoration-color", "rgb(255, 255, 255)");
 });
 
-test("navigates between the preview pages without horizontal overflow", async ({ page }) => {
+test("navigates between website pages without horizontal overflow", async ({ page }) => {
   await page.goto("/");
 
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
-  const footerNavigation = page.getByRole("navigation", { name: "Footer navigation" });
+  const companyNavigation = page.getByRole("navigation", { name: "Company", exact: true });
   const menu = page.getByRole("button", { name: "Menu", exact: true });
   const main = page.getByRole("main");
   const fitsViewport = () => page.evaluate(() => {
@@ -66,9 +66,9 @@ test("navigates between the preview pages without horizontal overflow", async ({
   await expect(main.getByRole("heading", { name: "The ultimate roller door experts.", level: 1 })).toBeVisible();
   expect(await fitsViewport()).toBe(true);
 
-  await footerNavigation.getByRole("link", { name: "Preview guide" }).click();
-  await expect(page).toHaveURL(/\/preview$/);
-  await expect(main.getByRole("heading", { name: "About this preview", level: 1 })).toBeVisible();
+  await companyNavigation.getByRole("link", { name: "About Us" }).click();
+  await expect(page).toHaveURL("/about");
+  await expect(main.getByRole("heading", { name: "About Us", level: 1 })).toBeVisible();
   expect(await fitsViewport()).toBe(true);
 
   if (await menu.isVisible()) await menu.click();
@@ -195,7 +195,7 @@ test("fits the company logo beside the header controls and returns home", async 
   const menu = header.getByRole("button", { name: "Menu", exact: true });
   const navigation = header.getByRole("navigation", { name: "Main navigation" });
 
-  await expect(header.getByText("Website development preview")).toBeVisible();
+  await expect(header.getByText("Website development preview")).toHaveCount(0);
   await expect(brand).toHaveCSS("filter", "none");
   await brand.evaluate((image: HTMLImageElement) => image.decode());
 
@@ -254,7 +254,8 @@ test("groups footer links and details in the catalogue, company, and contact col
   await expect(brand).toHaveCSS("filter", "brightness(0) invert(1)");
   await expect(about).toBeVisible();
   await expect(company.getByRole("link", { name: "Contact Us" })).toBeVisible();
-  await expect(footer.getByRole("link", { name: "Preview guide" })).toBeVisible();
+  await expect(credits.getByRole("link", { name: "Back to top" })).toHaveAttribute("href", "#top");
+  await expect(footer.locator('a[href="/preview"]')).toHaveCount(0);
   await expect(footer.getByRole("navigation", { name: "Products & Services" }).getByRole("link")).toHaveCount(9);
   await expect(footer.getByText(/Part of Shanthi Plastic/)).toBeVisible();
   await expect(footer.getByText(/© 2026 Shutter 2000 Plus \(Pvt\) Ltd/)).toBeVisible();
@@ -320,27 +321,8 @@ test("focuses the skip link first and moves keyboard focus to the main content",
   await expect(page.getByRole("main")).toBeFocused();
 });
 
-test("serves preview indexing directives without a canonical URL or sitemap", async ({ page, request }) => {
-  for (const path of ["/", "/preview", "/about", "/projects", "/contact", "/services/door-branding", "/products/gates"]) {
-    await page.goto(path);
-    const robots = page.locator('meta[name="robots"]');
-    await expect(robots).toHaveAttribute("content", /\bnoindex\b/);
-    await expect(robots).toHaveAttribute("content", /\bnofollow\b/);
-    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
-  }
-
-  const robots = await request.get("/robots.txt");
-  await expect(robots).toBeOK();
-  const directives = await robots.text();
-  expect(directives).toMatch(/^Disallow: \/$/m);
-  expect(directives).not.toMatch(/^Sitemap:/mi);
-
-  const sitemap = await request.get("/sitemap.xml");
-  expect(sitemap.status()).toBe(404);
-});
-
-test("returns a 404 page with a working link back to the preview", async ({ page }) => {
-  const response = await page.goto("/missing-preview-page");
+test("returns a 404 page with a working link back to the homepage", async ({ page }) => {
+  const response = await page.goto("/missing-page");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "Page not found", level: 1 })).toBeVisible();
 
@@ -348,14 +330,12 @@ test("returns a 404 page with a working link back to the preview", async ({ page
   await expect(page.getByRole("heading", { name: /the ultimate roller door experts/i, level: 1 })).toBeVisible();
 });
 
-test("keeps the design-system showcase out of the production preview", async ({ page }) => {
+test("keeps the design-system showcase out of the production build", async ({ page }) => {
   const response = await page.goto("/design-system");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Website design system" })).toHaveCount(0);
 
-  for (const path of ["/", "/preview"]) {
-    await page.goto(path);
-    await expect(page.locator('a[href="/design-system"]')).toHaveCount(0);
-  }
+  await page.goto("/");
+  await expect(page.locator('a[href="/design-system"]')).toHaveCount(0);
 });

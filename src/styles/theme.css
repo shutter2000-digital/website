@@ -84,8 +84,6 @@
     --popover-foreground: var(--palette-gray-900);
     --masthead: var(--palette-gray-50);
     --contact-surface: var(--palette-paper);
-    --contact-action-disabled: var(--palette-brand-red-tint);
-    --contact-action-disabled-foreground: var(--palette-brand-red-deep);
     --showroom-background: var(--palette-gray-900);
     --showroom-foreground: var(--palette-white);
     --showroom-map-background: var(--palette-gray-950);
@@ -112,13 +110,6 @@
     --viewer-foreground: var(--palette-gray-900);
     --viewer-scrim: var(--palette-scrim);
 
-    --preview-background: var(--palette-paper);
-    --preview-foreground: var(--palette-green-950);
-    --preview-muted-foreground: var(--palette-green-700);
-    --preview-panel: var(--palette-green-50);
-    --preview-panel-foreground: var(--palette-green-950);
-    --preview-border: var(--palette-green-200);
-    --preview-link: var(--palette-green-800);
     --skip-link: var(--palette-green-800);
     --skip-link-foreground: var(--palette-white);
 
@@ -131,10 +122,8 @@
     --destructive: var(--palette-destructive);
     --destructive-foreground: var(--palette-white);
 
-    --type-site: Arial, sans-serif;
-    --type-header-nav: Inter, Arial, sans-serif;
-    --type-hero-display: Georgia, serif;
-    --type-editorial-display: "Cormorant Garamond", Georgia, serif;
+    --type-body: Inter, Arial, sans-serif;
+    --type-display: "Cormorant Garamond", Georgia, serif;
     --type-mono: "Space Mono", "Courier New", monospace;
     --type-heading-1: clamp(1.85rem, 4.4vw, 3rem);
     --type-heading-2: clamp(1.25rem, 2.9vw, 1.8rem);
@@ -169,13 +158,6 @@
   --color-ring: var(--ring);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  --color-preview-background: var(--preview-background);
-  --color-preview-foreground: var(--preview-foreground);
-  --color-preview-muted-foreground: var(--preview-muted-foreground);
-  --color-preview-panel: var(--preview-panel);
-  --color-preview-panel-foreground: var(--preview-panel-foreground);
-  --color-preview-border: var(--preview-border);
-  --color-preview-link: var(--preview-link);
   --color-skip-link: var(--skip-link);
   --color-skip-link-foreground: var(--skip-link-foreground);
   --color-success: var(--success);
@@ -186,5 +168,5 @@
   --color-info-foreground: var(--info-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
-  --font-site: var(--type-site);
+  --font-site: var(--type-body);
 }

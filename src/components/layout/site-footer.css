@@ -26,8 +26,6 @@
     --footer-link-hover: var(--palette-footer-cream);
     --footer-ring: var(--palette-footer-cream);
     --footer-highlight: var(--palette-footer-purple);
-    --type-footer: Inter, Arial, sans-serif;
-    --type-footer-label: "Space Mono", "Courier New", monospace;
     --footer-color-duration: .2s;
     --footer-underline-duration: .25s;
   }
@@ -37,7 +35,7 @@
   background: var(--footer-background);
   border-top: 1px solid var(--footer-border);
   color: var(--footer-foreground);
-  font: 300 .75rem/1.3125rem var(--type-footer);
+  font: 300 .75rem/1.3125rem var(--type-body);
 }
 
 .s2-footer .s2f-inner {
@@ -56,7 +54,7 @@
 
 .s2-footer h2 {
   margin: 0 0 1.125rem;
-  font: 400 .5625rem/.875rem var(--type-footer-label);
+  font: 400 .5625rem/.875rem var(--type-mono);
   letter-spacing: .18em;
   text-transform: uppercase;
 }
@@ -119,7 +117,7 @@
   gap: .75rem 1.5rem;
   padding-block: 1.25rem 1.75rem;
   border-top: 1px solid var(--footer-border);
-  font: 400 .5rem/1rem var(--type-footer-label);
+  font: 400 .5rem/1rem var(--type-mono);
   letter-spacing: .1em;
   text-transform: uppercase;
 }

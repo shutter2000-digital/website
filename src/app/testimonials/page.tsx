@@ -24,7 +24,6 @@ export default function TestimonialsPage() {
       <section className={`${layout.panel} ${styles.reviews}`} aria-labelledby="customer-reviews">
         <div className={layout.container}>
           <h2 className={styles.title} id="customer-reviews">Customer reviews</h2>
-          {testimonials.some(({ quote }) => !quote) && <p>Verified testimonials will appear here once approved.</p>}
           <ul className={styles.grid} role="list" aria-labelledby="customer-reviews">
             {testimonials.map((testimonial) => (
               <li key={testimonial.id}><TestimonialCard {...testimonial} /></li>

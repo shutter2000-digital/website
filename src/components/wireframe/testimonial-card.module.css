@@ -15,16 +15,11 @@
   text-align: center;
 }
 
-.lines { display: grid; width: min(100%, 30rem); gap: .35rem; margin-bottom: .75rem; }
-.lines span { height: .35rem; background: var(--border-subtle); }
-.lines span:nth-child(2) { width: 92%; }
-.lines span:last-child { width: 70%; }
-
 .card blockquote {
   max-inline-size: 30rem;
   margin: 0;
   color: var(--foreground);
-  font-family: var(--type-hero-display);
+  font-family: var(--type-display);
   font-size: var(--testimonial-quote-size, clamp(1.125rem, 2vw, 1.5rem));
   font-style: italic;
   line-height: 1.5;

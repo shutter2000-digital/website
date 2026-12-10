@@ -24,14 +24,14 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
         src: "/images/smart-mobile-access-control.webp",
         alt: "A phone on a stand shows door controls beside a partially open steel roller door",
       },
-      caption: "Illustrative smart access setup",
+      caption: "Example smart access setup",
     },
     topics: {
       title: "What you can do with the app",
       items: [
         { title: "Operate and monitor", description: "Open or close a compatible door and check its current status." },
-        { title: "Share access", description: "The archived app documentation describes access for family members or employees, with optional fingerprint, face, password, or PIN protection." },
-        { title: "Manage multiple doors", description: "The archived app documentation describes controlling several gates and viewing their activity in one app. It also lists voice commands and Android setup via Bluetooth. Confirm support for your controller and app version." },
+        { title: "Share access", description: "Give family members or employees access on compatible systems. Available sign-in options depend on your controller and app version." },
+        { title: "Manage multiple doors", description: "Control compatible gates and view their activity in one app. Ask which voice controls and setup options your controller supports." },
       ],
     },
     enquiry: {
@@ -50,7 +50,7 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
     media: {
       type: "gallery",
       photos: [{
-        caption: "Illustrative garage door mechanism",
+        caption: "Example garage door mechanism",
         image: { src: "/images/services/roller-door-mechanism.webp", alt: "Close-up of the torsion spring, steel shaft and mounting bracket above a garage door" },
       }],
     },
@@ -58,7 +58,7 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
       title: "How we can help",
       items: [
         { title: "Door repair", description: "Report a fault with your roller door or its operation." },
-        { title: "Routine servicing", description: "The archived service page recommends servicing roller doors every 12 months, or sooner when needed. Ask the service team what is appropriate for your door and usage." },
+        { title: "Routine servicing", description: "Ask our service team to recommend a schedule based on your door, its condition, and how often you use it." },
         { title: "After-sales support", description: "Get help with a door already installed by Shutter 2000 Plus." },
       ],
     },
@@ -83,8 +83,8 @@ const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
           image: { src: "/images/services/multi-brand-shutter.webp", alt: "Red and white roller shutter with three company logos" },
         },
         {
-          caption: "Archived promotional storefront graphics",
-          image: { src: "/images/services/promotional-shutter.webp", alt: "Blue and red roller shutter with an archived Shutter 2000 promotion" },
+          caption: "Promotional storefront graphics",
+          image: { src: "/images/services/promotional-shutter.webp", alt: "Blue and red roller shutter with a Shutter 2000 promotion" },
         },
       ],
     },

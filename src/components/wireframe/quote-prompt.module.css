@@ -38,7 +38,7 @@
 }
 
 .section .title {
-  font-family: var(--type-editorial-display);
+  font-family: var(--type-display);
   font-size: clamp(2.125rem, 4.6vw, 3.75rem);
   font-weight: 300;
   line-height: 1.06;
@@ -59,7 +59,7 @@
 
 .description {
   max-inline-size: 42ch;
-  font: 300 1rem/1.8 Inter, Arial, sans-serif;
+  font: 300 1rem/1.8 var(--type-body);
   text-wrap: balance;
 }
 

@@ -66,7 +66,7 @@
 
 .tile .title {
   margin-block: .6rem .75rem;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--type-display);
   font-size: clamp(2rem, 2.75vw, 3.25rem);
   font-weight: 300;
   line-height: .98;

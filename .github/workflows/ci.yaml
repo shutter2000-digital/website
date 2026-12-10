@@ -18,7 +18,7 @@ env:
 
 jobs:
   verify:
-    name: Build and verify preview
+    name: Build and verify website
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -42,7 +42,7 @@ jobs:
         run: pnpm typecheck
       - name: Unit tests
         run: pnpm test
-      - name: Build production preview
+      - name: Build website
         run: pnpm build
       - name: Install Chromium headless shell
         # The hosted Ubuntu image ships with Chrome's system libraries.
@@ -52,7 +52,6 @@ jobs:
       - name: Verify public SEO configuration locally
         env:
           WEBSITE_INDEXABLE: "true"
-          WEBSITE_CANONICAL_ORIGIN: https://www.example.com
         run: |
           pnpm build
           pnpm test:e2e tests/e2e/seo.spec.ts

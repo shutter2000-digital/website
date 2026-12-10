@@ -125,7 +125,7 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
       description: "Share the opening dimensions, the building type, and any fire-safety specifications from your project team so we can discuss what needs to be confirmed before quoting.",
       label: "Ask about fire shutters",
     },
-    summary: "The archived catalogue lists fire-resistant shutter options for openings in shopping malls, warehouses, factories, and hospitals.",
+    summary: "Fire-resistant roller shutter options for shopping malls, warehouses, factories, and hospitals. Ask us about suitability for your opening.",
     options: [
       {
         title: "Fire-resistant shutters",
@@ -165,7 +165,7 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
       description: "Let us know whether you need a lock, latch, handle, spring, or another fitting. If you’re replacing a part, have the door model or a photo of the existing fitting handy.",
       label: "Ask about door hardware",
     },
-    summary: "Door and window hardware in a range of materials and finishes. The archived catalogue describes locally manufactured fittings and products distributed through Shanthi Plastic (Pvt) Ltd.",
+    summary: "Door and window hardware in a range of materials and finishes. Explore locks, latches, operating hardware, springs, and fittings.",
     headingImage: "/images/headings/door-accessories-hardware.webp",
     options: [
       {
@@ -186,8 +186,6 @@ const productDetails: Record<ProductSlug, ProductDetail> = {
     ],
   },
 };
-
-export const productPreviewNote = "Product availability and specifications are pending verification.";
 
 export function findProduct(slug: string) {
   const product = products.find(({ id }) => id === slug);

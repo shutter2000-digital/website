@@ -1,7 +1,7 @@
 .reviews { text-align: center; }
 
 .reviews .title {
-  font-family: var(--type-hero-display);
+  font-family: var(--type-display);
   font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: 400;
 }

@@ -43,7 +43,7 @@
 
 .photo .title {
   max-inline-size: 23ch;
-  font-family: var(--type-hero-display);
+  font-family: var(--type-display);
   font-size: clamp(2.5rem, 5.7vw, 5.5rem);
   font-weight: 400;
   letter-spacing: -.045em;

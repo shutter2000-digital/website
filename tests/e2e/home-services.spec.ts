@@ -19,8 +19,7 @@ test("lays out the homepage service cards and exposes their keyboard focus", asy
   await expect(repairs.locator("svg.lucide-square + svg.lucide-wrench")).toBeVisible();
   await expect(branding.locator("svg.lucide-panel-top + span + svg.lucide-paintbrush")).toBeVisible();
   await expect(section.locator('svg:not([aria-hidden="true"][focusable="false"])')).toHaveCount(0);
-  await expect(section.getByRole("button", { name: "Call for repairs" })).toBeDisabled();
-  await expect(section.locator('a[href^="tel:"]')).toHaveCount(0);
+  await expect(section.getByRole("link", { name: "Call for repairs" })).toHaveAttribute("href", "tel:+94777344774");
 
   const viewport = page.viewportSize()!;
   for (const width of [320, 390, 767, 768, 1440]) {

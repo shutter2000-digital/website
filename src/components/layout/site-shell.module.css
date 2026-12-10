@@ -5,7 +5,7 @@
   background: var(--header-background-top);
   border-block-end: 1px solid var(--border-subtle);
   color: var(--header-foreground);
-  font-family: var(--type-site);
+  font-family: var(--type-body);
   line-height: 1.5;
   transition: background-color 180ms ease;
 }
@@ -30,8 +30,7 @@
 }
 
 .logo {
-  display: grid;
-  gap: .15rem;
+  display: block;
   width: min(44vw, 11.5rem);
   min-width: 0;
 }
@@ -40,12 +39,6 @@
   display: block;
   width: 100%;
   height: auto;
-}
-
-.logo small {
-  color: var(--muted-foreground);
-  font-size: .6875rem;
-  line-height: 1.2;
 }
 
 .mobileActions { display: flex; align-items: center; flex-shrink: 0; gap: .5rem; }
@@ -62,7 +55,7 @@
 .header .contactAction,
 .navigation > ul > li > a:not(.contactAction),
 .navigation summary {
-  font-family: var(--type-header-nav);
+  font-family: var(--type-body);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: .08em;
@@ -135,7 +128,7 @@
 
 .navigation .submenu a {
   padding: .6rem .75rem;
-  font-family: var(--type-header-nav);
+  font-family: var(--type-body);
   font-size: .875rem;
 }
 
