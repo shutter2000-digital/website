@@ -1,17 +1,10 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { siteMetadata } from "@/lib/seo";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: {
-    default: "Shutter 2000 Plus website preview",
-    template: "%s | Shutter 2000 Plus website preview",
-  },
-  description: "Development preview of the Shutter 2000 Plus website prototype.",
-  robots: { index: false, follow: false },
-};
+export const metadata = siteMetadata;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { BreadcrumbStructuredData } from "@/components/seo/structured-data";
 import styles from "./interior.module.css";
 import { PhotoHeading } from "./photo-heading";
 
-export function PageMasthead({ title, description, parent, image, focus }: {
+export function PageMasthead({ path, title, description, parent, image, focus }: {
+  path: string;
   title: string;
   description: string;
   parent?: { label: string; href: string };
@@ -29,6 +31,11 @@ export function PageMasthead({ title, description, parent, image, focus }: {
 
   return (
     <section className={styles.masthead} aria-labelledby="page-title">
+      <BreadcrumbStructuredData items={[
+        { label: "Home", href: "/" },
+        ...(parent ? [parent] : []),
+        { label: title, href: path },
+      ]} />
       {image ? (
         <PhotoHeading id="page-title" level="h1" title={title} description={description} image={image} focus={focus}>
           {breadcrumb}

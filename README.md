@@ -59,7 +59,15 @@ pnpm test:e2e
 
 Lint checks authored UI colors against the theme conventions. The browser suite uses Playwright **1.65.1** and starts the production build on a dedicated loopback port. Keep port 55183 free when running it. Linux runners that need browser system packages use `pnpm exec playwright install --with-deps --only-shell chromium`. If a Playwright executable is missing, install the browser again with the pinned dependencies active.
 
-To inspect the build manually, run `pnpm start` after `pnpm build`. Start at `/` to navigate the preview, or open `/preview` for its review status. You can open a project directly at `/projects#one-galle-face` or open the Commercial filter at `/projects#commercial`. All pages request `noindex, nofollow`, and `/robots.txt` disallows crawling. Index controls provide no access restriction.
+To inspect the build manually, run `pnpm start` after `pnpm build`. Start at `/` to navigate the preview, or open `/preview` for its review status. You can open a project directly at `/projects#one-galle-face` or open the Commercial filter at `/projects#commercial`.
+
+## Search metadata and indexing
+
+Each public content route has its own search title and description. Development and default production builds use preview mode. Pages request `noindex, nofollow`, robots.txt disallows crawling, and the sitemap returns 404. Use hosting access controls for private previews.
+
+After the company approves public indexing and the content and assets for publication, set `WEBSITE_INDEXABLE=true` and set `WEBSITE_CANONICAL_ORIGIN` to the approved HTTPS origin at build time. Use a bare origin such as `https://www.example.com` and rebuild when either value changes. A missing or invalid origin keeps the build in preview mode. The public configuration adds self-referencing canonicals, Open Graph and Twitter cards, the XML sitemap, and organization and breadcrumb structured data. The review guide and development showcase stay out of the sitemap.
+
+To test a public-configured build locally, set both values with `https://www.example.com` as the origin, run `pnpm build`, and run `pnpm test:e2e tests/e2e/seo.spec.ts` with the same values. Clear both variables and rebuild before running the full preview suite.
 
 See the [implementation decisions](docs/adr/001-preview-foundation.md), [design baseline](docs/architecture/website-design.md), and [development backlog](docs/planning/development-backlog.md).
 
